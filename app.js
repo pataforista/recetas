@@ -181,6 +181,48 @@ function capitalize(str) {
     return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
+// ─── Etiquetas compartidas (catálogo, selector y detalle) ───
+const FAMILY_LABELS = {
+    leguminosas: "Leguminosas", pollo: "Pollo", res: "Res", cerdo: "Cerdo",
+    pescados: "Pescados", huevo: "Huevo", queso: "Queso", verduras: "Verduras",
+    maiz: "Maíz", cereales: "Cereales", postres: "Postres", basicos: "Básicos"
+};
+const MEALTYPE_LABELS = {
+    comida: "Comida", desayuno: "Desayuno", cena: "Cena", colacion: "Colación",
+    comida_indulgente: "Antojo indulgente", postre: "Postre"
+};
+const EFFORT_LABELS = { bajo: "Esfuerzo bajo", medio: "Esfuerzo medio", alto: "Esfuerzo alto" };
+// Preparaciones que una receta deja listas pero que no son una base del catálogo de meal prep
+const EXTRA_BASE_LABELS = {
+    stew_base: "Guiso de res base",
+    tamales_congelados: "Tamales congelados",
+    tortitas_lenteja: "Tortitas de lenteja",
+    tinga_vegetal: "Tinga de zanahoria",
+    caldo_habas: "Caldo de habas",
+    lentejas_cocidas: "Lentejas cocidas"
+};
+function familyLabel(f) { return FAMILY_LABELS[f] || capitalize(f || ""); }
+function mealTypeLabel(t) { return MEALTYPE_LABELS[t] || capitalize(String(t || "").replace(/_/g, " ")); }
+function baseLabel(id) {
+    const base = MEALPREP_BASES.find((b) => b.id === id);
+    if (base) return base.name;
+    return EXTRA_BASE_LABELS[id] || capitalize(String(id).replace(/_/g, " "));
+}
+function recipeLabelById(id) {
+    const r = RECIPES.find((x) => x.id === id);
+    return r ? r.name : capitalize(String(id).replace(/_/g, " "));
+}
+const baseLabels = (ids) => (ids || []).map(baseLabel).join(", ");
+const recipeLabels = (ids) => (ids || []).map(recipeLabelById).join(", ");
+/** Búsqueda de catálogo: sin acentos, sobre nombre, descripción y familia */
+function recipeMatchesSearch(recipe, query) {
+    const q = normalizeString(query);
+    if (!q) return true;
+    return normalizeString(recipe.name).includes(q) ||
+        normalizeString(recipe.description || "").includes(q) ||
+        normalizeString(familyLabel(recipe.family)).includes(q);
+}
+
 function escapeHtml(str) {
     return String(str)
         .replace(/&/g, "&amp;")
@@ -418,8 +460,8 @@ function bindEvents() {
             document.querySelectorAll('#modeChips .option-chip').forEach(c => c.classList.remove('active'));
             rescueChip.classList.add('active');
         }
-        document.getElementById("section-context").classList.remove("collapsed");
-        showToast("Modo Rescate activado - encuentra recetas para lo urgente");
+        showToast("Modo Rescate: buscando recetas para lo urgente");
+        handleSuggest();
     });
 
 
@@ -1089,7 +1131,10 @@ function handleSuggest() {
             const ranked = rankRecipes(RECIPES, userContext).slice(0, 6);
 
             if (!ranked.length) {
-                summaryBoxEl.textContent = "No encontré coincidencias suficientes. Marca más ingredientes o usa un modo más flexible.";
+                const hasInventory = Object.values(state.inventory).some(v => v.has);
+                summaryBoxEl.textContent = hasInventory
+                    ? "No encontré coincidencias suficientes. Marca más ingredientes o prueba otro modo."
+                    : "Aún no marcas ingredientes. Selecciónalos en Inventario o toca \"Receta aleatoria\" para una idea sin inventario.";
                 resultsEl.innerHTML = "";
                 mealPrepBoxEl.innerHTML = renderMealPrepSuggestions([]);
                 _lastRanked = [];
@@ -1128,19 +1173,54 @@ function handleSuggest() {
 // ─── Receta al azar (un toque, una receta; "Otra" para volver a tirar) ───
 let _lastQuickPickId = null;
 
+// Ajuste por momento del día: desayunos por la mañana, postres solo de vez en cuando.
+// Devuelve un factor multiplicativo: los desayunos son ~9 % del catálogo, así que un
+// bono aditivo apenas se notaba (15 % por la mañana frente a 10 % por la tarde).
+function mealTimeFactor(recipe, hour) {
+    const t = recipe.mealType;
+    if (t === "postre") return 0.35;
+    if (hour >= 5 && hour < 11) return t === "desayuno" ? 6 : t === "comida_indulgente" ? 0.6 : 1;
+    if (t === "desayuno") return hour >= 11 && hour < 20 ? 0.1 : 0.5;
+    return 1;
+}
+
+function daysSinceCooked(recipeId) {
+    const last = state.cookHistory[recipeId]?.lastCookedAt;
+    return last ? (Date.now() - last) / (24 * 60 * 60 * 1000) : Infinity;
+}
+
+// Peso de una receta en las tiradas al azar (hero y "Ideas al azar").
+function randomPoolWeight(recipe, { maxTime, cravings, recentIds, ownedIds, hour }) {
+    const f = recipeFeasibility(recipe);
+    let weight = f.score;
+    if (recipe.timeMin > maxTime) weight -= 40;                                          // filtro suave de tiempo
+    if (cravings.length && (recipe.cravings || []).some(c => cravings.includes(c))) weight += 25;
+    if (recentIds.has(recipe.id)) weight -= 30;                                          // evita repetir lo reciente
+    if (daysSinceCooked(recipe.id) < 3) weight -= 40;                                    // ya la cocinaste esta semana
+    if (ownedIds.size) {                                                                 // si hay inventario, lo prefiere
+        weight += Math.min(40, (recipe.ingredientsRequired || []).filter(id => ownedIds.has(id)).length * 10);
+    }
+    weight = Math.max(1, weight) * mealTimeFactor(recipe, hour);
+    return { weight: Math.max(0.5, weight), feas: f.score, ratio: f.commonRatio };
+}
+
+function getRandomContext() {
+    return {
+        maxTime: Number(getSelectedChipValue("timeChips") || 60),
+        cravings: [...state.selectedCravings],
+        recentIds: new Set(state.recentSuggestedRecipes.map(i => i.id)),
+        ownedIds: new Set(Object.entries(state.inventory).filter(([, v]) => v.has).map(([id]) => id)),
+        hour: new Date().getHours()
+    };
+}
+
 function handleQuickPick() {
     const box = document.getElementById("surpriseResult");
     if (!box) return handleSurprise();
 
-    const maxTime = Number(getSelectedChipValue("timeChips") || 60);
-    const cravings = [...state.selectedCravings];
-    const pool = RECIPES.map(r => {
-        const f = recipeFeasibility(r);
-        let weight = f.score;
-        if (r.timeMin > maxTime) weight -= 40;
-        if (cravings.length && (r.cravings || []).some(c => cravings.includes(c))) weight += 25;
-        return { recipe: r, weight: Math.max(1, weight), feas: f.score };
-    }).filter(x => x.feas >= 45 && x.recipe.id !== _lastQuickPickId);
+    const ctx = getRandomContext();
+    const pool = RECIPES.map(r => ({ recipe: r, ...randomPoolWeight(r, ctx) }))
+        .filter(x => x.feas >= 45 && x.recipe.id !== _lastQuickPickId);
 
     const picks = weightedSampleDiverse(pool, 1);
     if (!picks.length) {
@@ -1242,18 +1322,11 @@ function handleSurprise() {
     if (mealPrepBoxEl) mealPrepBoxEl.innerHTML = "";
 
     setTimeout(() => {
-        const maxTime = Number(getSelectedChipValue("timeChips") || 60);
-        const cravings = [...state.selectedCravings];
-        const recentIds = new Set(state.recentSuggestedRecipes.map(i => i.id));
+        const ctx = getRandomContext();
+        const cravings = ctx.cravings;
 
-        const pool = RECIPES.map(r => {
-            const f = recipeFeasibility(r);
-            let weight = f.score;
-            if (r.timeMin > maxTime) weight -= 40;                                   // filtro suave de tiempo
-            if (cravings.length && (r.cravings || []).some(c => cravings.includes(c))) weight += 25;
-            if (recentIds.has(r.id)) weight -= 30;                                   // evita repetir lo reciente
-            return { recipe: r, feas: f.score, ratio: f.commonRatio, weight: Math.max(1, weight) };
-        }).filter(x => x.feas >= 45);
+        const pool = RECIPES.map(r => ({ recipe: r, ...randomPoolWeight(r, ctx) }))
+            .filter(x => x.feas >= 45);
 
         const picks = weightedSampleDiverse(pool, 6);
 
@@ -1279,7 +1352,7 @@ function handleSurprise() {
         document.querySelectorAll(".sort-chip").forEach(c => c.classList.toggle("active", c.dataset.sort === "score"));
         document.getElementById("resultsToolbar")?.classList.remove("hidden");
 
-        summaryBoxEl.textContent = `🎲 ${items.length} ideas al azar, factibles con ingredientes fáciles de conseguir. Toca "Sorpréndeme" para otras.`;
+        summaryBoxEl.textContent = `🎲 ${items.length} ideas al azar, factibles con ingredientes fáciles de conseguir. Toca "Ideas al azar" para otras.`;
         renderRankedResults(items);
         const countEl = document.getElementById("resultsCount");
         if (countEl) countEl.textContent = `${items.length} idea${items.length !== 1 ? "s" : ""}`;
@@ -1330,22 +1403,18 @@ function rankRecipes(recipes, context) {
         const frequency = recipeFrequency[recipe.id] || 0;
         const lastEntry = state.recentSuggestedRecipes.slice().reverse().find(item => item.id === recipe.id);
 
+        // Haber salido en una lista solo empuja la receta unos puestos abajo (máx. 40 pts):
+        // antes la penalización llegaba a 450 pts y vetaba la mejor opción durante una semana.
         if (frequency > 0 && lastEntry) {
             const daysSince = (Date.now() - lastEntry.timestamp) / (24 * 60 * 60 * 1000);
+            baseScore.score -= Math.min(40, frequency * 8 + Math.max(0, 24 - daysSince * 4));
+        }
 
-            // Frequency-based penalty: every appearance adds 150 points of penalty
-            const frequencyPenalty = frequency * 150;
-
-            // Recency penalty: much longer cooldown (30 days instead of 7)
-            // 300 points immediately, decays at 10 points/day
-            const recencyPenalty = Math.max(0, 300 - (daysSince * 10));
-
-            const totalPenalty = frequencyPenalty + recencyPenalty;
-            baseScore.score -= totalPenalty;
-
-            if (totalPenalty > 0) {
-                baseScore.reasons.push(`Sugerida ${frequency}x recientemente (${Math.ceil(totalPenalty)} pts penalidad)`);
-            }
+        // Lo que sí cuenta como "repetir" es haberla cocinado: -56 pts hoy, 0 a los 7 días.
+        const cookedDays = daysSinceCooked(recipe.id);
+        if (cookedDays < 7) {
+            baseScore.score -= Math.round((7 - cookedDays) * 8);
+            baseScore.reasons.push("La cocinaste hace poco");
         }
 
         return baseScore;
@@ -1368,9 +1437,6 @@ function rankRecipes(recipes, context) {
         const diversityPenalty = count * 25;
         item.adjustedScore = item.score - diversityPenalty;
 
-        if (count > 0 && diversityPenalty > 0) {
-            item.reasons.push(`Variedad: Penalidad por familia "${family}" (-${diversityPenalty} pts)`);
-        }
 
         finalRanked.push(item);
         familyCounts[family] = count + 1;
@@ -1542,7 +1608,7 @@ function frequencyScore(recipe, reasons) {
 
 function metabolicScore(recipe, mode, reasons) {
     let score = 0;
-    const p = recipe.profile || {}; // 2 recetas aún no tienen perfil nutricional
+    const p = recipe.profile || {};
 
     if (p.fiber === "alta") score += HEALTH_RULES.scoringBonuses.highFiber;
     if (p.fiber === "baja") score += HEALTH_RULES.scoringPenalties.lowFiber;
@@ -1787,9 +1853,9 @@ function buildProfileText(profile) {
 }
 
 function buildMealPrepText(mealPrep) {
-    const uses = mealPrep?.usesBases?.length ? `Usa bases: ${mealPrep.usesBases.join(", ")}` : "No requiere bases";
-    const leaves = mealPrep?.leavesBases?.length ? ` · Deja: ${mealPrep.leavesBases.join(", ")}` : "";
-    const derivatives = mealPrep?.derivatives?.length ? ` · Deriva a: ${mealPrep.derivatives.join(", ")}` : "";
+    const uses = mealPrep?.usesBases?.length ? `Usa bases: ${baseLabels(mealPrep.usesBases)}` : "No requiere bases";
+    const leaves = mealPrep?.leavesBases?.length ? ` · Deja: ${baseLabels(mealPrep.leavesBases)}` : "";
+    const derivatives = mealPrep?.derivatives?.length ? ` · Deriva a: ${recipeLabels(mealPrep.derivatives)}` : "";
     return `${uses}${leaves}${derivatives}`;
 }
 
@@ -2112,7 +2178,10 @@ function generateGroceryListFromPlan() {
         const recipe = RECIPES.find((r) => r.id === recipeId);
         if (!recipe) return;
 
-        const ingredients = recipe.ingredientsDetailed || recipe.ingredientsRequired.map((id) => ({ id }));
+        // ingredientsDetailed también lista opcionales: a Compras solo van los requeridos.
+        const required = new Set(recipe.ingredientsRequired);
+        const ingredients = (recipe.ingredientsDetailed || recipe.ingredientsRequired.map((id) => ({ id })))
+            .filter((ing) => required.has(ing.id));
 
         ingredients.forEach((ing) => {
             const ingredient = INGREDIENTS.find((i) => i.id === ing.id);
@@ -2125,8 +2194,8 @@ function generateGroceryListFromPlan() {
                     amount: ing.amount || 0,
                     unit: ing.unit || ""
                 };
-            } else if (ing.amount && list[ing.id].unit === ing.unit) {
-                list[ing.id].amount += ing.amount;
+            } else if (typeof ing.amount === "number" && typeof list[ing.id].amount === "number" && list[ing.id].unit === ing.unit) {
+                list[ing.id].amount += ing.amount;   // las fracciones en texto ("1/2") no se suman
             }
         });
     });
@@ -2707,12 +2776,6 @@ const _browserState = {
     onSelect: null
 };
 
-const FAMILY_LABELS = {
-    leguminosas: "Leguminosas", pollo: "Pollo", res: "Res", cerdo: "Cerdo",
-    pescados: "Pescados", huevo: "Huevo", queso: "Queso", verduras: "Verduras",
-    maiz: "Maíz", cereales: "Cereales", postres: "Postres", basicos: "Básicos"
-};
-
 /** Abre el detalle de una receta como overlay, sin importar desde qué vista se llame */
 function showRecipeDetailOverlay(recipeId) {
     openRecipesBrowserModal(false);
@@ -2731,6 +2794,9 @@ function openRecipesBrowserModal(selectionMode = false, onSelect = null) {
     if (detail) detail.classList.add("hidden");
 
     modal.classList.remove("hidden");
+    _browserState.opener = document.activeElement;
+    const browserTitle = document.getElementById("recipesBrowserTitle");
+    if (browserTitle) { browserTitle.setAttribute("tabindex", "-1"); browserTitle.focus({ preventScroll: true }); }
 
     // Reset internal state
     _browserState.search = "";
@@ -2777,7 +2843,10 @@ function closeRecipesBrowserModal() {
     
     modal.classList.add("hidden");
     document.getElementById("recipeDetailPanel")?.classList.add("hidden");
-    
+    // Devuelve el foco al elemento que abrió el explorador
+    _browserState.opener?.focus?.({ preventScroll: true });
+    _browserState.opener = null;
+
     _browserState.search = "";
     _browserState.family = "";
     _browserState.maxTime = 0;
@@ -2812,7 +2881,7 @@ function _buildFamilyFilterChips() {
         btn.type = "button";
         btn.className = "option-chip";
         btn.dataset.family = fam;
-        btn.textContent = FAMILY_LABELS[fam] || capitalize(fam);
+        btn.textContent = familyLabel(fam);
         btn.addEventListener("click", () => _setBrowserFamily(fam, btn));
         container.appendChild(btn);
     });
@@ -2844,13 +2913,7 @@ function _renderRecipesBrowser() {
     const filtered = RECIPES.filter(r => {
         if (fam && r.family !== fam) return false;
         if (maxT && r.timeMin > maxT) return false;
-        if (q) {
-            const normalizedQ = normalizeString(q);
-            return normalizeString(r.name).includes(normalizedQ) ||
-                   normalizeString(r.description || "").includes(normalizedQ) ||
-                   normalizeString(r.family || "").includes(normalizedQ);
-        }
-        return true;
+        return recipeMatchesSearch(r, q);
     });
 
     if (countEl) countEl.textContent = filtered.length;
@@ -2880,7 +2943,7 @@ function _renderRecipesBrowser() {
             <div class="rbc-meta">
                 <span class="rbc-badge">
                     <span class="material-symbols-outlined" aria-hidden="true">restaurant</span>
-                    ${escapeHtml(FAMILY_LABELS[recipe.family] || capitalize(recipe.family || ""))}
+                    ${escapeHtml(familyLabel(recipe.family))}
                 </span>
                 <span class="rbc-badge">
                     <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
@@ -2976,9 +3039,9 @@ function openRecipeDetail(recipeId) {
     // Meal prep
     const mp = recipe.mealPrep || {};
     const mpParts = [];
-    if (mp.usesBases?.length) mpParts.push(`<strong>Usa bases:</strong> ${mp.usesBases.join(", ")}`);
-    if (mp.leavesBases?.length) mpParts.push(`<strong>Deja bases:</strong> ${mp.leavesBases.join(", ")}`);
-    if (mp.derivatives?.length) mpParts.push(`<strong>Deriva en:</strong> ${mp.derivatives.join(", ")}`);
+    if (mp.usesBases?.length) mpParts.push(`<strong>Usa bases:</strong> ${baseLabels(mp.usesBases)}`);
+    if (mp.leavesBases?.length) mpParts.push(`<strong>Deja bases:</strong> ${baseLabels(mp.leavesBases)}`);
+    if (mp.derivatives?.length) mpParts.push(`<strong>Deriva en:</strong> ${recipeLabels(mp.derivatives)}`);
     const mpHtml = mpParts.length ? mpParts.join("<br>") : "Sin relaciones de meal prep";
 
     // Pro Tip
@@ -2995,7 +3058,7 @@ function openRecipeDetail(recipeId) {
         <div class="rd-hero">
             <h3 class="rd-title">${escapeHtml(recipe.name)}</h3>
             <div class="rd-badges">
-                <span class="rd-badge"><span class="material-symbols-outlined" aria-hidden="true">restaurant</span>${escapeHtml(FAMILY_LABELS[recipe.family] || capitalize(recipe.family || ""))}</span>
+                <span class="rd-badge"><span class="material-symbols-outlined" aria-hidden="true">restaurant</span>${escapeHtml(familyLabel(recipe.family))}</span>
                 <span class="rd-badge"><span class="material-symbols-outlined" aria-hidden="true">schedule</span>${recipe.timeMin} min</span>
                 <span class="rd-badge"><span class="material-symbols-outlined" aria-hidden="true">flatware</span>${escapeHtml(recipe.format || "")}</span>
                 ${recipe.servings ? `<span class="rd-badge"><span class="material-symbols-outlined" aria-hidden="true">groups</span>${recipe.servings} porc.</span>` : ""}
@@ -3076,12 +3139,17 @@ function openRecipeDetail(recipeId) {
         detail.classList.remove("hidden");
         const content = detail.querySelector(".recipe-detail-content");
         if (content) content.scrollTop = 0;
+        // Foco al título del diálogo para lectores de pantalla y teclado
+        const title = document.getElementById("recipeDetailTitle");
+        if (title) { title.setAttribute("tabindex", "-1"); title.focus({ preventScroll: true }); }
     }
 }
 
 function closeRecipeDetail() {
     document.getElementById("recipeDetailPanel").classList.add("hidden");
     document.getElementById("recipesBrowserList").classList.remove("hidden");
+    const title = document.getElementById("recipesBrowserTitle");
+    if (title) { title.setAttribute("tabindex", "-1"); title.focus({ preventScroll: true }); }
 }
 
 // ── Global Search Modal ───────────────────────────────────────────────────────
@@ -3349,18 +3417,17 @@ function loadRecipeFilters() {
         getAllFamilies().forEach((family) => {
             const option = document.createElement("option");
             option.value = family;
-            option.textContent = family.charAt(0).toUpperCase() + family.slice(1);
+            option.textContent = familyLabel(family);
             familySelect.appendChild(option);
         });
     }
 
     const mealTypeSelect = document.getElementById("recipeFilterMealType");
     if (mealTypeSelect && mealTypeSelect.options.length <= 1) {
-        const mealTypeLabels = { comida: "Comida", desayuno: "Desayuno", cena: "Cena", colacion: "Colación", comida_indulgente: "Comida no tan sana", postre: "Postre" };
         getAllMealTypes().forEach((type) => {
             const option = document.createElement("option");
             option.value = type;
-            option.textContent = mealTypeLabels[type] || (type.charAt(0).toUpperCase() + type.slice(1));
+            option.textContent = mealTypeLabel(type);
             mealTypeSelect.appendChild(option);
         });
     }
@@ -3388,11 +3455,7 @@ function renderRecipes() {
     }
 
     if (_recipesFilterState.search) {
-        const search = _recipesFilterState.search.toLowerCase();
-        recipes = recipes.filter((r) =>
-            r.name.toLowerCase().includes(search) ||
-            (r.description && r.description.toLowerCase().includes(search))
-        );
+        recipes = recipes.filter((r) => recipeMatchesSearch(r, _recipesFilterState.search));
     }
 
     // Sort recipes
@@ -3424,7 +3487,7 @@ function renderRecipes() {
         <article class="recipe-card" data-recipe-id="${recipe.id}">
             <div class="recipe-card-header">
                 <h3 class="recipe-card-title">${escapeHtml(recipe.name)}</h3>
-                <span class="recipe-family-badge">${recipe.family}</span>
+                <span class="recipe-family-badge">${escapeHtml(familyLabel(recipe.family))}</span>
             </div>
             <p class="recipe-card-description">${escapeHtml(recipe.description || "")}</p>
             <div class="recipe-card-meta">
@@ -3434,11 +3497,11 @@ function renderRecipes() {
                 </span>
                 <span class="recipe-meta-item">
                     <span class="material-symbols-outlined" aria-hidden="true">psychology</span>
-                    ${recipe.effort}
+                    ${escapeHtml(EFFORT_LABELS[recipe.effort] || recipe.effort)}
                 </span>
                 <span class="recipe-meta-item">
                     <span class="material-symbols-outlined" aria-hidden="true">restaurant</span>
-                    ${recipe.mealType}
+                    ${escapeHtml(mealTypeLabel(recipe.mealType))}
                 </span>
                 ${recipe.lowFriction ? '<span class="recipe-meta-item low-friction-badge">⚡ Rápido</span>' : ""}
             </div>

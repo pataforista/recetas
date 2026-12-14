@@ -37,6 +37,7 @@
 :root {
   /* Richard Scarry "Busytown" Palette */
   --clr-tomato: #E55B3C;
+  --clr-tomato-strong: #C7432A; /* 4,9:1 con texto blanco (WCAG AA) */
   --clr-grass: #7CB342;
   --clr-sky: #4FC3F7;
   --clr-gold: #FFB300;
@@ -493,7 +494,8 @@ body {
 }
 
 .category-quick-nav {
-  display: flex;
+  /* Repite las categorías de #inventoryFilters; se oculta para ahorrar ~100 px. */
+  display: none;
   gap: 8px;
   overflow-x: auto;
   padding: 4px 0 12px;
@@ -1148,7 +1150,7 @@ button:disabled {
 
 #suggestBtn {
   background: var(--clr-teal);
-  color: white;
+  color: var(--clr-ink); /* tinta sobre verde: 6,1:1; blanco daba 2,5:1 */
   flex: 2;
   border-radius: 20px;
   font-weight: 800;
@@ -1158,7 +1160,7 @@ button:disabled {
 }
 
 #suggestBtn:hover:not(:disabled) {
-  background: #0C95A6;
+  background: #8BC34A;
   transform: translateY(-3px);
   box-shadow: 0 12px 30px rgba(10, 126, 140, 0.4);
 }
@@ -1505,7 +1507,7 @@ button.error-btn:hover {
 }
 
 .primary-action {
-  background: var(--clr-tomato);
+  background: var(--clr-tomato-strong);
   color: white;
   flex: 2;
   font-weight: 800;
@@ -1721,21 +1723,10 @@ button.error-btn:hover {
 }
 
 @media (min-width: 960px) {
+  /* Hoy vive dentro de .dashboard-container (una columna centrada de 800 px). */
   #view-today.page-view.active {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
-  }
-
-  #panel-context {
-    grid-column: 1 / -1;
-  }
-
-  #panel-inventory {
-    grid-column: 1 / -1;
-  }
-
-  #resultsPanel {
-    grid-column: 1 / -1;
   }
 }
 
@@ -4911,7 +4902,8 @@ body {
 }
 
 .sort-btn {
-  padding: 6px 12px;
+  min-height: 44px;
+  padding: 6px 14px;
   font-size: 0.8rem;
   border: 1px solid var(--border-color);
   border-radius: 8px;
@@ -5044,6 +5036,7 @@ body {
 
 .recipe-card-view-btn {
   margin-top: auto;
+  min-height: 44px;
   padding: 10px 16px;
   background: var(--md-sys-color-primary);
   color: white;
@@ -5382,7 +5375,7 @@ body {
 .filters-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .filters-group select, .form-group select { width: 100%; border: 1.5px solid var(--md-sys-color-outline-variant); }
 .form-group label { display: block; margin-bottom: 4px; }
-.sort-btn { min-height: 40px; }
+.sort-btn { min-height: 44px; }
 
 /* Detalle de receta: botón "volver" visible */
 .recipes-detail-header .icon-btn { background: var(--bg-secondary); color: var(--clr-ink); }
@@ -5400,3 +5393,22 @@ body {
 .results-toolbar-main { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .sort-chips { display: flex; gap: 6px; }
 .sort-chip, .toggle-control { min-height: 40px; }
+
+
+/* ─── Revisión UX (dic 2026) ─── */
+/* Botón fijo de sugerencias: solo en móvil; en escritorio fluye con el contenido */
+@media (min-width: 601px) {
+  .inventory-footer { position: static; margin: 16px 0 0; padding: 0; background: none; }
+}
+/* La lista de compra deja aire para que el botón flotante no tape Sincronizar */
+#view-grocery { padding-bottom: 88px; }
+
+/* Utilidades que sustituyen estilos en línea de index.html */
+.mt-8 { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+.mt-20 { margin-top: 20px; }
+.w-full { width: 100%; }
+.actions-end { justify-content: flex-end; margin-top: 8px; }
+.sort-label { font-size: 12px; color: var(--text-secondary); }
+.recipe-stats-bar { background: var(--bg-secondary); border-radius: 8px; font-size: 12px; color: var(--text-secondary); }
+#recipeDetailTitle:focus, #recipesBrowserTitle:focus { outline: none; }
