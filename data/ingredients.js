@@ -124,6 +124,7 @@ export const INGREDIENTS = [
     // ─── LEGUMINOSAS ─────────────────────────────────────────────────────
     // ENSANUT: frijol = leguminosa dominante. Garbanzo y lenteja en ascenso
     { id: "frijol_pinto", name: "Frijol pinto", category: "leguminosas", seasonal: false, frequency: "alta" },
+    { id: "alubia", name: "Alubias / Frijol blanco", category: "leguminosas", aliases: ["alubias", "frijol blanco", "white beans"], seasonal: false, frequency: "media" },
     { id: "frijol_bayo", name: "Frijol bayo", category: "leguminosas", seasonal: false, frequency: "alta" },
     { id: "frijol_canario", name: "Frijol canario", category: "leguminosas", seasonal: false, frequency: "media" },
     { id: "garbanzo", name: "Garbanzo", category: "leguminosas", aliases: ["chickpeas"], seasonal: false, frequency: "media" },
@@ -168,6 +169,7 @@ export const INGREDIENTS = [
     { id: "queso_fresco", name: "Queso fresco", category: "lacteos", seasonal: false, frequency: "alta" },
     { id: "panela", name: "Queso panela", category: "lacteos", seasonal: false, frequency: "alta" },
     { id: "queso_oaxaca", name: "Queso Oaxaca", category: "lacteos", aliases: ["quesillo"], seasonal: false, frequency: "alta" },
+    { id: "ricotta", name: "Queso ricotta", category: "lacteos", aliases: ["ricota"], seasonal: false, frequency: "baja" },
     { id: "leche", name: "Leche", category: "lacteos", aliases: ["milk"], seasonal: false, frequency: "alta" },
     { id: "yogurt_natural", name: "Yogurt natural", category: "lacteos", aliases: ["yogurt"], seasonal: false, frequency: "media" },
     { id: "yogurt_griego", name: "Yogurt griego", category: "lacteos", aliases: ["greek yogurt"], seasonal: false, frequency: "media" },
@@ -210,6 +212,7 @@ export const INGREDIENTS = [
     { id: "cilantro", name: "Cilantro", category: "hierbas", aliases: ["coriander"], seasonal: true, frequency: "alta" },
     { id: "perejil", name: "Perejil", category: "hierbas", aliases: ["parsley"], seasonal: false, frequency: "media" },
     { id: "albahaca", name: "Albahaca", category: "hierbas", aliases: ["basil"], seasonal: true, frequency: "media" },
+    { id: "salvia", name: "Salvia", category: "hierbas", aliases: ["sage"], seasonal: false, frequency: "baja" },
     { id: "menta", name: "Menta", category: "hierbas", aliases: ["mint"], seasonal: true, frequency: "media" },
     { id: "hierba_santa", name: "Hierba santa", category: "hierbas", seasonal: true, frequency: "media" },
     { id: "mejorana", name: "Mejorana", category: "hierbas", aliases: ["marjoram"], seasonal: false, frequency: "media" },
@@ -368,6 +371,7 @@ export const INGREDIENT_SHELF_LIFE = {
         items: {
             queso: 21,
             queso_fresco: 7,
+            ricotta: 7,
             queso_oaxaca: 10,
             leche: 10,
             yogurt: 14,
@@ -450,6 +454,7 @@ export const INGREDIENT_SHELF_LIFE = {
             frijol: 365,
             frijol_negro: 365,
             frijol_pinto: 365,
+            alubia: 365,
             lenteja: 365,
             harina_maiz: 365,
             masa_maiz: 14,

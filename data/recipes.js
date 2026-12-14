@@ -22,20 +22,20 @@ export const RECIPES = [
         "lowFriction": true,
         "ingredientsRequired": [
             "frijol",
-            "tortilla_maiz"
+            "tortilla_maiz",
+            "nopal",
+            "salsa_verde"
         ],
         "ingredientsOptional": [
-            "salsa_verde",
-            "nopal",
             "queso_fresco",
             "cebolla",
             "cilantro"
         ],
         "steps": [
             "Calienta el frijol negro cocido con un poco de su caldo en una cazuela hasta obtener una salsa espesa y sazona con sal.",
-            "Si tienes salsa verde, mézclala con el frijol para darle color y un toque ácido.",
+            "Mezcla la salsa verde con el frijol para darle color y un toque ácido.",
             "Calienta las tortillas de maíz una por una en un comal, unos 20 seg por lado, hasta que estén flexibles.",
-            "Si tienes nopal cocido, córtalo en tiras y caliéntalo ligeramente para el relleno.",
+            "Corta el nopal cocido en tiras y caliéntalo ligeramente para el relleno.",
             "Sumerge cada tortilla en la salsa de frijol, rellena con el nopal y enrolla o dobla en cuartos.",
             "Acomoda las enfrijoladas en un plato y báñalas con más salsa de frijol.",
             "Decora con queso fresco desmoronado y cebolla y cilantro picados, si tienes, y sirve calientes."
@@ -66,8 +66,7 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": [
-                "tacos_frijol_nopal",
-                "ensalada_tibia_frijol_nopal"
+                "ensalada_tibia_nopales_frijol_queso"
             ]
         }
     },
@@ -627,12 +626,12 @@ export const RECIPES = [
         "name": "Marry Me Chicken NiME",
         "family": "pollo",
         "format": "plato",
-        "description": "Pollo en salsa cremosa de jitomate deshidratado y albahaca. Versión ligera con yogurt.",
+        "description": "Pollo en salsa cremosa de jitomate y albahaca. Versión ligera con yogurt.",
         "servings": 4,
         "timeMin": 30,
         "effort": "medio",
         "mealType": "comida",
-        "lowFriction": true,
+        "lowFriction": false,
         "ingredientsRequired": [
             "pollo",
             "jitomate",
@@ -829,7 +828,7 @@ export const RECIPES = [
         "timeMin": 25,
         "effort": "medio",
         "mealType": "comida",
-        "lowFriction": true,
+        "lowFriction": false,
         "ingredientsRequired": [
             "res_molida",
             "pan_integral",
@@ -1031,12 +1030,12 @@ export const RECIPES = [
         "name": "Pad Thai Casero NiME",
         "family": "pollo",
         "format": "plato",
-        "description": "Fideos de arroz con pollo, cacahuate y limón. Sabor tailandés con ingredientes locales.",
+        "description": "Pasta salteada con pollo, cacahuate y limón. Sabor tailandés con ingredientes locales.",
         "servings": 4,
         "timeMin": 30,
         "effort": "medio",
         "mealType": "comida",
-        "lowFriction": true,
+        "lowFriction": false,
         "ingredientsRequired": [
             "pasta_seca",
             "pollo",
@@ -1088,7 +1087,7 @@ export const RECIPES = [
         "timeMin": 40,
         "effort": "medio",
         "mealType": "comida",
-        "lowFriction": true,
+        "lowFriction": false,
         "ingredientsRequired": [
             "caldo_res",
             "res_magra",
@@ -1680,7 +1679,7 @@ export const RECIPES = [
         "timeMin": 50,
         "effort": "medio",
         "mealType": "comida",
-        "lowFriction": true,
+        "lowFriction": false,
         "ingredientsRequired": [
             "maiz_pozolero",
             "pollo_deshebrado",
@@ -1737,7 +1736,7 @@ export const RECIPES = [
         "lowFriction": true,
         "ingredientsRequired": [
             "pescado_blanco",
-            "lenteja",
+            "alubia",
             "pimiento_rojo",
             "aceituna_verde",
             "ajo"
@@ -1749,10 +1748,10 @@ export const RECIPES = [
         "steps": [
             "Corta el pimiento rojo en tiras y pica el ajo finamente.",
             "Calienta un poco de aceite de oliva en un sartén a fuego medio y sofríe el ajo y el pimiento rojo 5 min, hasta que suavicen; si tienes, agrega pimentón para dar color.",
-            "Añade la lenteja cocida y las aceitunas, y cocina 3 min más para que se calienten e integren los sabores.",
+            "Añade la alubia cocida y las aceitunas, y cocina 3 min más para que se calienten e integren los sabores.",
             "Sazona el pescado blanco con sal y pimienta, y colócalo sobre la mezcla de verduras en el sartén.",
             "Tapa y cocina a fuego medio-bajo 8-10 min, hasta que el pescado esté opaco y se deshaga fácilmente con un tenedor.",
-            "Sirve el pescado sobre las lentejas y pimientos; exprime un poco de limón encima si tienes."
+            "Sirve el pescado sobre las alubias y los pimientos; exprime un poco de limón encima si tienes."
         ],
         "cravings": [
             "ligero",
@@ -1799,7 +1798,7 @@ export const RECIPES = [
             "Agrega la espinaca y cocina 2 min más, solo hasta que se marchite.",
             "Pon a hervir agua en otra olla; baja a fuego suave, forma un remolino con una cuchara y desliza el huevo con cuidado para escalfarlo 3 min, hasta que la clara esté firme y la yema suave.",
             "Retira el huevo con una espumadera y escúrrelo sobre papel absorbente.",
-            "Sirve las lentejas con espinaca en un tazón, coloca el huevo ponché encima y exprime limón por arriba.",
+            "Sirve las lentejas con espinaca en un tazón, coloca el huevo pochado encima y exprime limón por arriba.",
             "Si tienes, agrega perejil picado y un chorrito de aceite de oliva antes de servir."
         ],
         "cravings": [
@@ -1820,9 +1819,7 @@ export const RECIPES = [
             "leavesBases": [
                 "frijoles_olla"
             ],
-            "derivatives": [
-                "ensalada_lentejas"
-            ]
+            "derivatives": []
         }
     },
     {
@@ -1830,16 +1827,16 @@ export const RECIPES = [
         "name": "Pollo Relleno de Espinaca y Ricotta",
         "family": "pollo",
         "format": "plato",
-        "description": "Pechuga magra rellena de espinacas y queso ligero. Alta densidad nutricional.",
+        "description": "Pechuga magra rellena de espinaca y ricotta. Alta densidad nutricional.",
         "servings": 2,
         "timeMin": 35,
         "effort": "medio",
         "mealType": "comida",
-        "lowFriction": true,
+        "lowFriction": false,
         "ingredientsRequired": [
             "pollo",
             "espinaca",
-            "queso_fresco"
+            "ricotta"
         ],
         "ingredientsOptional": [
             "ajo",
@@ -1848,7 +1845,7 @@ export const RECIPES = [
         "steps": [
             "Precalienta el horno a 200°C.",
             "Marchita la espinaca en un sartén con un poco de aceite y, si tienes, ajo picado, 2 min; escúrrela y pícala.",
-            "Mezcla la espinaca con el queso fresco desmoronado para hacer el relleno.",
+            "Mezcla la espinaca con la ricotta para hacer el relleno.",
             "Haz un corte horizontal en cada pechuga de pollo para formar una bolsa, sin atravesarla por completo; rellénala con la mezcla de espinaca y queso, y cierra con palillos.",
             "Sella el pollo en un sartén con aceite caliente 2 min por lado hasta dorar.",
             "Termina de cocinar en el horno 15-18 min, hasta que el pollo alcance los 74°C internos y ya no esté rosado.",
@@ -1877,9 +1874,9 @@ export const RECIPES = [
         "name": "Pollo Estilo Indio en Air Fryer",
         "family": "pollo",
         "format": "plato",
-        "description": "Versión NiME-ificada: Pollo marinado en especias indias y cocinado en Air Fryer en lugar de frito.",
+        "description": "Pollo marinado en yogurt, jengibre y ajo, cocinado en air fryer en lugar de frito.",
         "servings": 2,
-        "timeMin": 25,
+        "timeMin": 30,
         "effort": "bajo",
         "mealType": "comida",
         "lowFriction": true,
@@ -1982,7 +1979,7 @@ export const RECIPES = [
         "timeMin": 50,
         "effort": "medio",
         "mealType": "comida",
-        "lowFriction": true,
+        "lowFriction": false,
         "ingredientsRequired": [
             "elote",
             "masa_maiz",
@@ -2112,7 +2109,7 @@ export const RECIPES = [
         "format": "tortilla",
         "description": "Enchiladas tradicionales con zanahoria y papa. Versión NiME con menos aceite y más vegetales.",
         "servings": 4,
-        "timeMin": 75,
+        "timeMin": 45,
         "effort": "medio",
         "mealType": "comida",
         "lowFriction": false,
@@ -2328,7 +2325,7 @@ export const RECIPES = [
         "timeMin": 60,
         "effort": "medio",
         "mealType": "comida",
-        "lowFriction": true,
+        "lowFriction": false,
         "ingredientsRequired": [
             "res_magra",
             "yuca",
@@ -2615,7 +2612,8 @@ export const RECIPES = [
         "mealType": "comida",
         "lowFriction": true,
         "ingredientsRequired": [
-            "frijol",
+            "alubia",
+            "salvia",
             "ajo",
             "aceite_oliva"
         ],
@@ -2624,10 +2622,10 @@ export const RECIPES = [
             "limon"
         ],
         "steps": [
-            "Pica el ajo finamente; si tienes, deshoja unas ramitas de salvia fresca.",
-            "Calienta el aceite de oliva en una olla a fuego medio y fríe el ajo 1-2 min, hasta que aromatice sin dorarse demasiado (si usas salvia, fríela también hasta que quede crujiente, unos 30 seg).",
-            "Agrega el frijol negro cocido junto con un poco de su caldo, y cocina a fuego bajo 10 min, para que se impregne de los sabores.",
-            "Machaca ligeramente algunos frijoles con el dorso de una cuchara para espesar el caldo.",
+            "Pica el ajo finamente y deshoja unas ramitas de salvia fresca.",
+            "Calienta el aceite de oliva en una olla a fuego medio y fríe el ajo 1-2 min, hasta que aromatice sin dorarse demasiado; agrega la salvia y fríela unos 30 seg, hasta que quede crujiente.",
+            "Agrega la alubia cocida junto con un poco de su caldo, y cocina a fuego bajo 10 min, para que se impregne de los sabores.",
+            "Machaca ligeramente algunas alubias con el dorso de una cuchara para espesar el caldo.",
             "Ajusta de sal y, si tienes, agrega un chorrito de limón y hojas de albahaca picadas al final.",
             "Sirve caliente en un plato hondo, con un hilo de aceite de oliva encima."
         ],
@@ -2708,7 +2706,7 @@ export const RECIPES = [
         "timeMin": 50,
         "effort": "medio",
         "mealType": "comida",
-        "lowFriction": true,
+        "lowFriction": false,
         "ingredientsRequired": [
             "pimiento_morron",
             "coliflor",
@@ -3048,7 +3046,7 @@ export const RECIPES = [
         "name": "Ceviche de Lentejas",
         "family": "leguminosas",
         "format": "bowl",
-        "description": "Frescura total: lentejas cocidas con pepino, limón y un toque de chile.",
+        "description": "Frescura total: lentejas cocidas con pepino y limón.",
         "servings": 2,
         "timeMin": 15,
         "effort": "bajo",
@@ -3597,14 +3595,15 @@ export const RECIPES = [
         "ingredientsOptional": [
             "tortilla_maiz",
             "ajo",
-            "cilantro"
+            "cilantro",
+            "comino"
         ],
         "steps": [
             "Limpia los hongos y córtalos en tiras gruesas; corta el pimiento rojo y la cebolla en tiras delgadas.",
             "Calienta aceite en un sartén grande a fuego alto y, si tienes, agrega el ajo picado, dejando que aromatice 30 seg.",
             "Añade la cebolla y el pimiento y saltea 4-5 min hasta que empiecen a suavizar pero mantengan un poco de firmeza.",
             "Incorpora los hongos y cocina 5-6 min más, moviendo con frecuencia, hasta que suelten su agua y esta se evapore.",
-            "Espolvorea comino y sal al gusto y cocina 1 min más para que se integren los sabores.",
+            "Sazona con sal y, si tienes, espolvorea comino; cocina 1 min más para que se integren los sabores.",
             "Calienta tortillas de maíz en un comal si tienes.",
             "Sirve las fajitas calientes, con cilantro picado encima y las tortillas al lado para armar."
         ],
@@ -3778,7 +3777,7 @@ export const RECIPES = [
         "format": "caldo",
         "description": "Caldo rojo de chiles secos con setas y huauzontle (o quelites). Muy reconfortante.",
         "servings": 4,
-        "timeMin": 15,
+        "timeMin": 25,
         "effort": "medio",
         "mealType": "comida",
         "lowFriction": false,
@@ -3857,7 +3856,7 @@ export const RECIPES = [
         "profile": {
             "fiber": "media",
             "protein": "alta",
-            "satFat": "baja",
+            "satFat": "media",
             "glyLoad": "media",
             "vegetableVolume": "muy alto",
             "energyDensity": "baja"
@@ -3907,7 +3906,7 @@ export const RECIPES = [
         "profile": {
             "fiber": "media",
             "protein": "alta",
-            "satFat": "baja",
+            "satFat": "alta",
             "glyLoad": "baja",
             "vegetableVolume": "alto",
             "energyDensity": "baja"
@@ -3922,7 +3921,7 @@ export const RECIPES = [
         "id": "tacos_carne_asada_queso",
         "name": "Tacos de Carne Asada con Queso",
         "family": "res",
-        "format": "tortilla",
+        "format": "taco",
         "description": "Tacos rellenos con carne asada, queso derretido y todo lo que se antoje. Indulgencia pura.",
         "servings": 4,
         "timeMin": 15,
@@ -3957,7 +3956,7 @@ export const RECIPES = [
         "profile": {
             "fiber": "media",
             "protein": "alta",
-            "satFat": "baja",
+            "satFat": "media",
             "glyLoad": "baja",
             "vegetableVolume": "alto",
             "energyDensity": "baja"
@@ -4008,7 +4007,7 @@ export const RECIPES = [
         "profile": {
             "fiber": "media",
             "protein": "media",
-            "satFat": "baja",
+            "satFat": "media",
             "glyLoad": "media",
             "vegetableVolume": "alto",
             "energyDensity": "baja"
@@ -4058,7 +4057,7 @@ export const RECIPES = [
         "profile": {
             "fiber": "media",
             "protein": "media",
-            "satFat": "baja",
+            "satFat": "alta",
             "glyLoad": "media",
             "vegetableVolume": "alto",
             "energyDensity": "baja"
@@ -4108,7 +4107,7 @@ export const RECIPES = [
         "profile": {
             "fiber": "media",
             "protein": "alta",
-            "satFat": "baja",
+            "satFat": "media",
             "glyLoad": "alta",
             "vegetableVolume": "alto",
             "energyDensity": "baja"
@@ -4157,7 +4156,7 @@ export const RECIPES = [
         "profile": {
             "fiber": "media",
             "protein": "alta",
-            "satFat": "baja",
+            "satFat": "alta",
             "glyLoad": "media",
             "vegetableVolume": "alto",
             "energyDensity": "baja"
@@ -4211,7 +4210,7 @@ export const RECIPES = [
         "profile": {
             "fiber": "media",
             "protein": "alta",
-            "satFat": "baja",
+            "satFat": "media",
             "glyLoad": "media",
             "vegetableVolume": "muy alto",
             "energyDensity": "baja"
@@ -4283,7 +4282,7 @@ export const RECIPES = [
         "mealType": "comida_indulgente",
         "lowFriction": true,
         "ingredientsRequired": [
-            "tortilla_grande",
+            "tortilla_maiz",
             "res_molida",
             "queso_amarillo"
         ],
@@ -4296,7 +4295,7 @@ export const RECIPES = [
         "steps": [
             "Si no tienes carne molida ya cocida, dórala en un sartén a fuego medio-alto 8-10 min, desmenuzándola con la pala hasta que pierda el color rosado; sazona con sal.",
             "Mezcla la carne molida cocida con el queso amarillo.",
-            "Calienta las tortillas grandes en un comal para que estén flexibles.",
+            "Calienta las tortillas de maíz en un comal para que estén flexibles.",
             "Coloca una porción de la mezcla de carne y queso en un extremo de cada tortilla y enróllala apretada, como un cigarro; asegura con un palillo si hace falta.",
             "Calienta suficiente aceite en un sartén hondo y fríe las flautas por tandas 3-4 min, girándolas, hasta que doren y queden crujientes.",
             "Escurre sobre papel absorbente.",
@@ -4310,10 +4309,10 @@ export const RECIPES = [
         "profile": {
             "fiber": "media",
             "protein": "alta",
-            "satFat": "baja",
+            "satFat": "alta",
             "glyLoad": "baja",
             "vegetableVolume": "alto",
-            "energyDensity": "baja"
+            "energyDensity": "alta"
         },
         "mealPrep": {
             "usesBases": [
@@ -4361,7 +4360,7 @@ export const RECIPES = [
         "profile": {
             "fiber": "media",
             "protein": "alta",
-            "satFat": "baja",
+            "satFat": "media",
             "glyLoad": "baja",
             "vegetableVolume": "alto",
             "energyDensity": "baja"
@@ -4427,9 +4426,9 @@ export const RECIPES = [
         "name": "Tamales de Queso y Rajas",
         "family": "maiz",
         "format": "tamal",
-        "description": "Tamales de masa de maíz con queso derretido y rajas poblanas. Clásico reconfortante.",
+        "description": "Tamales con masa preparada, queso y rajas poblanas: la versión rápida del clásico.",
         "servings": 6,
-        "timeMin": 40,
+        "timeMin": 60,
         "effort": "medio",
         "mealType": "comida_indulgente",
         "lowFriction": false,
@@ -4510,10 +4509,10 @@ export const RECIPES = [
         "profile": {
             "fiber": "media",
             "protein": "alta",
-            "satFat": "baja",
+            "satFat": "alta",
             "glyLoad": "media",
             "vegetableVolume": "medio",
-            "energyDensity": "media"
+            "energyDensity": "alta"
         },
         "mealPrep": {
             "usesBases": [
@@ -4528,7 +4527,7 @@ export const RECIPES = [
         "name": "Elote con Mayo y Queso",
         "family": "verduras",
         "format": "plato",
-        "description": "Elote asado o cocido cubierto de mayonesa, queso fresco desmenuzado y pimentón. Antojo callejero.",
+        "description": "Elote asado o cocido cubierto de mayonesa y queso fresco desmenuzado. Antojo callejero.",
         "servings": 2,
         "timeMin": 10,
         "effort": "bajo",
@@ -4624,10 +4623,10 @@ export const RECIPES = [
         "format": "bowl",
         "description": "Clásico reconfortante con arroz integral, leche vegetal y endulzado con dátil.",
         "servings": 4,
-        "timeMin": 40,
+        "timeMin": 55,
         "effort": "medio",
         "mealType": "postre",
-        "lowFriction": true,
+        "lowFriction": false,
         "ingredientsRequired": [
             "arroz_integral",
             "leche_almendra",
@@ -4641,7 +4640,7 @@ export const RECIPES = [
         "steps": [
             "Enjuaga el arroz integral bajo agua fría hasta que salga clara.",
             "En una olla, combina el arroz con la leche de almendra y la canela en rama, y lleva a hervor.",
-            "Baja el fuego y cuece tapado, moviendo de vez en cuando, 25-30 min hasta que el arroz esté suave y la mezcla espese.",
+            "Baja el fuego y cuece tapado, moviendo de vez en cuando, 35-40 min hasta que el arroz esté suave y la mezcla espese.",
             "Pica los dátiles en trozos pequeños y agrégalos en los últimos 5 min de cocción para que se suavicen y endulcen el postre.",
             "Si tienes, añade unas gotas de vainilla y ralladura de limón para aromatizar.",
             "Retira la canela en rama y deja reposar 5 min; espesará más al enfriarse un poco.",
@@ -4897,7 +4896,7 @@ export const RECIPES = [
         "profile": {
             "fiber": "media",
             "protein": "alta",
-            "satFat": "baja",
+            "satFat": "media",
             "glyLoad": "baja",
             "vegetableVolume": "muy alto",
             "energyDensity": "baja"
@@ -5339,7 +5338,7 @@ export const RECIPES = [
         "format": "plato",
         "description": "Nopales asados revueltos con huevo y cebolla. Desayuno ligero, alto en fibra.",
         "servings": 2,
-        "timeMin": 15,
+        "timeMin": 20,
         "effort": "bajo",
         "mealType": "desayuno",
         "lowFriction": true,
@@ -5492,10 +5491,10 @@ export const RECIPES = [
         },
         "mealPrep": {
             "usesBases": [],
-            "leavesBases": [],
-            "derivatives": [
+            "leavesBases": [
                 "pollo_deshebrado"
-            ]
+            ],
+            "derivatives": []
         }
     },
     {
@@ -5556,7 +5555,7 @@ export const RECIPES = [
         "format": "plato",
         "description": "Piezas de pollo guisadas en salsa de jitomate con cebolla y ajo. Comida sencilla de diario.",
         "servings": 4,
-        "timeMin": 35,
+        "timeMin": 40,
         "effort": "bajo",
         "mealType": "comida",
         "lowFriction": true,
@@ -5596,10 +5595,10 @@ export const RECIPES = [
         },
         "mealPrep": {
             "usesBases": [],
-            "leavesBases": [],
-            "derivatives": [
+            "leavesBases": [
                 "pollo_deshebrado"
-            ]
+            ],
+            "derivatives": []
         }
     },
     {
@@ -6505,7 +6504,7 @@ export const RECIPES = [
         "format": "bowl",
         "description": "Postre fresco y prebiótico de semillas de chía hidratadas con yogurt griego y mango.",
         "servings": 2,
-        "timeMin": 10,
+        "timeMin": 40,
         "effort": "bajo",
         "mealType": "postre",
         "lowFriction": true,
@@ -6553,7 +6552,7 @@ export const RECIPES = [
         ],
         "steps": [
             "Mezcla las semillas de chía con la leche de almendra (y canela si tienes); revuelve bien para evitar grumos.",
-            "Refrigera al menos 2 horas o toda la noche hasta que tome consistencia de pudín.",
+            "Refrigera al menos 30 min (mejor 2 horas o toda la noche) hasta que tome consistencia de pudín.",
             "Corta el mango en cubos pequeños.",
             "Sirve en vasos alternando capas de pudín de chía, yogurt griego y mango; decora con nuez picada si tienes."
         ],
