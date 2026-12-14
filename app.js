@@ -2731,6 +2731,9 @@ function openRecipesBrowserModal(selectionMode = false, onSelect = null) {
     if (detail) detail.classList.add("hidden");
 
     modal.classList.remove("hidden");
+    _browserState.opener = document.activeElement;
+    const browserTitle = document.getElementById("recipesBrowserTitle");
+    if (browserTitle) { browserTitle.setAttribute("tabindex", "-1"); browserTitle.focus({ preventScroll: true }); }
 
     // Reset internal state
     _browserState.search = "";
@@ -2777,7 +2780,10 @@ function closeRecipesBrowserModal() {
     
     modal.classList.add("hidden");
     document.getElementById("recipeDetailPanel")?.classList.add("hidden");
-    
+    // Devuelve el foco al elemento que abrió el explorador
+    _browserState.opener?.focus?.({ preventScroll: true });
+    _browserState.opener = null;
+
     _browserState.search = "";
     _browserState.family = "";
     _browserState.maxTime = 0;
@@ -3076,12 +3082,17 @@ function openRecipeDetail(recipeId) {
         detail.classList.remove("hidden");
         const content = detail.querySelector(".recipe-detail-content");
         if (content) content.scrollTop = 0;
+        // Foco al título del diálogo para lectores de pantalla y teclado
+        const title = document.getElementById("recipeDetailTitle");
+        if (title) { title.setAttribute("tabindex", "-1"); title.focus({ preventScroll: true }); }
     }
 }
 
 function closeRecipeDetail() {
     document.getElementById("recipeDetailPanel").classList.add("hidden");
     document.getElementById("recipesBrowserList").classList.remove("hidden");
+    const title = document.getElementById("recipesBrowserTitle");
+    if (title) { title.setAttribute("tabindex", "-1"); title.focus({ preventScroll: true }); }
 }
 
 // ── Global Search Modal ───────────────────────────────────────────────────────

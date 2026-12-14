@@ -55,7 +55,7 @@
       <p class="subtitle">Qué cocinar hoy con lo que hay</p>
     </div>
     <div class="header-actions">
-      <button id="headerSurpriseBtn" class="icon-btn" type="button" aria-label="Sorpréndeme con una receta" title="Sorpréndeme con una receta">
+      <button id="headerSurpriseBtn" class="icon-btn" type="button" aria-label="Receta aleatoria" title="Receta aleatoria">
         <span class="material-symbols-outlined" aria-hidden="true">casino</span>
       </button>
       <button id="searchBtn" class="icon-btn" type="button" aria-label="Buscar (Ctrl+K)" title="Buscar (Ctrl+K)">
@@ -186,7 +186,7 @@
 
               <div class="context-footer">
                 <button id="surpriseBtn" type="button" class="secondary-action" title="Ideas al azar sin necesidad de inventario">
-                  <span class="material-symbols-outlined" aria-hidden="true">casino</span> Sorpréndeme
+                  <span class="material-symbols-outlined" aria-hidden="true">casino</span> Ideas al azar
                 </button>
                 <button id="clearFiltersBtn" type="button" class="secondary-action">
                   <span class="material-symbols-outlined">restart_alt</span> Limpiar
@@ -222,8 +222,8 @@
                 <span class="empty-icon">✨</span>
                 <p class="empty-title">Aún sin sugerencias</p>
                 <p class="empty-sub">Ajusta tu inventario y presiona "Sugerir", o pide ideas al azar.</p>
-                <button id="surpriseBtnEmpty" type="button" class="primary-action" style="margin-top:12px;">
-                  <span class="material-symbols-outlined" aria-hidden="true">casino</span> Sorpréndeme con ideas
+                <button id="surpriseBtnEmpty" type="button" class="primary-action mt-12">
+                  <span class="material-symbols-outlined" aria-hidden="true">casino</span> Ver ideas al azar
                 </button>
               </div>
             </div>
@@ -243,7 +243,7 @@
         <h2><span class="material-symbols-outlined" aria-hidden="true">calendar_month</span> Plan Semanal</h2>
         <p class="hint">Organiza tus comidas de la semana. Los ingredientes se sumarán a tu lista de compra.</p>
         <div id="weeklyPlannerGrid" class="planner-grid"></div>
-        <div class="actions" style="margin-top: 20px;">
+        <div class="actions mt-20">
           <button id="clearPlanBtn" class="error-btn" type="button">
             <span class="material-symbols-outlined" aria-hidden="true">delete_sweep</span> Limpiar Semana
           </button>
@@ -365,7 +365,7 @@
             </div>
           </div>
 
-          <div class="search-bar-wrap" style="margin-top: 12px;">
+          <div class="search-bar-wrap mt-12">
             <span class="search-bar-icon material-symbols-outlined" aria-hidden="true">search</span>
             <input id="recipeSearchInput" class="search-bar" type="search" placeholder="Buscar receta por nombre…"
               autocomplete="off" spellcheck="false" />
@@ -373,15 +373,15 @@
         </div>
 
         <!-- Sort Options -->
-        <div class="sort-controls" style="margin: 12px 0; display: flex; gap: 8px;">
-          <span style="font-size: 12px; color: var(--text-secondary);">Ordenar por:</span>
+        <div class="sort-controls">
+          <span class="sort-label">Ordenar por:</span>
           <button id="sortByName" class="sort-btn active" type="button" data-sort="name">Nombre</button>
           <button id="sortByTime" class="sort-btn" type="button" data-sort="timeMin">Tiempo</button>
           <button id="sortByEffort" class="sort-btn" type="button" data-sort="effort">Esfuerzo</button>
         </div>
 
         <!-- Recipes Stats -->
-        <div id="recipeStats" class="recipe-stats-bar" style="margin: 12px 0; padding: 8px 12px; background: var(--bg-secondary); border-radius: 8px; font-size: 12px; color: var(--text-secondary);">
+        <div id="recipeStats" class="recipe-stats-bar">
           <span id="recipeCount"></span>
         </div>
 
@@ -448,7 +448,7 @@
         <kbd class="search-kbd">Esc</kbd>
       </div>
       <div id="searchResults" class="search-results" role="listbox" aria-label="Resultados">
-        <p class="search-placeholder">Escribe para buscar entre 239 ingredientes y recetas</p>
+        <p class="search-placeholder">Escribe para buscar ingredientes y recetas</p>
       </div>
     </div>
   </div>
@@ -460,8 +460,7 @@
       <h3 id="dayPickerTitle">¿A qué día asignar esta receta?</h3>
       <p id="dayPickerRecipeName" class="hint"></p>
       <div class="day-picker-grid" id="dayPickerGrid"></div>
-      <button id="cancelDayPicker" class="secondary" type="button"
-        style="width:100%; margin-top: 8px;">Cancelar</button>
+      <button id="cancelDayPicker" class="secondary w-full mt-8" type="button">Cancelar</button>
     </div>
   </div>
 
@@ -470,7 +469,7 @@
     <div class="modal">
       <h3 id="confirmTitle"></h3>
       <p id="confirmMessage" class="hint"></p>
-      <div class="actions" style="justify-content: flex-end; margin-top: 8px;">
+      <div class="actions actions-end">
         <button id="confirmCancel" class="secondary" type="button">Cancelar</button>
         <button id="confirmOk" class="error-btn" type="button">Confirmar</button>
       </div>
@@ -483,8 +482,8 @@
     <div class="modal">
       <h3 id="syncModalTitle">Importar sincronización</h3>
       <p class="hint">Pega aquí el enlace o código compartido desde otro dispositivo.</p>
-      <textarea id="syncPayloadInput" rows="4" placeholder="https://...#sync=..." style="width:100%;"></textarea>
-      <div class="actions" style="justify-content: flex-end; margin-top: 8px;">
+      <textarea id="syncPayloadInput" rows="4" placeholder="https://...#sync=..." class="w-full"></textarea>
+      <div class="actions actions-end">
         <button id="syncCancel" class="secondary" type="button">Cancelar</button>
         <button id="syncApply" type="button">Importar</button>
       </div>
