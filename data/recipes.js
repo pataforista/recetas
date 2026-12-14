@@ -1817,7 +1817,7 @@ export const RECIPES = [
         "mealPrep": {
             "usesBases": [],
             "leavesBases": [
-                "frijoles_olla"
+                "lentejas_cocidas"
             ],
             "derivatives": []
         }

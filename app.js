@@ -181,6 +181,48 @@ function capitalize(str) {
     return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
+// ─── Etiquetas compartidas (catálogo, selector y detalle) ───
+const FAMILY_LABELS = {
+    leguminosas: "Leguminosas", pollo: "Pollo", res: "Res", cerdo: "Cerdo",
+    pescados: "Pescados", huevo: "Huevo", queso: "Queso", verduras: "Verduras",
+    maiz: "Maíz", cereales: "Cereales", postres: "Postres", basicos: "Básicos"
+};
+const MEALTYPE_LABELS = {
+    comida: "Comida", desayuno: "Desayuno", cena: "Cena", colacion: "Colación",
+    comida_indulgente: "Antojo indulgente", postre: "Postre"
+};
+const EFFORT_LABELS = { bajo: "Esfuerzo bajo", medio: "Esfuerzo medio", alto: "Esfuerzo alto" };
+// Preparaciones que una receta deja listas pero que no son una base del catálogo de meal prep
+const EXTRA_BASE_LABELS = {
+    stew_base: "Guiso de res base",
+    tamales_congelados: "Tamales congelados",
+    tortitas_lenteja: "Tortitas de lenteja",
+    tinga_vegetal: "Tinga de zanahoria",
+    caldo_habas: "Caldo de habas",
+    lentejas_cocidas: "Lentejas cocidas"
+};
+function familyLabel(f) { return FAMILY_LABELS[f] || capitalize(f || ""); }
+function mealTypeLabel(t) { return MEALTYPE_LABELS[t] || capitalize(String(t || "").replace(/_/g, " ")); }
+function baseLabel(id) {
+    const base = MEALPREP_BASES.find((b) => b.id === id);
+    if (base) return base.name;
+    return EXTRA_BASE_LABELS[id] || capitalize(String(id).replace(/_/g, " "));
+}
+function recipeLabelById(id) {
+    const r = RECIPES.find((x) => x.id === id);
+    return r ? r.name : capitalize(String(id).replace(/_/g, " "));
+}
+const baseLabels = (ids) => (ids || []).map(baseLabel).join(", ");
+const recipeLabels = (ids) => (ids || []).map(recipeLabelById).join(", ");
+/** Búsqueda de catálogo: sin acentos, sobre nombre, descripción y familia */
+function recipeMatchesSearch(recipe, query) {
+    const q = normalizeString(query);
+    if (!q) return true;
+    return normalizeString(recipe.name).includes(q) ||
+        normalizeString(recipe.description || "").includes(q) ||
+        normalizeString(familyLabel(recipe.family)).includes(q);
+}
+
 function escapeHtml(str) {
     return String(str)
         .replace(/&/g, "&amp;")
@@ -1811,9 +1853,9 @@ function buildProfileText(profile) {
 }
 
 function buildMealPrepText(mealPrep) {
-    const uses = mealPrep?.usesBases?.length ? `Usa bases: ${mealPrep.usesBases.join(", ")}` : "No requiere bases";
-    const leaves = mealPrep?.leavesBases?.length ? ` · Deja: ${mealPrep.leavesBases.join(", ")}` : "";
-    const derivatives = mealPrep?.derivatives?.length ? ` · Deriva a: ${mealPrep.derivatives.join(", ")}` : "";
+    const uses = mealPrep?.usesBases?.length ? `Usa bases: ${baseLabels(mealPrep.usesBases)}` : "No requiere bases";
+    const leaves = mealPrep?.leavesBases?.length ? ` · Deja: ${baseLabels(mealPrep.leavesBases)}` : "";
+    const derivatives = mealPrep?.derivatives?.length ? ` · Deriva a: ${recipeLabels(mealPrep.derivatives)}` : "";
     return `${uses}${leaves}${derivatives}`;
 }
 
@@ -2734,12 +2776,6 @@ const _browserState = {
     onSelect: null
 };
 
-const FAMILY_LABELS = {
-    leguminosas: "Leguminosas", pollo: "Pollo", res: "Res", cerdo: "Cerdo",
-    pescados: "Pescados", huevo: "Huevo", queso: "Queso", verduras: "Verduras",
-    maiz: "Maíz", cereales: "Cereales", postres: "Postres", basicos: "Básicos"
-};
-
 /** Abre el detalle de una receta como overlay, sin importar desde qué vista se llame */
 function showRecipeDetailOverlay(recipeId) {
     openRecipesBrowserModal(false);
@@ -2845,7 +2881,7 @@ function _buildFamilyFilterChips() {
         btn.type = "button";
         btn.className = "option-chip";
         btn.dataset.family = fam;
-        btn.textContent = FAMILY_LABELS[fam] || capitalize(fam);
+        btn.textContent = familyLabel(fam);
         btn.addEventListener("click", () => _setBrowserFamily(fam, btn));
         container.appendChild(btn);
     });
@@ -2877,13 +2913,7 @@ function _renderRecipesBrowser() {
     const filtered = RECIPES.filter(r => {
         if (fam && r.family !== fam) return false;
         if (maxT && r.timeMin > maxT) return false;
-        if (q) {
-            const normalizedQ = normalizeString(q);
-            return normalizeString(r.name).includes(normalizedQ) ||
-                   normalizeString(r.description || "").includes(normalizedQ) ||
-                   normalizeString(r.family || "").includes(normalizedQ);
-        }
-        return true;
+        return recipeMatchesSearch(r, q);
     });
 
     if (countEl) countEl.textContent = filtered.length;
@@ -2913,7 +2943,7 @@ function _renderRecipesBrowser() {
             <div class="rbc-meta">
                 <span class="rbc-badge">
                     <span class="material-symbols-outlined" aria-hidden="true">restaurant</span>
-                    ${escapeHtml(FAMILY_LABELS[recipe.family] || capitalize(recipe.family || ""))}
+                    ${escapeHtml(familyLabel(recipe.family))}
                 </span>
                 <span class="rbc-badge">
                     <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
@@ -3009,9 +3039,9 @@ function openRecipeDetail(recipeId) {
     // Meal prep
     const mp = recipe.mealPrep || {};
     const mpParts = [];
-    if (mp.usesBases?.length) mpParts.push(`<strong>Usa bases:</strong> ${mp.usesBases.join(", ")}`);
-    if (mp.leavesBases?.length) mpParts.push(`<strong>Deja bases:</strong> ${mp.leavesBases.join(", ")}`);
-    if (mp.derivatives?.length) mpParts.push(`<strong>Deriva en:</strong> ${mp.derivatives.join(", ")}`);
+    if (mp.usesBases?.length) mpParts.push(`<strong>Usa bases:</strong> ${baseLabels(mp.usesBases)}`);
+    if (mp.leavesBases?.length) mpParts.push(`<strong>Deja bases:</strong> ${baseLabels(mp.leavesBases)}`);
+    if (mp.derivatives?.length) mpParts.push(`<strong>Deriva en:</strong> ${recipeLabels(mp.derivatives)}`);
     const mpHtml = mpParts.length ? mpParts.join("<br>") : "Sin relaciones de meal prep";
 
     // Pro Tip
@@ -3028,7 +3058,7 @@ function openRecipeDetail(recipeId) {
         <div class="rd-hero">
             <h3 class="rd-title">${escapeHtml(recipe.name)}</h3>
             <div class="rd-badges">
-                <span class="rd-badge"><span class="material-symbols-outlined" aria-hidden="true">restaurant</span>${escapeHtml(FAMILY_LABELS[recipe.family] || capitalize(recipe.family || ""))}</span>
+                <span class="rd-badge"><span class="material-symbols-outlined" aria-hidden="true">restaurant</span>${escapeHtml(familyLabel(recipe.family))}</span>
                 <span class="rd-badge"><span class="material-symbols-outlined" aria-hidden="true">schedule</span>${recipe.timeMin} min</span>
                 <span class="rd-badge"><span class="material-symbols-outlined" aria-hidden="true">flatware</span>${escapeHtml(recipe.format || "")}</span>
                 ${recipe.servings ? `<span class="rd-badge"><span class="material-symbols-outlined" aria-hidden="true">groups</span>${recipe.servings} porc.</span>` : ""}
@@ -3387,18 +3417,17 @@ function loadRecipeFilters() {
         getAllFamilies().forEach((family) => {
             const option = document.createElement("option");
             option.value = family;
-            option.textContent = family.charAt(0).toUpperCase() + family.slice(1);
+            option.textContent = familyLabel(family);
             familySelect.appendChild(option);
         });
     }
 
     const mealTypeSelect = document.getElementById("recipeFilterMealType");
     if (mealTypeSelect && mealTypeSelect.options.length <= 1) {
-        const mealTypeLabels = { comida: "Comida", desayuno: "Desayuno", cena: "Cena", colacion: "Colación", comida_indulgente: "Comida no tan sana", postre: "Postre" };
         getAllMealTypes().forEach((type) => {
             const option = document.createElement("option");
             option.value = type;
-            option.textContent = mealTypeLabels[type] || (type.charAt(0).toUpperCase() + type.slice(1));
+            option.textContent = mealTypeLabel(type);
             mealTypeSelect.appendChild(option);
         });
     }
@@ -3426,11 +3455,7 @@ function renderRecipes() {
     }
 
     if (_recipesFilterState.search) {
-        const search = _recipesFilterState.search.toLowerCase();
-        recipes = recipes.filter((r) =>
-            r.name.toLowerCase().includes(search) ||
-            (r.description && r.description.toLowerCase().includes(search))
-        );
+        recipes = recipes.filter((r) => recipeMatchesSearch(r, _recipesFilterState.search));
     }
 
     // Sort recipes
@@ -3462,7 +3487,7 @@ function renderRecipes() {
         <article class="recipe-card" data-recipe-id="${recipe.id}">
             <div class="recipe-card-header">
                 <h3 class="recipe-card-title">${escapeHtml(recipe.name)}</h3>
-                <span class="recipe-family-badge">${recipe.family}</span>
+                <span class="recipe-family-badge">${escapeHtml(familyLabel(recipe.family))}</span>
             </div>
             <p class="recipe-card-description">${escapeHtml(recipe.description || "")}</p>
             <div class="recipe-card-meta">
@@ -3472,11 +3497,11 @@ function renderRecipes() {
                 </span>
                 <span class="recipe-meta-item">
                     <span class="material-symbols-outlined" aria-hidden="true">psychology</span>
-                    ${recipe.effort}
+                    ${escapeHtml(EFFORT_LABELS[recipe.effort] || recipe.effort)}
                 </span>
                 <span class="recipe-meta-item">
                     <span class="material-symbols-outlined" aria-hidden="true">restaurant</span>
-                    ${recipe.mealType}
+                    ${escapeHtml(mealTypeLabel(recipe.mealType))}
                 </span>
                 ${recipe.lowFriction ? '<span class="recipe-meta-item low-friction-badge">⚡ Rápido</span>' : ""}
             </div>
