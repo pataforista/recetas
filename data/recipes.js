@@ -130,7 +130,7 @@ export const RECIPES = [
         "name": "Ensalada tibia de nopales, frijol negro y queso fresco",
         "family": "leguminosas",
         "format": "lechuga",
-        "description": "Nopales cocidos, frijol de olla y queso freso. Equilibrio NiME perfecto.",
+        "description": "Nopales cocidos, frijol de olla y queso fresco. Equilibrio NiME perfecto.",
         "servings": 2,
         "timeMin": 15,
         "effort": "bajo",
@@ -230,7 +230,7 @@ export const RECIPES = [
         "id": "caldo_res_nopales_verduras",
         "name": "Caldo de res con nopales y verduras",
         "family": "res",
-        "format": "plato",
+        "format": "caldo",
         "description": "Carne de res magra, caldo lento, chayote, calabaza y abundantes nopales.",
         "servings": 4,
         "timeMin": 60,
@@ -330,7 +330,7 @@ export const RECIPES = [
         "name": "Frijoles charros con atún",
         "family": "leguminosas",
         "format": "plato",
-        "description": "Frijol pinto, jalapeño y atún fresco para una proteína completa y fibra.",
+        "description": "Frijol negro de olla, chile serrano y atún fresco para una proteína completa y fibra.",
         "servings": 4,
         "timeMin": 30,
         "effort": "bajo",
@@ -1135,7 +1135,7 @@ export const RECIPES = [
         "name": "Ensalada Caesar con Pollo Grill",
         "family": "pollo",
         "format": "lechuga",
-        "description": "Lechuga orejona, pechuga a la plancha y aderezo de yogurt y anchos. Crujiente y fresca.",
+        "description": "Lechuga orejona, pechuga a la plancha y aderezo de yogurt y anchoas. Crujiente y fresca.",
         "servings": 2,
         "timeMin": 20,
         "effort": "bajo",
@@ -1517,9 +1517,7 @@ export const RECIPES = [
             "energyDensity": "media"
         },
         "mealPrep": {
-            "usesBases": [
-                "pollo_deshebrado"
-            ],
+            "usesBases": [],
             "leavesBases": [],
             "derivatives": []
         }
@@ -1538,19 +1536,19 @@ export const RECIPES = [
         "ingredientsRequired": [
             "tortilla_maiz",
             "queso_fresco",
-            "chile_poblano"
+            "chile_poblano",
+            "frijol"
         ],
         "ingredientsOptional": [
-            "frijol",
             "epazote"
         ],
         "steps": [
             "Asa los chiles poblanos sobre la flama o en un comal hasta que la piel se ampolle, unos 5 min; mételos en una bolsa de plástico 10 min y pélalos.",
             "Corta los chiles poblanos en rajas delgadas, retirando las semillas.",
-            "Si tienes frijoles negros cocidos, lícualos con un poco de su caldo y epazote hasta lograr una salsa tersa; caliéntala en un sartén a fuego bajo.",
+            "Licúa los frijoles negros cocidos con un poco de su caldo y, si tienes, epazote hasta lograr una salsa tersa; caliéntala en un sartén a fuego bajo.",
             "Calienta las tortillas de maíz una por una en un comal, unos 20 seg por lado, hasta que estén suaves.",
             "Rellena cada tortilla con las rajas de poblano y queso fresco desmoronado; enróllalas y acomódalas en un plato.",
-            "Baña las enchiladas con la salsa de frijol caliente (o con un poco de caldo sazonado si no tienes frijoles) y espolvorea más queso fresco encima.",
+            "Baña las enchiladas con la salsa de frijol caliente y espolvorea más queso fresco encima.",
             "Sirve de inmediato, bien calientes."
         ],
         "cravings": [
@@ -1635,7 +1633,7 @@ export const RECIPES = [
         "lowFriction": false,
         "ingredientsRequired": [
             "masa_maiz",
-            "lenteja",
+            "garbanzo",
             "hongo",
             "cebolla",
             "ajo"
@@ -1646,10 +1644,10 @@ export const RECIPES = [
             "queso_fresco"
         ],
         "steps": [
-            "Cuece las lentejas en agua con sal hasta que estén suaves, unos 20 min; escúrrelas y machácalas hasta formar una pasta.",
-            "Pica finamente la cebolla y el ajo; sofríelos en un poco de aceite 3 min hasta que acitronen, incorpóralos a la pasta de lentejas y sazona con sal.",
+            "Escurre el garbanzo cocido y machácalo hasta formar una pasta; si partes de garbanzo seco, remójalo la noche anterior y cuécelo en agua con sal hasta que esté suave.",
+            "Pica finamente la cebolla y el ajo; sofríelos en un poco de aceite 3 min hasta que acitronen, incorpóralos a la pasta de garbanzo y sazona con sal.",
             "Amasa la masa de maíz con un poco de agua tibia hasta que esté suave y no se agriete en los bordes.",
-            "Forma bolitas de masa, haz un hueco en el centro con los dedos y rellena con la pasta de lentejas; cierra y da forma ovalada de tlacoyo, aplanando ligeramente.",
+            "Forma bolitas de masa, haz un hueco en el centro con los dedos y rellena con la pasta de garbanzo; cierra y da forma ovalada de tlacoyo, aplanando ligeramente.",
             "Cuece los tlacoyos en un comal a fuego medio 4-5 min por lado, hasta que la masa esté cocida y con manchitas doradas.",
             "Rebana los hongos y saltéalos en un sartén con un poco de aceite 5 min hasta que doren; sazona con sal (si tienes epazote, agrégalo picado).",
             "Sirve los tlacoyos con los hongos salteados encima; si tienes, añade salsa verde y queso fresco desmoronado."
@@ -1776,7 +1774,7 @@ export const RECIPES = [
     },
     {
         "id": "lentejas_huevo_poached",
-        "name": "Lentejas NiME con Huevo Ponché",
+        "name": "Lentejas NiME con Huevo Pochado",
         "family": "leguminosas",
         "format": "bowl",
         "description": "Súper bowl de hierro y fibra. Las lentejas y el huevo crean una proteína completa.",
@@ -1869,9 +1867,7 @@ export const RECIPES = [
             "energyDensity": "media"
         },
         "mealPrep": {
-            "usesBases": [
-                "pollo_deshebrado"
-            ],
+            "usesBases": [],
             "leavesBases": [],
             "derivatives": []
         }
@@ -2167,7 +2163,7 @@ export const RECIPES = [
         "id": "tostadas_vietnamitas_nime",
         "name": "Tostadas Frescas de Pollo y Hierbas",
         "family": "pollo",
-        "format": "plato",
+        "format": "tostada",
         "description": "Tostadas de frijol y pollo deshebrado con hierbas frescas (menta, albahaca y cilantro). Máxima frescura.",
         "servings": 2,
         "timeMin": 15,
@@ -2175,6 +2171,7 @@ export const RECIPES = [
         "mealType": "comida",
         "lowFriction": true,
         "ingredientsRequired": [
+            "tostada",
             "frijol",
             "pollo_deshebrado",
             "albahaca",
@@ -2228,6 +2225,7 @@ export const RECIPES = [
         "lowFriction": false,
         "ingredientsRequired": [
             "masa_maiz",
+            "hoja_maiz",
             "queso_oaxaca",
             "elote",
             "chile_poblano"
@@ -2507,7 +2505,7 @@ export const RECIPES = [
         "id": "tortas_ahogadas_nime",
         "name": "Tortas Ahogadas",
         "family": "cerdo",
-        "format": "taco",
+        "format": "sandwich",
         "description": "Carnitas magras en birote o bolillo, ahogadas en salsa de jitomate y chile de árbol.",
         "servings": 4,
         "timeMin": 60,
@@ -2558,7 +2556,7 @@ export const RECIPES = [
         "id": "sausage_sliders_cranberry_apple_nime",
         "name": "Sliders de Cerdo con Slaw de Manzana y Arándano",
         "family": "cerdo",
-        "format": "taco",
+        "format": "sandwich",
         "description": "Mini hamburguesas de cerdo magro con ensalada fresca de col, manzana y arándanos. Contraste fibra-proteína.",
         "servings": 4,
         "timeMin": 25,
@@ -2570,19 +2568,19 @@ export const RECIPES = [
             "repollo",
             "manzana",
             "arandanos_secos",
-            "mostaza"
+            "mostaza",
+            "pan_integral"
         ],
         "ingredientsOptional": [
             "nuez",
-            "queso_fresco",
-            "pan_integral"
+            "queso_fresco"
         ],
         "steps": [
             "Muele o pica finamente el lomo de cerdo hasta obtener una textura de carne molida; sazona con sal y forma mini hamburguesas (sliders).",
             "Cocina los sliders en un sartén con un poco de aceite a fuego medio, 3-4 min por lado, hasta que estén bien cocidos por dentro.",
             "Ralla el repollo y la manzana; mézclalos con los arándanos secos y una cucharada de mostaza para hacer el slaw.",
             "Si tienes, agrega nueces picadas al slaw para dar textura.",
-            "Corta los panecillos por la mitad; si tienes, usa pan integral.",
+            "Corta los panes integrales por la mitad.",
             "Arma los sliders colocando la carne sobre el pan, corona con el slaw de manzana y arándano; si tienes, agrega queso fresco.",
             "Sirve de inmediato."
         ],
@@ -2647,9 +2645,7 @@ export const RECIPES = [
             "energyDensity": "media"
         },
         "mealPrep": {
-            "usesBases": [
-                "frijoles_olla"
-            ],
+            "usesBases": [],
             "leavesBases": [],
             "derivatives": []
         }
@@ -2714,10 +2710,11 @@ export const RECIPES = [
         "mealType": "comida",
         "lowFriction": true,
         "ingredientsRequired": [
-            "pimenton",
+            "pimiento_morron",
             "coliflor",
             "ajo",
-            "parmesano"
+            "parmesano",
+            "pimenton"
         ],
         "ingredientsOptional": [
             "cebolla",
@@ -2962,7 +2959,7 @@ export const RECIPES = [
         "lowFriction": true,
         "ingredientsRequired": [
             "lenteja",
-            "pan_bolillo",
+            "masa_madre",
             "espinaca"
         ],
         "ingredientsOptional": [
@@ -2973,7 +2970,7 @@ export const RECIPES = [
         "steps": [
             "Calienta la lenteja cocida en una olla con un poco de agua o caldo; si tienes, agrega ajo picado y cocina 8 min, hasta que esté bien caliente y ligeramente espesa.",
             "Agrega la espinaca y cocina 2 min más, solo hasta que se marchite.",
-            "Corta el bolillo en rebanadas y tuéstalo en el horno o comal 5 min, hasta que esté crujiente.",
+            "Corta el pan de masa madre en rebanadas y tuéstalo en el horno o comal 5 min, hasta que esté crujiente.",
             "Si tienes, pica el jitomate en cubos.",
             "Sirve las lentejas con espinaca en un tazón; si tienes, agrega jitomate picado y un chorrito de limón.",
             "Acompaña con el pan tostado a un lado."
@@ -2992,9 +2989,7 @@ export const RECIPES = [
             "energyDensity": "baja"
         },
         "mealPrep": {
-            "usesBases": [
-                "frijoles_olla"
-            ],
+            "usesBases": [],
             "leavesBases": [],
             "derivatives": []
         }
@@ -3092,9 +3087,7 @@ export const RECIPES = [
             "energyDensity": "baja"
         },
         "mealPrep": {
-            "usesBases": [
-                "frijoles_olla"
-            ],
+            "usesBases": [],
             "leavesBases": [],
             "derivatives": []
         }
@@ -3189,9 +3182,7 @@ export const RECIPES = [
             "energyDensity": "baja"
         },
         "mealPrep": {
-            "usesBases": [
-                "frijoles_olla"
-            ],
+            "usesBases": [],
             "leavesBases": [
                 "tortitas_lenteja"
             ],
@@ -3775,9 +3766,7 @@ export const RECIPES = [
             "energyDensity": "media"
         },
         "mealPrep": {
-            "usesBases": [
-                "frijoles_olla"
-            ],
+            "usesBases": [],
             "leavesBases": [],
             "derivatives": []
         }
@@ -4287,7 +4276,7 @@ export const RECIPES = [
         "name": "Flautas de Carne y Queso",
         "family": "maiz",
         "format": "tortilla",
-        "description": "Tortillas enrolladas crujientes rellenas de carne deshebrada y queso, fritas hasta doradas.",
+        "description": "Tortillas enrolladas crujientes rellenas de carne molida y queso, fritas hasta dorar.",
         "servings": 4,
         "timeMin": 25,
         "effort": "bajo",
@@ -4446,6 +4435,7 @@ export const RECIPES = [
         "lowFriction": false,
         "ingredientsRequired": [
             "tamal_masa",
+            "hoja_maiz",
             "queso_amarillo",
             "rajas_poblano"
         ],
@@ -4486,7 +4476,7 @@ export const RECIPES = [
         "name": "Chimichangas de Carne",
         "family": "maiz",
         "format": "burrito",
-        "description": "Burritos grandes de carne deshebrada y queso, fritos hasta crujientes y dorados.",
+        "description": "Burritos grandes de carne molida y queso, fritos hasta quedar crujientes y dorados.",
         "servings": 4,
         "timeMin": 20,
         "effort": "bajo",
@@ -4734,16 +4724,17 @@ export const RECIPES = [
         "lowFriction": true,
         "ingredientsRequired": [
             "fresa",
-            "leche"
+            "leche_coco"
         ],
         "ingredientsOptional": [
             "nuez",
-            "menta"
+            "menta",
+            "vainilla"
         ],
         "steps": [
             "Lava y rebana las fresas en mitades o cuartos, según su tamaño.",
-            "Vierte la leche bien fría en un tazón y bate con batidora de mano 3-4 min hasta que espese y forme una crema ligera y espumosa.",
-            "Si quieres, endulza la crema con un poco de azúcar al gusto.",
+            "Vierte la leche de coco bien fría (usa la parte espesa de la lata refrigerada) en un tazón y bate con batidora de mano 3-4 min hasta que espese y forme una crema ligera y espumosa.",
+            "Si quieres, endulza la crema con un poco de azúcar al gusto y, si tienes, agrega esencia de vainilla.",
             "Distribuye las fresas en tazones individuales.",
             "Corona con la crema batida.",
             "Si tienes, agrega nuez picada y hojas de menta para decorar.",
@@ -5227,9 +5218,7 @@ export const RECIPES = [
             "energyDensity": "media"
         },
         "mealPrep": {
-            "usesBases": [
-                "arroz_blanco"
-            ],
+            "usesBases": [],
             "leavesBases": [],
             "derivatives": []
         }
@@ -5827,7 +5816,7 @@ export const RECIPES = [
         "name": "Chiles Rellenos de Queso",
         "family": "verduras",
         "format": "plato",
-        "description": "Chile poblano relleno de queso en caldillo de jitomate. Clásico de domingo, versión al horno.",
+        "description": "Chile poblano relleno de queso en caldillo de jitomate. Clásico de domingo, capeado tradicional.",
         "servings": 4,
         "timeMin": 45,
         "effort": "medio",
@@ -5979,53 +5968,612 @@ export const RECIPES = [
             "leavesBases": [],
             "derivatives": []
         }
-    }
-,
+    },
     {
         "id": "sopa_de_milpa_guias",
         "name": "Sopa de Milpa Tradicional",
         "family": "verduras",
         "format": "caldo",
-        "description": "Una celebraci�n de la milpa: calabacita, elote y flor de calabaza en un caldo ligero con epazote.",
+        "description": "Una celebración de la milpa: calabacita, elote y flor de calabaza en un caldo ligero con epazote.",
         "servings": 4,
         "timeMin": 25,
         "effort": "bajo",
         "mealType": "comida",
         "lowFriction": true,
-        "ingredientsRequired": ["calabacita", "elote", "flor_calabaza"],
-        "ingredientsOptional": ["cebolla", "jitomate", "epazote", "chile_poblano"],
-        "cravings": ["reconfortante", "caldo"],
-        "steps": [
-            "Limpia la flor de calabaza retirando el tallo y el pistilo.",
-            "En una olla, sofr�e cebolla y jitomate (5m).",
-            "Agrega agua o caldo, elote y hierve 10m.",
-            "A�ade calabacita y epazote, cocina 5m m�s.",
-            "Apaga, agrega flor de calabaza, tapa y reposa 2m.",
-            "Sazona con sal y sirve."
+        "ingredientsRequired": [
+            "calabacita",
+            "elote",
+            "flor_calabaza"
         ],
-        "seasonalBoostIngredients": ["flor_calabaza", "calabacita", "elote"]
+        "ingredientsOptional": [
+            "cebolla",
+            "jitomate",
+            "epazote",
+            "chile_poblano"
+        ],
+        "steps": [
+            "Limpia la flor de calabaza retirando el tallo y el pistilo; corta la calabacita en cubos y desgrana el elote.",
+            "Si tienes, pica la cebolla, el jitomate y el chile poblano en cubos pequeños, y sofríelos en una olla con un poco de aceite 5 min hasta que suavicen.",
+            "Agrega agua o caldo junto con el elote y deja hervir 10 min.",
+            "Añade la calabacita y, si tienes, unas ramas de epazote; cocina 5 min más hasta que la calabacita esté tierna.",
+            "Apaga el fuego, agrega la flor de calabaza, tapa y deja reposar 2 min para que se cueza con el calor residual.",
+            "Sazona con sal al gusto y sirve caliente."
+        ],
+        "cravings": [
+            "reconfortante",
+            "caldoso",
+            "ligero"
+        ],
+        "seasonalBoostIngredients": [
+            "flor_calabaza",
+            "calabacita",
+            "elote"
+        ],
+        "profile": {
+            "fiber": "alta",
+            "protein": "baja",
+            "satFat": "baja",
+            "glyLoad": "baja",
+            "vegetableVolume": "muy alto",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        }
     },
     {
         "id": "chayotes_rellenos_atun",
-        "name": "Chayotes Rellenos de At�n a la Mexicana",
+        "name": "Chayotes Rellenos de Atún a la Mexicana",
         "family": "pescados",
         "format": "plato",
-        "description": "Chayotes tiernos rellenos con una mezcla nutritiva de at�n.",
+        "description": "Chayotes tiernos rellenos con una mezcla nutritiva de atún a la mexicana.",
         "servings": 2,
         "timeMin": 30,
         "effort": "medio",
         "mealType": "comida",
         "lowFriction": false,
-        "ingredientsRequired": ["chayote", "atun", "jitomate"],
-        "ingredientsOptional": ["cebolla", "elote", "queso_fresco", "chile_serrano"],
-        "cravings": ["saludable", "fresco"],
-        "steps": [
-            "Corta chayotes a la mitad y cuece en agua con sal 20m.",
-            "Escurre at�n y pica verduras.",
-            "Retira centro del chayote cocido y pica la pulpa.",
-            "Sofr�e cebolla, tomate, chile, at�n y pulpa.",
-            "Rellena chayotes con el guiso."
+        "ingredientsRequired": [
+            "chayote",
+            "atun",
+            "jitomate"
         ],
-        "seasonalBoostIngredients": ["chayote"]
+        "ingredientsOptional": [
+            "cebolla",
+            "elote",
+            "queso_fresco",
+            "chile_serrano"
+        ],
+        "steps": [
+            "Corta los chayotes a la mitad a lo largo y cuécelos en agua con sal 15-20 min hasta que estén suaves pero firmes; escúrrelos y deja entibiar.",
+            "Escurre el atún de lata y pica finamente el jitomate; si tienes, pica también la cebolla y el chile serrano.",
+            "Retira el centro de cada mitad de chayote con una cuchara (dejando un borde firme) y pica la pulpa.",
+            "Calienta un poco de aceite en un sartén y sofríe la cebolla y el chile serrano 2 min; agrega el jitomate, el elote (si tienes), la pulpa de chayote y el atún, y cocina 5 min. Sazona con sal.",
+            "Rellena las mitades de chayote con el guiso, corona con queso fresco desmoronado si tienes y sirve caliente."
+        ],
+        "cravings": [
+            "saludable",
+            "fresco",
+            "ligero"
+        ],
+        "seasonalBoostIngredients": [
+            "chayote"
+        ],
+        "profile": {
+            "fiber": "alta",
+            "protein": "alta",
+            "satFat": "baja",
+            "glyLoad": "baja",
+            "vegetableVolume": "muy alto",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        }
+    },
+    {
+        "id": "trucha_horno_calabacita",
+        "name": "Salmón o Trucha al Horno con Calabacita y Limón",
+        "family": "pescados",
+        "format": "plato",
+        "description": "Filete de trucha o salmón horneado sobre cama de calabacita con ajo y limón.",
+        "servings": 2,
+        "timeMin": 25,
+        "effort": "bajo",
+        "mealType": "comida",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "salmon",
+            "calabacita",
+            "limon",
+            "aceite_oliva",
+            "ajo"
+        ],
+        "ingredientsOptional": [
+            "oregano",
+            "cebolla_morada"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "salmon",
+                "amount": 300,
+                "unit": "g",
+                "notes": "2 filetes; también sirve trucha"
+            },
+            {
+                "id": "calabacita",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "limon",
+                "amount": 1,
+                "unit": "pieza"
+            },
+            {
+                "id": "aceite_oliva",
+                "amount": 1,
+                "unit": "cucharada"
+            },
+            {
+                "id": "ajo",
+                "amount": 2,
+                "unit": "dientes"
+            },
+            {
+                "id": "oregano",
+                "amount": 1,
+                "unit": "cucharadita"
+            },
+            {
+                "id": "cebolla_morada",
+                "amount": "1/4",
+                "unit": "pieza"
+            }
+        ],
+        "steps": [
+            "Precalienta el horno a 200 °C.",
+            "Corta las calabacitas en rodajas (y la cebolla morada si tienes) y colócalas en una charola con aceite de oliva, ajo picado y sal.",
+            "Acomoda los filetes de salmón (o trucha) encima, baña con jugo de limón y espolvorea orégano si tienes.",
+            "Hornea 15-18 min hasta que el pescado esté opaco y se desmenuce fácil con un tenedor.",
+            "Sirve caliente."
+        ],
+        "cravings": [
+            "ligero",
+            "saludable",
+            "fresco"
+        ],
+        "profile": {
+            "fiber": "media",
+            "protein": "alta",
+            "satFat": "baja",
+            "glyLoad": "baja",
+            "vegetableVolume": "alto",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        }
+    },
+    {
+        "id": "enfrijoladas_huevo_espinaca",
+        "name": "Enfrijoladas de Huevo Revuelto con Espinaca",
+        "family": "huevo",
+        "format": "tortilla",
+        "description": "Tortillas bañadas en salsa de frijol negro rellenas de huevo revuelto con espinaca.",
+        "servings": 2,
+        "timeMin": 15,
+        "effort": "bajo",
+        "mealType": "desayuno",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "tortilla_maiz",
+            "huevo",
+            "espinaca",
+            "frijol"
+        ],
+        "ingredientsOptional": [
+            "queso_fresco",
+            "cebolla",
+            "salsa_verde"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tortilla_maiz",
+                "amount": 4,
+                "unit": "piezas"
+            },
+            {
+                "id": "huevo",
+                "amount": 4,
+                "unit": "piezas"
+            },
+            {
+                "id": "espinaca",
+                "amount": 2,
+                "unit": "tazas"
+            },
+            {
+                "id": "frijol",
+                "amount": "1 1/2",
+                "unit": "tazas",
+                "notes": "cocido, con su caldo"
+            },
+            {
+                "id": "queso_fresco",
+                "amount": 50,
+                "unit": "g"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/4",
+                "unit": "pieza"
+            },
+            {
+                "id": "salsa_verde",
+                "amount": "1/2",
+                "unit": "taza"
+            }
+        ],
+        "steps": [
+            "Licúa el frijol negro con un poco de su caldo y caliéntalo en un sartén a fuego bajo hasta obtener una salsa tersa; sazona con sal.",
+            "En otro sartén, saltea la espinaca 1 min hasta marchitar, agrega los huevos batidos y revuelve 3 min hasta que cuajen.",
+            "Calienta las tortillas en un comal, pásalas por la salsa de frijol, rellena con el huevo y dóblalas.",
+            "Baña con más salsa de frijol y decora con queso fresco, cebolla y salsa verde si tienes."
+        ],
+        "cravings": [
+            "mexicano",
+            "reconfortante",
+            "llenador"
+        ],
+        "profile": {
+            "fiber": "alta",
+            "protein": "alta",
+            "satFat": "baja",
+            "glyLoad": "media",
+            "vegetableVolume": "alto",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [
+                "frijoles_olla"
+            ],
+            "leavesBases": [],
+            "derivatives": []
+        }
+    },
+    {
+        "id": "panela_asado_salsa_verde",
+        "name": "Queso Panela Asado en Salsa Verde con Nopales",
+        "family": "queso",
+        "format": "plato",
+        "description": "Rebanadas de queso panela dorado a la plancha bañadas en salsa verde con nopales.",
+        "servings": 2,
+        "timeMin": 15,
+        "effort": "bajo",
+        "mealType": "comida",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "panela",
+            "salsa_verde",
+            "nopal"
+        ],
+        "ingredientsOptional": [
+            "cebolla",
+            "cilantro",
+            "tortilla_maiz"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "panela",
+                "amount": 250,
+                "unit": "g"
+            },
+            {
+                "id": "salsa_verde",
+                "amount": "1 1/2",
+                "unit": "tazas"
+            },
+            {
+                "id": "nopal",
+                "amount": "1 1/2",
+                "unit": "tazas",
+                "notes": "cocidos"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/4",
+                "unit": "pieza"
+            },
+            {
+                "id": "cilantro",
+                "amount": 2,
+                "unit": "cucharadas"
+            },
+            {
+                "id": "tortilla_maiz",
+                "amount": 4,
+                "unit": "piezas"
+            }
+        ],
+        "steps": [
+            "Corta el queso panela en rebanadas gruesas y ásalas en un sartén antiadherente 2-3 min por lado hasta que doren.",
+            "En una cazuela, calienta la salsa verde junto con los nopales cocidos 5 min a fuego medio.",
+            "Acomoda el queso asado en un plato y báñalo con la salsa verde y los nopales.",
+            "Decora con cebolla y cilantro picados y acompaña con tortillas calientes si tienes."
+        ],
+        "cravings": [
+            "mexicano",
+            "rapido",
+            "saludable"
+        ],
+        "seasonalBoostIngredients": [
+            "nopal",
+            "cilantro"
+        ],
+        "profile": {
+            "fiber": "alta",
+            "protein": "alta",
+            "satFat": "media",
+            "glyLoad": "baja",
+            "vegetableVolume": "alto",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [
+                "salsa_verde",
+                "nopales_cocidos"
+            ],
+            "leavesBases": [],
+            "derivatives": []
+        }
+    },
+    {
+        "id": "cerdo_salsa_verde_verdolagas",
+        "name": "Lomo de Cerdo en Salsa Verde con Verdolagas",
+        "family": "cerdo",
+        "format": "plato",
+        "description": "Guiso tradicional ligero con lomo de cerdo magro, salsa verde y verdolagas frescas.",
+        "servings": 4,
+        "timeMin": 40,
+        "effort": "medio",
+        "mealType": "comida",
+        "lowFriction": false,
+        "ingredientsRequired": [
+            "cerdo_magro",
+            "salsa_verde",
+            "verdolaga",
+            "cebolla"
+        ],
+        "ingredientsOptional": [
+            "frijol",
+            "ajo"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "cerdo_magro",
+                "amount": 500,
+                "unit": "g",
+                "notes": "lomo"
+            },
+            {
+                "id": "salsa_verde",
+                "amount": 2,
+                "unit": "tazas"
+            },
+            {
+                "id": "verdolaga",
+                "amount": 3,
+                "unit": "tazas",
+                "notes": "o espinacas"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/2",
+                "unit": "pieza"
+            },
+            {
+                "id": "frijol",
+                "amount": 1,
+                "unit": "taza"
+            },
+            {
+                "id": "ajo",
+                "amount": 2,
+                "unit": "dientes"
+            }
+        ],
+        "steps": [
+            "Corta el lomo de cerdo en cubos medianos y sazona con sal.",
+            "Sella el cerdo en una olla con un poco de aceite junto con la cebolla (y ajo si tienes) 6-8 min hasta dorar.",
+            "Vierte la salsa verde y 1/2 taza de agua, tapa y cuece a fuego bajo 20 min hasta que la carne esté suave.",
+            "Incorpora las verdolagas limpias y cocina 5 min más.",
+            "Sirve caliente, acompañado de frijoles de la olla si tienes."
+        ],
+        "cravings": [
+            "mexicano",
+            "reconfortante",
+            "picante"
+        ],
+        "seasonalBoostIngredients": [
+            "verdolaga"
+        ],
+        "profile": {
+            "fiber": "alta",
+            "protein": "alta",
+            "satFat": "baja",
+            "glyLoad": "baja",
+            "vegetableVolume": "muy alto",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [
+                "salsa_verde"
+            ],
+            "leavesBases": [],
+            "derivatives": []
+        }
+    },
+    {
+        "id": "avena_salada_huevo_aguacate",
+        "name": "Avena Salada con Huevo y Aguacate",
+        "family": "cereales",
+        "format": "bowl",
+        "description": "Bowl tibio de avena cocida en caldo con huevo estrellado y aguacate. Saciante y rico en fibra.",
+        "servings": 2,
+        "timeMin": 15,
+        "effort": "bajo",
+        "mealType": "desayuno",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "avena",
+            "huevo",
+            "aguacate"
+        ],
+        "ingredientsOptional": [
+            "caldo_pollo",
+            "espinaca",
+            "cilantro",
+            "limon"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "avena",
+                "amount": 1,
+                "unit": "taza"
+            },
+            {
+                "id": "huevo",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "aguacate",
+                "amount": "1/2",
+                "unit": "pieza"
+            },
+            {
+                "id": "espinaca",
+                "amount": "1/2",
+                "unit": "taza"
+            },
+            {
+                "id": "cilantro",
+                "amount": 2,
+                "unit": "cucharadas"
+            },
+            {
+                "id": "limon",
+                "amount": 1,
+                "unit": "pieza"
+            }
+        ],
+        "steps": [
+            "Cuece la avena en 2 tazas de agua o caldo con una pizca de sal 6-8 min a fuego medio hasta que espese; si tienes espinaca, agrégala en el último minuto.",
+            "Aparte, cocina los huevos estrellados o cocidos a tu gusto.",
+            "Sirve la avena en tazones, coloca el huevo encima y añade el aguacate en rebanadas.",
+            "Termina con cilantro, chile quebrado y unas gotas de limón si tienes."
+        ],
+        "cravings": [
+            "reconfortante",
+            "saludable",
+            "llenador"
+        ],
+        "profile": {
+            "fiber": "muy alta",
+            "protein": "alta",
+            "satFat": "baja",
+            "glyLoad": "baja",
+            "vegetableVolume": "medio",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        }
+    },
+    {
+        "id": "pudin_chia_mango_yogurt",
+        "name": "Pudín de Chía con Mango y Yogurt Griego",
+        "family": "postres",
+        "format": "bowl",
+        "description": "Postre fresco y prebiótico de semillas de chía hidratadas con yogurt griego y mango.",
+        "servings": 2,
+        "timeMin": 10,
+        "effort": "bajo",
+        "mealType": "postre",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "semilla_chia",
+            "leche_almendra",
+            "yogurt_griego",
+            "mango"
+        ],
+        "ingredientsOptional": [
+            "canela_molida",
+            "nuez"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "semilla_chia",
+                "amount": 4,
+                "unit": "cucharadas"
+            },
+            {
+                "id": "leche_almendra",
+                "amount": 1,
+                "unit": "taza"
+            },
+            {
+                "id": "yogurt_griego",
+                "amount": "1/2",
+                "unit": "taza"
+            },
+            {
+                "id": "mango",
+                "amount": 1,
+                "unit": "pieza"
+            },
+            {
+                "id": "canela_molida",
+                "amount": "1/2",
+                "unit": "cucharadita"
+            },
+            {
+                "id": "nuez",
+                "amount": 2,
+                "unit": "cucharadas"
+            }
+        ],
+        "steps": [
+            "Mezcla las semillas de chía con la leche de almendra (y canela si tienes); revuelve bien para evitar grumos.",
+            "Refrigera al menos 2 horas o toda la noche hasta que tome consistencia de pudín.",
+            "Corta el mango en cubos pequeños.",
+            "Sirve en vasos alternando capas de pudín de chía, yogurt griego y mango; decora con nuez picada si tienes."
+        ],
+        "cravings": [
+            "dulce",
+            "fresco",
+            "saludable"
+        ],
+        "profile": {
+            "fiber": "muy alta",
+            "protein": "media",
+            "satFat": "baja",
+            "glyLoad": "baja",
+            "vegetableVolume": "bajo",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        }
     }
 ];
