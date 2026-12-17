@@ -1,13 +1,3 @@
-/**
- * RECIPES – Milpa NiME
- *
- * Base de datos de recetas optimizada para cocina mexicana cotidiana,
- * enfocada en accesibilidad, nutrición (NiME) y productos de temporada.
- *
- * Formato estándar documentado en data/RECIPE_FORMAT.md — sigue ese
- * formato al agregar o editar recetas.
- */
-
 export const RECIPES = [
     {
         "id": "enfrijoladas_verdes_nopales",
@@ -2090,52 +2080,59 @@ export const RECIPES = [
     },
     {
         "id": "sushi_roll_masa_maiz",
-        "name": "Sushi roll sin arroz (con pasta de maíz)",
+        "name": "Tacos de atún sellado con nopales",
         "family": "pescados",
-        "format": "bowl",
-        "description": "Adaptación creativa con base de masa, atún cocido, nopales y aguacate.",
+        "format": "taco",
+        "description": "Atún fresco sellado por fuera y rosado por dentro, con nopales asados, aguacate y salsa de limón en tortillas de maíz.",
         "servings": 2,
-        "timeMin": 30,
+        "timeMin": 25,
         "effort": "medio",
         "mealType": "comida",
         "lowFriction": false,
         "ingredientsRequired": [
-            "masa_maiz",
+            "tortilla_maiz",
             "atun_fresco",
-            "nopal"
+            "nopal",
+            "limon"
         ],
         "ingredientsOptional": [
             "aguacate",
-            "jengibre"
+            "cebolla_morada",
+            "chile_serrano",
+            "cilantro"
         ],
         "ingredientsDetailed": [
             {
-                "id": "masa_maiz",
-                "amount": 300,
-                "unit": "g"
+                "id": "tortilla_maiz",
+                "amount": 6,
+                "unit": "piezas"
             },
             {
                 "id": "atun_fresco",
-                "amount": 150,
+                "amount": 250,
                 "unit": "g",
-                "notes": "en tiras"
+                "notes": "en un trozo de 2-3 cm de grosor"
             },
             {
                 "id": "nopal",
-                "amount": 1,
-                "unit": "pieza",
-                "notes": "en tiras finas"
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "limpios"
+            },
+            {
+                "id": "limon",
+                "amount": 2,
+                "unit": "piezas"
             }
         ],
         "steps": [
-            "Cuece la masa de maíz con un poco de agua y sal en una olla a fuego bajo, moviendo constantemente, 8-10 min, hasta obtener una pasta espesa y moldeable; deja enfriar un poco.",
-            "Sella el atún fresco en un sartén con un poco de aceite 1-2 min por lado, dejando el centro rosado, y córtalo en tiras.",
-            "Cuece el nopal en tiras en agua con sal 5 min hasta que esté suave; escurre y deja enfriar.",
-            "Si tienes, corta el aguacate en tiras.",
-            "Extiende la masa de maíz sobre un plástico o papel encerado formando un rectángulo delgado.",
-            "Coloca las tiras de atún, nopal y, si tienes, aguacate y jengibre encima, y enrolla apretando bien con ayuda del plástico.",
-            "Corta el rollo en piezas con un cuchillo húmedo.",
-            "Sirve frío o a temperatura ambiente."
+            "Seca el atún con papel, sazónalo con sal y pimienta y déjalo a temperatura ambiente 10 min.",
+            "Asa los nopales enteros en un comal caliente 4-5 min por lado, hasta que cambien a verde olivo y suelten su baba; córtalos en tiras.",
+            "Si tienes, pica la cebolla morada y el chile serrano y déjalos en el jugo de un limón con una pizca de sal.",
+            "Calienta un sartén con unas gotas de aceite a fuego alto y sella el atún 1-1.5 min por lado; debe quedar dorado por fuera y rosado al centro.",
+            "Deja reposar el atún 2 min y rebánalo en tiras delgadas contra la fibra.",
+            "Calienta las tortillas en el comal.",
+            "Arma los tacos con nopal, atún y, si tienes, aguacate, la cebolla curtida y cilantro; termina con limón."
         ],
         "cravings": [
             "ligero",
@@ -2147,7 +2144,7 @@ export const RECIPES = [
             "protein": "alta",
             "satFat": "baja",
             "glyLoad": "media",
-            "vegetableVolume": "alto",
+            "vegetableVolume": "medio",
             "energyDensity": "baja"
         },
         "mealPrep": {
@@ -2157,7 +2154,7 @@ export const RECIPES = [
             "leavesBases": [],
             "derivatives": []
         },
-        "pro_tip": "Humedece tus manos con agua para extender la masa sin que se pegue."
+        "pro_tip": "Pide en la pescadería atún apto para comer poco cocido; si no lo es, séllalo 2-3 min por lado hasta cocerlo completo."
     },
     {
         "id": "pollo_jengibre_chino_mexicano",
@@ -2823,11 +2820,11 @@ export const RECIPES = [
     },
     {
         "id": "hazelnut_nime_ocasional",
-        "name": "Slice de Avellana y Chocolate NiME",
+        "name": "Pastel de avellana y chocolate sin harina NiME",
         "family": "postres",
         "format": "plato",
-        "description": "Postre para ocasiones especiales. Versión NiME con sustitución de azúcar por monkfruit y harina de avellana.",
-        "servings": 6,
+        "description": "Pastel denso de avellana molida, huevo y chocolate amargo, sin harina de trigo. Endulzado con monkfruit; postre de ocasión.",
+        "servings": 8,
         "timeMin": 60,
         "effort": "alto",
         "mealType": "postre",
@@ -2835,40 +2832,42 @@ export const RECIPES = [
         "ingredientsRequired": [
             "avellana",
             "huevo",
-            "leche"
+            "chocolate_amargo"
         ],
         "ingredientsOptional": [
-            "chocolate_amargo",
             "monkfruit",
-            "limon"
+            "mantequilla",
+            "vainilla"
         ],
         "ingredientsDetailed": [
             {
                 "id": "avellana",
-                "amount": 150,
+                "amount": 200,
                 "unit": "g",
-                "notes": "tostada"
+                "notes": "tostada y sin piel"
             },
             {
                 "id": "huevo",
-                "amount": 3,
-                "unit": "piezas"
+                "amount": 4,
+                "unit": "piezas",
+                "notes": "claras y yemas separadas"
             },
             {
-                "id": "leche",
-                "amount": 1,
-                "unit": "taza"
+                "id": "chocolate_amargo",
+                "amount": 100,
+                "unit": "g",
+                "notes": "70% cacao o más"
             }
         ],
         "steps": [
-            "Precalienta el horno a 180°C y engrasa un molde rectangular.",
-            "Muele las avellanas en un procesador hasta obtener una harina gruesa.",
-            "Bate los huevos con el monkfruit (o azúcar al gusto, si no tienes) hasta que blanqueen y dupliquen su volumen, unos 5 min.",
-            "Incorpora la leche poco a poco, alternando con la harina de avellana, hasta obtener una mezcla homogénea; si tienes, agrega ralladura de limón.",
-            "Vierte la mezcla en el molde y hornea 30-35 min, hasta que al insertar un palillo salga limpio.",
-            "Deja enfriar por completo antes de desmoldar.",
-            "Si tienes, derrite el chocolate amargo y báñalo sobre el pastel antes de rebanar.",
-            "Corta en rebanadas y sirve."
+            "Precalienta el horno a 175°C y forra con papel un molde redondo de 20-22 cm.",
+            "Muele las avellanas en un procesador hasta tener una harina fina, sin llegar a pasta.",
+            "Derrite el chocolate a baño maría (si tienes, con 2 cucharadas de mantequilla) y deja que se entibie.",
+            "Bate las yemas con el monkfruit (o azúcar al gusto, si no tienes) y la vainilla hasta que aclaren, unos 3 min; incorpora el chocolate tibio y luego la avellana molida.",
+            "Bate las claras con una pizca de sal a punto de nieve firme.",
+            "Integra las claras a la mezcla de chocolate en tres partes, con movimientos envolventes para no perder el aire.",
+            "Vierte en el molde y hornea 25-30 min, hasta que el centro esté firme y un palillo salga con migas húmedas.",
+            "Deja enfriar por completo en el molde antes de desmoldar y rebanar; se corta mejor al día siguiente."
         ],
         "cravings": [
             "dulce",
@@ -2887,7 +2886,7 @@ export const RECIPES = [
             "leavesBases": [],
             "derivatives": []
         },
-        "pro_tip": "Tuesta las avellanas y frótalas en un trapo para quitarles la piel amarga."
+        "pro_tip": "Tuesta las avellanas 10 min a 175°C y frótalas en un trapo para quitarles la piel amarga."
     },
     {
         "id": "chileatole_nime",
