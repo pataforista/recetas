@@ -1,4 +1,4 @@
-const CACHE_NAME = 'milpa-nime-v16';
+const CACHE_NAME = 'milpa-nime-v17';
 const ASSETS = [
   './',
   './index.html',

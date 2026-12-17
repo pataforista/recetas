@@ -298,6 +298,13 @@ function getCravingIcon(craving) {
     return icons[craving] || "mood";
 }
 
+/** Antojos de una receta. "Casero" (botón de la app) también abarca lo
+ *  reconfortante: antes ninguna receta tenía "casero" y ese botón no hacía nada. */
+function cravingsOf(recipe) {
+    const c = recipe.cravings || [];
+    return c.includes("reconfortante") && !c.includes("casero") ? [...c, "casero"] : c;
+}
+
 function humanizeCraving(value) {
     const table = {
         rapido: "Rápido",
@@ -615,6 +622,8 @@ function initRouting() {
     }
 
     window.addEventListener("popstate", (e) => {
+        // Atrás cierra primero cualquier diálogo abierto (compartir, elegir día…)
+        document.querySelectorAll(".modal-overlay:not(.hidden)").forEach(m => m.classList.add("hidden"));
         // Atrás/adelante con una receta: abrirla o cerrarla según la URL
         if (recipeIdFromHash()) { openRecipeFromHash(); return; }
         const keep = _keepBrowserOnPop;
@@ -1204,6 +1213,7 @@ let _lastQuickPickId = null;
 function mealTimeFactor(recipe, hour) {
     const t = recipe.mealType;
     if (t === "postre") return 0.35;
+    if (t === "cena") return hour >= 18 || hour < 2 ? 3 : hour >= 5 && hour < 11 ? 0.4 : 0.8;
     if (hour >= 5 && hour < 11) return t === "desayuno" ? 6 : t === "comida_indulgente" ? 0.6 : 1;
     if (t === "desayuno") return hour >= 11 && hour < 20 ? 0.1 : 0.5;
     return 1;
@@ -1219,7 +1229,7 @@ function randomPoolWeight(recipe, { maxTime, cravings, recentIds, ownedIds, hour
     const f = recipeFeasibility(recipe);
     let weight = f.score;
     if (recipe.timeMin > maxTime) weight -= 40;                                          // filtro suave de tiempo
-    if (cravings.length && (recipe.cravings || []).some(c => cravings.includes(c))) weight += 25;
+    if (cravings.length && cravingsOf(recipe).some(c => cravings.includes(c))) weight += 25;
     if (recentIds.has(recipe.id)) weight -= 30;                                          // evita repetir lo reciente
     if (daysSinceCooked(recipe.id) < 3) weight -= 40;                                    // ya la cocinaste esta semana
     if (ownedIds.size) {                                                                 // si hay inventario, lo prefiere
@@ -1368,7 +1378,7 @@ function handleSurprise() {
             if (p.ratio >= 0.8) reasons.push("Ingredientes muy comunes y fáciles de conseguir en México");
             if (p.recipe.lowFriction) reasons.push("Pocos pasos, sin complicaciones");
             if (p.recipe.timeMin <= 20) reasons.push(`Lista en ${p.recipe.timeMin} min`);
-            if ((p.recipe.cravings || []).some(c => cravings.includes(c))) reasons.push("Coincide con tu antojo");
+            if (cravingsOf(p.recipe).some(c => cravings.includes(c))) reasons.push("Coincide con tu antojo");
             if ((p.recipe.ingredientsRequired || []).some(id => MILPA_INGS.includes(id))) reasons.push("Bono: Base Milpa");
             if (!reasons.length) reasons.push("Idea factible para hoy");
             return { recipe: p.recipe, score: p.feas, reasons, requiredMatches: 1 };
@@ -1513,7 +1523,7 @@ function scoreRecipe(recipe, context) {
         score -= 15;
     }
 
-    const cravingMatches = recipe.cravings.filter((c) => context.cravings.includes(c));
+    const cravingMatches = cravingsOf(recipe).filter((c) => context.cravings.includes(c));
     // Moderate boost for cravings, prioritizing ingredients
     score += cravingMatches.length * 10;
     if (cravingMatches.length) reasons.push(`Coincide con tu antojo: ${cravingMatches.map(humanizeCraving).join(", ")}`);
@@ -3082,10 +3092,11 @@ function openRecipeDetail(recipeId) {
     titleEl.textContent = recipe.name;
 
     // Build ingredients HTML
-    const detailedIds = new Set((recipe.ingredientsDetailed || []).map(i => i.id || i));
-    const allRequired = recipe.ingredientsDetailed?.length
-        ? recipe.ingredientsDetailed
-        : recipe.ingredientsRequired.map(id => ({ id }));
+    // Las cantidades (ingredientsDetailed) se buscan por id; la lista de necesarios
+    // la define siempre ingredientsRequired. Antes, si había cantidades, los
+    // opcionales detallados aparecían como "necesarios".
+    const amountById = new Map((recipe.ingredientsDetailed || []).map(i => [i.id, i]));
+    const allRequired = (recipe.ingredientsRequired || []).map(id => amountById.get(id) || { id });
 
     const requiredHtml = allRequired.map(item => {
         const id = typeof item === "string" ? item : item.id;
@@ -3106,11 +3117,13 @@ function openRecipeDetail(recipeId) {
         return !state.inventory[id]?.has;
     }).length;
 
-    const optionalIngredients = recipe.ingredientsOptional?.filter(id => !detailedIds.has(id)) || [];
+    const optionalIngredients = (recipe.ingredientsOptional || []).filter(id => !(recipe.ingredientsRequired || []).includes(id));
     const optionalHtml = optionalIngredients.map(id => {
         const ing = INGREDIENTS.find(i => i.id === id);
         const name = ing ? ing.name : id;
-        return `<li class="rd-ingredient-item optional"><span class="rd-ingredient-name">${escapeHtml(name)}</span></li>`;
+        const d = amountById.get(id);
+        const amountStr = d?.amount ? `${d.amount}${d.unit ? " " + d.unit : ""}` : "";
+        return `<li class="rd-ingredient-item optional"><span class="rd-ingredient-name">${escapeHtml(name)}</span>${amountStr ? `<span class="rd-ingredient-amount">${escapeHtml(amountStr)}</span>` : ""}</li>`;
     }).join("");
 
     // Profile colors
@@ -3329,16 +3342,16 @@ function recipeShareUrl(recipe) {
 /** Reúne toda la información de la receta en un objeto listo para compartir */
 function buildRecipeSheet(recipe) {
     const ingName = (id) => INGREDIENTS.find(i => i.id === id)?.name || capitalize(String(id).replace(/_/g, " "));
-    const detailed = recipe.ingredientsDetailed?.length
-        ? recipe.ingredientsDetailed
-        : (recipe.ingredientsRequired || []).map(id => ({ id }));
-    const detailedIds = new Set(detailed.map(i => (typeof i === "string" ? i : i.id)));
-    const ingredients = detailed.map(item => {
-        const id = typeof item === "string" ? item : item.id;
+    const amountById = new Map((recipe.ingredientsDetailed || []).map(i => [i.id, i]));
+    const fmt = (id) => {
+        const item = amountById.get(id) || {};
         const amount = item.amount ? `${item.amount}${item.unit ? " " + item.unit : ""}` : "";
-        return { name: ingName(id) + (item.notes ? ` (${item.notes})` : ""), amount };
-    });
-    const optional = (recipe.ingredientsOptional || []).filter(id => !detailedIds.has(id)).map(ingName);
+        return { name: ingName(id) + (item.notes ? ` — ${item.notes}` : ""), amount };
+    };
+    const ingredients = (recipe.ingredientsRequired || []).map(fmt);
+    const optional = (recipe.ingredientsOptional || [])
+        .filter(id => !(recipe.ingredientsRequired || []).includes(id))
+        .map(id => { const f = fmt(id); return f.amount ? `${f.name} (${f.amount})` : f.name; });
     const meta = [
         { emoji: "⏱️", text: `${recipe.timeMin} min` },
         recipe.servings ? { emoji: "👥", text: `${recipe.servings} porciones` } : null,
