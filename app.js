@@ -615,6 +615,12 @@ function initRouting() {
     }
 
     window.addEventListener("popstate", (e) => {
+        // Atrás/adelante con una receta: abrirla o cerrarla según la URL
+        if (recipeIdFromHash()) { openRecipeFromHash(); return; }
+        const keep = _keepBrowserOnPop;
+        _keepBrowserOnPop = false;
+        const browser = document.getElementById("recipesBrowserModal");
+        if (!keep && browser && !browser.classList.contains("hidden")) closeRecipesBrowserModal();
         const view = e.state?.view || window.location.hash.replace(/^#\/?/, "") || "today";
         if (VIEW_META[view]) {
             showView(view, { pushHistory: false });
@@ -1886,13 +1892,21 @@ function renderMealPrepInitial() {
     mealPrepBoxEl.innerHTML = renderMealPrepSuggestions([]);
 }
 
+/** Recetas que salen de una base: botones con el nombre real, no el id interno */
+function derivativeChipsHtml(ids) {
+    return `<div class="mealprep-derivatives">${(ids || []).map(id =>
+        `<button type="button" class="mealprep-recipe-chip" data-recipe-id="${escapeHtml(id)}">${escapeHtml(recipeLabelById(id))}</button>`
+    ).join("")}</div>`;
+}
+
 function renderMealPrepSuggestions(ranked) {
     if (!ranked.length) {
         const topBases = MEALPREP_BASES.map((base) => `
             <div class="mealprep-block">
-                <strong>${base.name}</strong>
-                <p>Ingredientes: ${prettyIngredients(base.ingredients)}</p>
-                <p>Sirve para: ${base.derivatives.join(", ")}</p>
+                <strong>${escapeHtml(base.name)}</strong>
+                <p><span class="mealprep-label">Ingredientes</span> ${prettyIngredients(base.ingredients)}</p>
+                <p class="mealprep-label">Te sirve para ${base.derivatives.length} receta${base.derivatives.length !== 1 ? "s" : ""}</p>
+                ${derivativeChipsHtml(base.derivatives)}
             </div>
         `).join("");
         return `<p class="hint">Bases recomendadas para preparar una vez y reutilizar después.</p>${topBases}`;
@@ -1917,9 +1931,10 @@ function renderMealPrepSuggestions(ranked) {
 
     return suggestedBases.map((base) => `
         <div class="mealprep-block">
-            <strong>${base.name}</strong>
-            <p>Ingredientes base: ${prettyIngredients(base.ingredients)}</p>
-            <p>Te abre estas opciones: ${base.derivatives.join(", ")}</p>
+            <strong>${escapeHtml(base.name)}</strong>
+            <p><span class="mealprep-label">Ingredientes base</span> ${prettyIngredients(base.ingredients)}</p>
+            <p class="mealprep-label">Te abre estas opciones</p>
+            ${derivativeChipsHtml(base.derivatives)}
         </div>
     `).join("");
 }
@@ -3257,8 +3272,12 @@ function openRecipeDetail(recipeId) {
     // Al abrir otra receta se sale del modo cocina
     setCookMode(false);
     // Enlace directo: #receta=<id> permite reabrir o compartir esta misma vista
+    // Se apila una entrada de historial al abrir la primera receta: así el botón
+    // Atrás de Android cierra la receta en vez de sacarte de la app.
     if (!window.location.hash.includes("sync=")) {
-        history.replaceState(history.state, "", `#receta=${encodeURIComponent(recipe.id)}`);
+        const hash = `#receta=${encodeURIComponent(recipe.id)}`;
+        if (recipeIdFromHash()) history.replaceState(history.state, "", hash);
+        else history.pushState({ ...(history.state || {}), recipeOverlay: true }, "", hash);
     }
     document.getElementById("rdCookedBtn")?.addEventListener("click", () => {
         handleCook(recipe.id);
@@ -3282,6 +3301,7 @@ function openRecipeDetail(recipeId) {
 
 function closeRecipeDetail() {
     setCookMode(false);
+    _keepBrowserOnPop = true; // la flecha "volver" regresa a la lista, no cierra el explorador
     clearRecipeHash();
     document.getElementById("recipeDetailPanel").classList.add("hidden");
     document.getElementById("recipesBrowserList").classList.remove("hidden");
@@ -3470,6 +3490,26 @@ function setupShareRecipeEvents() {
     document.getElementById("sharePrintBtn")?.addEventListener("click", printRecipeSheet);
     document.getElementById("shareLinkBtn")?.addEventListener("click", copyRecipeLink);
     document.getElementById("closeShareRecipe")?.addEventListener("click", closeShareRecipe);
+    // Contiene el foco con Tab dentro del diálogo abierto (WCAG 2.4.3):
+    // sin esto, el teclado se "escapa" a la página de atrás.
+    document.addEventListener("keydown", (e) => {
+        if (e.key !== "Tab") return;
+        const dialog = [...document.querySelectorAll(".modal-overlay")].reverse()
+            .find(el => !el.classList.contains("hidden"));
+        if (!dialog) return;
+        const focusables = [...dialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+            .filter(el => !el.disabled && el.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0], last = focusables[focusables.length - 1];
+        if (!dialog.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+        else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    // Recetas derivadas de una base (Prep y sugerencias): abren el detalle
+    document.addEventListener("click", (e) => {
+        const chip = e.target.closest?.(".mealprep-recipe-chip");
+        if (chip?.dataset.recipeId) showRecipeDetailOverlay(chip.dataset.recipeId);
+    });
     // Corazones: un solo listener delegado para toda la app
     document.addEventListener("click", (e) => {
         const btn = e.target.closest?.(".fav-btn");
@@ -3530,8 +3570,11 @@ function openRecipeFromHash() {
     }
     return false;
 }
+let _keepBrowserOnPop = false;
 function clearRecipeHash() {
     if (!recipeIdFromHash()) return;
+    if (history.state?.recipeOverlay) { history.back(); return; }
+    _keepBrowserOnPop = false;
     const active = document.querySelector(".page-view.active")?.id?.replace("view-", "") || "today";
     history.replaceState(history.state, "", active === "today" ? window.location.pathname + window.location.search : `#${active}`);
 }

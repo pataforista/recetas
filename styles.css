@@ -36,7 +36,7 @@
 
 :root {
   /* Richard Scarry "Busytown" Palette */
-  --clr-tomato: #E55B3C;
+  --clr-tomato: #C7432A; /* antes #E55B3C: 3,6:1 con blanco, no pasaba AA */
   --clr-tomato-strong: #C7432A; /* 4,9:1 con texto blanco (WCAG AA) */
   --clr-grass: #7CB342;
   --clr-sky: #4FC3F7;
@@ -5618,3 +5618,57 @@ li.done .rd-step-num::after { content: "✓"; font-size: .95rem; }
 .quick-card { align-items: flex-start; justify-content: flex-start; }
 .quick-card > * { text-align: left; width: 100%; }
 .quick-card .quick-card-kind { width: auto; }
+
+
+/* ─── Revisión UI/UX (dic 2026, 2.ª ronda) ─── */
+
+/* Contraste AA: textos secundarios que quedaban en gris claro */
+.empty-state .empty-title { color: var(--clr-ink); }
+.empty-state .empty-sub,
+.planner-slot-empty-content span:not(.material-symbols-outlined) { color: var(--md-sys-color-on-surface-variant); opacity: 1; }
+.app-header .subtitle { color: #3D2A08; }
+
+/* Inventario: dos columnas en móvil. Con ~150 ingredientes en una sola
+   columna la vista "Hoy" medía casi 20 000 px a 320 px de ancho. */
+@media (max-width: 760px) {
+  .inventory-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .inventory-grid > .inventory-section-header,
+  .inventory-grid > .inventory-item.has-item,
+  .inventory-grid > .inventory-no-results { grid-column: 1 / -1; }
+  .inventory-grid > .inventory-item:not(.has-item) { min-height: 48px; padding: 6px 8px; gap: 6px; }
+  .inventory-grid > .inventory-item:not(.has-item) .item-icon { display: none; }
+  .inventory-grid > .inventory-item:not(.has-item) .checkbox-wrap { min-width: 28px; }
+  .inventory-grid > .inventory-item:not(.has-item) .item-name { font-size: .88rem; line-height: 1.2; overflow-wrap: break-word; hyphens: auto; }
+}
+
+/* Cabecera: en pantallas angostas el título ya no se parte en dos líneas */
+@media (max-width: 380px) {
+  .app-header h1 { font-size: 1.3rem !important; gap: 8px; white-space: nowrap; }
+  .app-header .subtitle { font-size: .8rem; }
+}
+
+/* Prep: recetas derivadas como botones con nombre legible */
+.mealprep-label { display: block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--md-sys-color-on-surface-variant); margin: 8px 0 4px; }
+p > .mealprep-label { display: inline; margin: 0 6px 0 0; }
+.mealprep-derivatives { display: flex; flex-wrap: wrap; gap: 6px; }
+.mealprep-recipe-chip {
+  min-height: 36px; padding: 6px 12px; border-radius: 100px; cursor: pointer;
+  border: 1.5px solid var(--md-sys-color-secondary); background: #fff;
+  color: var(--md-sys-color-on-secondary-container); font: inherit; font-size: .84rem; font-weight: 600; text-align: left;
+}
+.mealprep-recipe-chip:hover { background: var(--md-sys-color-secondary-container); }
+
+/* Compras: el botón flotante no tapa el estado vacío en pantallas chicas */
+#shoppingListContainer .empty-state { padding-right: 64px; padding-left: 64px; }
+
+/* Foco visible y consistente en todos los controles nuevos */
+.fav-btn:focus-visible, .quick-card:focus-visible, .quick-filter-chip:focus-visible,
+.share-option:focus-visible, .rd-step:focus-visible, .rd-quick-btn:focus-visible,
+.mealprep-recipe-chip:focus-visible, .recipes-filters-more > summary:focus-visible {
+  outline: 3px solid var(--md-sys-color-tertiary); outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fav-btn.is-fav .material-symbols-outlined { animation: none; }
+  .quick-card:hover, .recipe-card:hover { transform: none; }
+}
