@@ -1,4 +1,4 @@
-const CACHE_NAME = 'milpa-nime-v14';
+const CACHE_NAME = 'milpa-nime-v18';
 const ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const ASSETS = [
   './data/mealprep_bases.js',
   './data/health_rules.js',
   './modules/recipes-module.js',
+  './modules/recipe-share.js',
   './assets/fonts/outfit-variable.woff2',
   './assets/fonts/material-symbols-outlined.woff2'
 ];

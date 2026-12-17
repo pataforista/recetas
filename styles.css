@@ -36,7 +36,7 @@
 
 :root {
   /* Richard Scarry "Busytown" Palette */
-  --clr-tomato: #E55B3C;
+  --clr-tomato: #C7432A; /* antes #E55B3C: 3,6:1 con blanco, no pasaba AA */
   --clr-tomato-strong: #C7432A; /* 4,9:1 con texto blanco (WCAG AA) */
   --clr-grass: #7CB342;
   --clr-sky: #4FC3F7;
@@ -5412,3 +5412,263 @@ body {
 .sort-label { font-size: 12px; color: var(--text-secondary); }
 .recipe-stats-bar { background: var(--bg-secondary); border-radius: 8px; font-size: 12px; color: var(--text-secondary); }
 #recipeDetailTitle:focus, #recipesBrowserTitle:focus { outline: none; }
+
+
+/* ─── Compartir ficha, favoritas y modo cocina (dic 2026) ─── */
+
+/* Corazón de favoritas */
+.fav-btn {
+  flex: 0 0 auto;
+  width: 44px; height: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--md-sys-color-outline-variant);
+  background: #fff;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  transition: transform .18s cubic-bezier(.34,1.56,.64,1), background .2s, color .2s;
+}
+.fav-btn:hover { transform: scale(1.08); }
+.fav-btn:active { transform: scale(.92); }
+.fav-btn.is-fav { color: var(--clr-tomato-strong); background: var(--md-sys-color-primary-container); border-color: transparent; }
+.fav-btn.is-fav .material-symbols-outlined { font-variation-settings: 'FILL' 1; animation: favPop .32s ease-out; }
+@keyframes favPop { 0% { transform: scale(.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.recipes-detail-header .fav-btn { margin-left: auto; }
+.recipes-detail-header h2 { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Catálogo: búsqueda arriba, filtros rápidos y "más filtros" plegable */
+.recipes-quick-filters {
+  display: flex; gap: 8px; overflow-x: auto; padding: 12px 2px 4px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.recipes-quick-filters::-webkit-scrollbar { display: none; }
+.quick-filter-chip {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 40px; padding: 0 14px; border-radius: 100px;
+  border: 1.5px solid var(--md-sys-color-outline-variant); background: #fff;
+  color: var(--clr-ink); font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer;
+}
+.quick-filter-chip .material-symbols-outlined { font-size: 18px; }
+.quick-filter-chip.active { background: var(--clr-ink); border-color: var(--clr-ink); color: #fff; }
+.quick-filter-chip[data-quick="fav"] .material-symbols-outlined { color: var(--clr-tomato); font-variation-settings: 'FILL' 1; }
+.quick-filter-chip.active[data-quick="fav"] .material-symbols-outlined { color: #FFB4A3; }
+.quick-filter-count:empty { display: none; }
+.quick-filter-count {
+  min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px;
+  background: var(--clr-gold); color: var(--clr-ink); font-size: .72rem; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.recipes-filters-more { margin: 10px 0 4px; padding: 0; background: transparent; }
+.recipes-filters-more > summary {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 40px; padding: 0 14px; border-radius: 100px;
+  background: var(--md-sys-color-surface-variant); font-weight: 600; font-size: .88rem;
+}
+.recipes-filters-more > summary::-webkit-details-marker { display: none; }
+.recipes-filters-more[open] > summary { margin-bottom: 12px; }
+.recipes-filters-more[open] .filters-group {
+  padding: 12px; border-radius: 16px; background: var(--md-sys-color-surface-container);
+}
+
+/* Tarjetas del catálogo: más aire y jerarquía clara */
+.recipes-container { display: grid; gap: 14px; }
+@media (min-width: 760px) { .recipes-container { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1180px) { .recipes-container { grid-template-columns: repeat(3, 1fr); } }
+.recipes-container .recipe-card {
+  border: 1.5px solid var(--md-sys-color-outline-variant); border-radius: 20px;
+  box-shadow: 0 2px 0 var(--md-sys-color-outline-variant);
+}
+.recipes-container .recipe-card-header { align-items: center; }
+.recipes-container .recipe-card-title { font-size: 1.08rem; font-weight: 700; line-height: 1.3; }
+.recipes-container .recipe-family-badge { align-self: flex-start; }
+.fav-btn-card { width: 40px; height: 40px; }
+.recipe-card-history {
+  display: flex; align-items: center; gap: 6px; margin: 0;
+  font-size: .78rem; color: var(--md-sys-color-secondary); font-weight: 600;
+}
+.recipe-card-history .material-symbols-outlined { font-size: 16px; }
+
+/* Hoy: acceso rápido a favoritas y recientes */
+.quick-access h2 { display: flex; align-items: center; gap: 8px; font-size: 1.1rem; margin: 0 0 12px; }
+.quick-access h2 .material-symbols-outlined { color: var(--clr-tomato); font-variation-settings: 'FILL' 1; }
+.quick-access-row {
+  display: flex; gap: 12px; overflow-x: auto; padding: 2px 2px 8px;
+  scroll-snap-type: x mandatory; scrollbar-width: thin;
+}
+.quick-card {
+  flex: 0 0 200px; scroll-snap-align: start; text-align: left; cursor: pointer;
+  display: flex; flex-direction: column; gap: 6px; padding: 14px;
+  border-radius: 18px; border: 1.5px solid var(--md-sys-color-outline-variant);
+  background: #fff; font: inherit; color: var(--clr-ink);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.quick-card:hover { transform: translateY(-2px); box-shadow: var(--md-sys-elevation-2); }
+.quick-card-kind {
+  display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;
+  font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+  padding: 3px 8px; border-radius: 100px;
+}
+.quick-card-kind .material-symbols-outlined { font-size: 14px; font-variation-settings: 'FILL' 1; }
+.quick-card-kind.fav { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+.quick-card-kind.recent { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.quick-card-title { font-weight: 700; line-height: 1.25; font-size: .98rem; }
+.quick-card-meta { font-size: .8rem; color: var(--md-sys-color-on-surface-variant); margin-top: auto; }
+
+/* Detalle: barra rápida y llamada a compartir */
+.rd-quickbar { display: flex; gap: 8px; margin-bottom: 14px; }
+.rd-quick-btn {
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; border-radius: 100px; font: inherit; font-weight: 600; font-size: .88rem;
+  border: 1.5px solid var(--md-sys-color-outline-variant); background: #fff; color: var(--clr-ink); cursor: pointer;
+}
+.rd-quick-btn .material-symbols-outlined { font-size: 19px; }
+.rd-quick-btn[aria-pressed="true"] { background: var(--clr-ink); color: #fff; border-color: var(--clr-ink); }
+.rd-share-cta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 16px; margin: 4px 0 12px; border-radius: 20px;
+  background: var(--clr-gold); color: var(--clr-ink); border: 2px solid var(--clr-ink);
+  box-shadow: 3px 3px 0 var(--clr-ink);
+}
+.rd-share-cta-title { margin: 0; font-weight: 800; font-size: 1rem; }
+.rd-share-cta-sub { margin: 2px 0 0; font-size: .84rem; }
+.rd-share-cta .action-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; }
+
+/* Pasos marcables */
+.rd-steps-hint { margin: -4px 0 10px; font-size: .8rem; color: var(--md-sys-color-on-surface-variant); }
+.recipe-detail-content .rd-steps-list { list-style: none; padding-left: 0; gap: 8px; }
+.recipe-detail-content .rd-steps-list li { padding-left: 0; }
+.rd-step {
+  width: 100%; display: flex; gap: 12px; align-items: flex-start; text-align: left;
+  padding: 10px 12px; border-radius: 14px; border: 1.5px solid transparent;
+  background: var(--md-sys-color-surface-container-low); color: var(--clr-ink);
+  font: inherit; font-size: .9rem; line-height: 1.5; cursor: pointer;
+  transition: background .2s, opacity .2s;
+}
+.rd-step:hover { border-color: var(--md-sys-color-outline-variant); }
+.rd-step-num {
+  flex: 0 0 28px; height: 28px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--clr-tomato-strong); color: #fff; font-weight: 800; font-size: .85rem;
+}
+li.done .rd-step { opacity: .55; background: var(--md-sys-color-secondary-container); }
+li.done .rd-step-text { text-decoration: line-through; text-decoration-thickness: 2px; }
+li.done .rd-step-num { background: var(--md-sys-color-secondary); font-size: 0; }
+li.done .rd-step-num::after { content: "✓"; font-size: .95rem; }
+
+/* Modo cocina: letras grandes para leer desde la estufa */
+.cook-mode .rd-step { font-size: 1.15rem; padding: 16px; }
+.cook-mode .rd-step-num { flex-basis: 36px; height: 36px; font-size: 1rem; }
+.cook-mode .rd-ingredient-item { font-size: 1.02rem; }
+.cook-mode .rd-section-title { font-size: .9rem; }
+
+/* Modal de compartir */
+.share-modal { width: min(560px, 100%); max-height: min(92vh, 900px); overflow-y: auto; padding: 20px; }
+.share-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.share-modal-head h3 { margin: 0; }
+.share-modal-head .hint { margin: 4px 0 0; font-weight: 600; }
+.share-preview-wrap {
+  margin: 14px 0; border-radius: 16px; background: var(--md-sys-color-surface-variant);
+  max-height: 38vh; overflow-y: auto; display: flex; justify-content: center;
+}
+.share-preview { width: 100%; height: auto; display: block; border-radius: 16px; }
+.share-preview-status { margin: 0; padding: 40px 16px; text-align: center; color: var(--md-sys-color-on-surface-variant); }
+.share-options { display: grid; gap: 8px; }
+@media (min-width: 900px) { .share-modal { width: min(680px, 100%); } .share-options { grid-template-columns: 1fr 1fr; } .share-option.primary { grid-column: 1 / -1; } }
+.share-option {
+  display: flex; align-items: center; gap: 12px; text-align: left;
+  min-height: 56px; padding: 10px 14px; border-radius: 16px;
+  border: 1.5px solid var(--md-sys-color-outline-variant); background: #fff; color: var(--clr-ink);
+  font: inherit; cursor: pointer; transition: background .15s, transform .1s;
+}
+.share-option:hover { background: var(--md-sys-color-surface-container); }
+.share-option:active { transform: scale(.98); }
+.share-option > .material-symbols-outlined { font-size: 24px; color: var(--clr-tomato-strong); }
+.share-option b { display: block; font-size: .95rem; }
+.share-option small { display: block; font-size: .78rem; color: var(--md-sys-color-on-surface-variant); }
+.share-option.primary { background: var(--clr-tomato-strong); color: #fff; border-color: var(--clr-ink); box-shadow: 2px 2px 0 var(--clr-ink); }
+.share-option.primary > .material-symbols-outlined, .share-option.primary small { color: #fff; }
+
+/* Ficha imprimible: invisible en pantalla */
+.print-sheet-host { display: none; }
+
+@media print {
+  body.printing-recipe > *:not(#printSheetHost) { display: none !important; }
+  body.printing-recipe { background: #fff !important; padding: 0 !important; }
+  body.printing-recipe #printSheetHost { display: block !important; }
+  .print-sheet { font-family: Outfit, system-ui, sans-serif; color: #222; font-size: 11pt; line-height: 1.45; }
+  .print-sheet-head { border-bottom: 3px solid #FFB300; padding-bottom: 10px; margin-bottom: 14px; }
+  .print-sheet-brand { margin: 0; font-size: 9pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #9A5B00; }
+  .print-sheet h1 { margin: 4px 0 6px; font-size: 22pt; line-height: 1.15; }
+  .print-sheet-desc { margin: 0 0 8px; font-style: italic; }
+  .print-sheet-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; font-weight: 600; }
+  .print-sheet h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: .08em; color: #C7432A; margin: 14px 0 6px; }
+  .print-sheet-cols { display: grid; grid-template-columns: 1fr 1.6fr; gap: 24px; }
+  .print-sheet ul { list-style: none; padding: 0; margin: 0; }
+  .print-sheet ul li { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dotted #ccc; padding: 3px 0; }
+  .print-sheet ol { padding-left: 18px; margin: 0; }
+  .print-sheet ol li { margin-bottom: 6px; break-inside: avoid; }
+  .print-sheet-opt { font-size: 9.5pt; color: #555; }
+  .print-sheet-profile { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; }
+  .print-sheet-tip { border-left: 4px solid #4E7D22; padding-left: 10px; }
+  .print-sheet footer { margin-top: 18px; font-size: 8.5pt; color: #777; border-top: 1px solid #ddd; padding-top: 6px; }
+}
+/* Ajustes finos */
+.share-preview-wrap { display: block; }
+.share-preview { max-width: 100%; object-fit: contain; }
+.quick-card { align-items: flex-start; justify-content: flex-start; }
+.quick-card > * { text-align: left; width: 100%; }
+.quick-card .quick-card-kind { width: auto; }
+
+
+/* ─── Revisión UI/UX (dic 2026, 2.ª ronda) ─── */
+
+/* Contraste AA: textos secundarios que quedaban en gris claro */
+.empty-state .empty-title { color: var(--clr-ink); }
+.empty-state .empty-sub,
+.planner-slot-empty-content span:not(.material-symbols-outlined) { color: var(--md-sys-color-on-surface-variant); opacity: 1; }
+.app-header .subtitle { color: #3D2A08; }
+
+/* Inventario: dos columnas en móvil. Con ~150 ingredientes en una sola
+   columna la vista "Hoy" medía casi 20 000 px a 320 px de ancho. */
+@media (max-width: 760px) {
+  .inventory-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .inventory-grid > .inventory-section-header,
+  .inventory-grid > .inventory-item.has-item,
+  .inventory-grid > .inventory-no-results { grid-column: 1 / -1; }
+  .inventory-grid > .inventory-item:not(.has-item) { min-height: 48px; padding: 6px 8px; gap: 6px; }
+  .inventory-grid > .inventory-item:not(.has-item) .item-icon { display: none; }
+  .inventory-grid > .inventory-item:not(.has-item) .checkbox-wrap { min-width: 28px; }
+  .inventory-grid > .inventory-item:not(.has-item) .item-name { font-size: .88rem; line-height: 1.2; overflow-wrap: break-word; hyphens: auto; }
+}
+
+/* Cabecera: en pantallas angostas el título ya no se parte en dos líneas */
+@media (max-width: 380px) {
+  .app-header h1 { font-size: 1.3rem !important; gap: 8px; white-space: nowrap; }
+  .app-header .subtitle { font-size: .8rem; }
+}
+
+/* Prep: recetas derivadas como botones con nombre legible */
+.mealprep-label { display: block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--md-sys-color-on-surface-variant); margin: 8px 0 4px; }
+p > .mealprep-label { display: inline; margin: 0 6px 0 0; }
+.mealprep-derivatives { display: flex; flex-wrap: wrap; gap: 6px; }
+.mealprep-recipe-chip {
+  min-height: 36px; padding: 6px 12px; border-radius: 100px; cursor: pointer;
+  border: 1.5px solid var(--md-sys-color-secondary); background: #fff;
+  color: var(--md-sys-color-on-secondary-container); font: inherit; font-size: .84rem; font-weight: 600; text-align: left;
+}
+.mealprep-recipe-chip:hover { background: var(--md-sys-color-secondary-container); }
+
+/* Compras: el botón flotante no tapa el estado vacío en pantallas chicas */
+#shoppingListContainer .empty-state { padding-right: 64px; padding-left: 64px; }
+
+/* Foco visible y consistente en todos los controles nuevos */
+.fav-btn:focus-visible, .quick-card:focus-visible, .quick-filter-chip:focus-visible,
+.share-option:focus-visible, .rd-step:focus-visible, .rd-quick-btn:focus-visible,
+.mealprep-recipe-chip:focus-visible, .recipes-filters-more > summary:focus-visible {
+  outline: 3px solid var(--md-sys-color-tertiary); outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fav-btn.is-fav .material-symbols-outlined { animation: none; }
+  .quick-card:hover, .recipe-card:hover { transform: none; }
+}

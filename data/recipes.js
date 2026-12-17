@@ -1,13 +1,3 @@
-/**
- * RECIPES – Milpa NiME
- *
- * Base de datos de recetas optimizada para cocina mexicana cotidiana,
- * enfocada en accesibilidad, nutrición (NiME) y productos de temporada.
- *
- * Formato estándar documentado en data/RECIPE_FORMAT.md — sigue ese
- * formato al agregar o editar recetas.
- */
-
 export const RECIPES = [
     {
         "id": "enfrijoladas_verdes_nopales",
@@ -30,6 +20,30 @@ export const RECIPES = [
             "queso_fresco",
             "cebolla",
             "cilantro"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "frijol",
+                "amount": 500,
+                "unit": "g",
+                "notes": "cocido, con algo de su caldo"
+            },
+            {
+                "id": "tortilla_maiz",
+                "amount": 12,
+                "unit": "piezas"
+            },
+            {
+                "id": "nopal",
+                "amount": 4,
+                "unit": "piezas",
+                "notes": "en tiras"
+            },
+            {
+                "id": "salsa_verde",
+                "amount": 1,
+                "unit": "taza"
+            }
         ],
         "steps": [
             "Calienta el frijol negro cocido con un poco de su caldo en una cazuela hasta obtener una salsa espesa y sazona con sal.",
@@ -68,7 +82,8 @@ export const RECIPES = [
             "derivatives": [
                 "ensalada_tibia_nopales_frijol_queso"
             ]
-        }
+        },
+        "pro_tip": "Licúa el frijol con su propio caldo, no con agua: la salsa queda más espesa y con más sabor."
     },
     {
         "id": "nopales_vinagreta_atun",
@@ -89,6 +104,20 @@ export const RECIPES = [
             "cebolla",
             "cilantro",
             "limon"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "nopal",
+                "amount": 4,
+                "unit": "piezas",
+                "notes": "en tiras"
+            },
+            {
+                "id": "atun_fresco",
+                "amount": 250,
+                "unit": "g",
+                "notes": "en cubos"
+            }
         ],
         "steps": [
             "Asa los nopales limpios y cortados en tiras en un comal o sartén caliente 6-8 min, hasta que se ablanden.",
@@ -122,7 +151,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Sella el atún solo 1 minuto por lado; cocido de más se vuelve seco y fibroso."
     },
     {
         "id": "ensalada_tibia_nopales_frijol_queso",
@@ -144,6 +174,26 @@ export const RECIPES = [
             "cebolla",
             "cilantro",
             "limon"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "nopal",
+                "amount": 3,
+                "unit": "piezas",
+                "notes": "en cubos"
+            },
+            {
+                "id": "frijol",
+                "amount": 1,
+                "unit": "taza",
+                "notes": "cocido y escurrido"
+            },
+            {
+                "id": "queso_fresco",
+                "amount": 80,
+                "unit": "g",
+                "notes": "desmoronado"
+            }
         ],
         "steps": [
             "Calienta el nopal cocido en un sartén con un poco de aceite 3-4 min, solo para tibiarlo.",
@@ -173,7 +223,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Asa los nopales en comal sin agua hasta que cambien a verde oscuro: así sueltan menos baba."
     },
     {
         "id": "sopa_nopales_pollo_maiz",
@@ -195,6 +246,26 @@ export const RECIPES = [
             "ajo",
             "cebolla",
             "cilantro"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pollo",
+                "amount": 400,
+                "unit": "g",
+                "notes": "o muslo"
+            },
+            {
+                "id": "nopal",
+                "amount": 3,
+                "unit": "piezas",
+                "notes": "en cubos"
+            },
+            {
+                "id": "elote",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "desgranados"
+            }
         ],
         "steps": [
             "Coloca la pechuga de pollo en una olla con agua y sal suficiente para cubrir, y cuece a fuego medio 20 min hasta que esté bien cocida.",
@@ -223,7 +294,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Agrega los nopales al final, 5 minutos antes de servir, para que queden firmes."
     },
     {
         "id": "caldo_res_nopales_verduras",
@@ -245,6 +317,20 @@ export const RECIPES = [
             "calabacita",
             "jitomate",
             "cilantro"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "res_magra",
+                "amount": 600,
+                "unit": "g",
+                "notes": "chambarete o falda"
+            },
+            {
+                "id": "nopal",
+                "amount": 3,
+                "unit": "piezas",
+                "notes": "en tiras"
+            }
         ],
         "steps": [
             "Corta la res magra en trozos y colócala en una olla grande con agua y sal.",
@@ -273,7 +359,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Retira la espuma gris de los primeros 10 minutos de hervor: el caldo queda limpio."
     },
     {
         "id": "spaghetti_nopales_jengibre_tomate",
@@ -294,6 +381,25 @@ export const RECIPES = [
         "ingredientsOptional": [
             "ajo",
             "cilantro"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "nopal",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "en tiras finas"
+            },
+            {
+                "id": "jitomate",
+                "amount": 3,
+                "unit": "piezas"
+            },
+            {
+                "id": "jengibre",
+                "amount": 1,
+                "unit": "cucharada",
+                "notes": "rallado"
+            }
         ],
         "steps": [
             "Corta los nopales limpios en tiras muy delgadas, como si fueran espagueti.",
@@ -322,7 +428,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Ralla el jengibre congelado: sale más fino y no se hace hebra."
     },
     {
         "id": "frijoles_charros_atun",
@@ -344,6 +451,20 @@ export const RECIPES = [
             "chile_serrano",
             "jitomate",
             "cilantro"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "frijol",
+                "amount": 600,
+                "unit": "g",
+                "notes": "bayo o pinto, cocido con caldo"
+            },
+            {
+                "id": "atun_fresco",
+                "amount": 200,
+                "unit": "g",
+                "notes": "en cubos"
+            }
         ],
         "steps": [
             "Calienta el frijol de olla con un poco de su caldo en una cazuela a fuego medio.",
@@ -373,7 +494,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "El atún va al final y a fuego bajo; si hierve mucho tiempo se deshace."
     },
     {
         "id": "pan_frances_nime",
@@ -396,6 +518,29 @@ export const RECIPES = [
             "vainilla",
             "platano_dulce",
             "miel"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pan_caja",
+                "amount": 4,
+                "unit": "rebanadas",
+                "notes": "integral, del día anterior"
+            },
+            {
+                "id": "huevo",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "leche",
+                "amount": "1/2",
+                "unit": "taza"
+            },
+            {
+                "id": "canela_molida",
+                "amount": 1,
+                "unit": "cucharadita"
+            }
         ],
         "steps": [
             "Bate el huevo con la leche y la canela molida en un tazón amplio.",
@@ -422,7 +567,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "El pan de un día antes absorbe la mezcla sin romperse."
     },
     {
         "id": "milanesa_pollo_nime",
@@ -443,6 +589,25 @@ export const RECIPES = [
         "ingredientsOptional": [
             "lechuga",
             "limon"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pollo",
+                "amount": 600,
+                "unit": "g",
+                "notes": "pechuga en filetes delgados"
+            },
+            {
+                "id": "pan_molido",
+                "amount": 1,
+                "unit": "taza"
+            },
+            {
+                "id": "huevo",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "batidos"
+            }
         ],
         "steps": [
             "Precalienta el horno a 200°C y forra una charola con papel encerado.",
@@ -469,7 +634,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Aplana la pechuga entre dos plásticos para que quede pareja y se cocine al mismo tiempo."
     },
     {
         "id": "enmoladas_nime",
@@ -491,6 +657,24 @@ export const RECIPES = [
             "queso_fresco",
             "cebolla",
             "ajonjoli"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tortilla_maiz",
+                "amount": 12,
+                "unit": "piezas"
+            },
+            {
+                "id": "pollo_deshebrado",
+                "amount": 400,
+                "unit": "g"
+            },
+            {
+                "id": "mole_negro",
+                "amount": 1.5,
+                "unit": "tazas",
+                "notes": "diluido en caldo"
+            }
         ],
         "steps": [
             "Diluye el mole negro con un poco de agua o caldo caliente en una cazuela, moviendo hasta que espese ligeramente, 5-8 min.",
@@ -520,7 +704,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Diluye la pasta de mole con caldo caliente y bátela hasta que no queden grumos antes de calentarla."
     },
     {
         "id": "tacos_dorados_pollo",
@@ -542,6 +727,18 @@ export const RECIPES = [
             "crema",
             "salsa_roja",
             "queso_fresco"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tortilla_maiz",
+                "amount": 16,
+                "unit": "piezas"
+            },
+            {
+                "id": "pollo_deshebrado",
+                "amount": 400,
+                "unit": "g"
+            }
         ],
         "steps": [
             "Precalienta el horno a 200°C o el air fryer a 190°C.",
@@ -571,7 +768,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Calienta las tortillas antes de enrollarlas para que no se rompan."
     },
     {
         "id": "quesadillas_milpa",
@@ -593,6 +791,31 @@ export const RECIPES = [
         "ingredientsOptional": [
             "epazote",
             "salsa_verde"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tortilla_maiz",
+                "amount": 6,
+                "unit": "piezas"
+            },
+            {
+                "id": "queso_oaxaca",
+                "amount": 150,
+                "unit": "g",
+                "notes": "deshebrado"
+            },
+            {
+                "id": "flor_calabaza",
+                "amount": 1,
+                "unit": "manojo",
+                "notes": "sin pistilos"
+            },
+            {
+                "id": "hongo",
+                "amount": 150,
+                "unit": "g",
+                "notes": "fileteados"
+            }
         ],
         "steps": [
             "Limpia la flor de calabaza y pica los hongos en trozos pequeños.",
@@ -619,7 +842,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Saltea primero los hongos hasta que suelten y evaporen su agua; así la quesadilla no se humedece."
     },
     {
         "id": "marry_me_chicken_nime",
@@ -642,6 +866,37 @@ export const RECIPES = [
         "ingredientsOptional": [
             "pasta_seca",
             "parmesano"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pollo",
+                "amount": 600,
+                "unit": "g"
+            },
+            {
+                "id": "jitomate",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "picados"
+            },
+            {
+                "id": "yogurt_natural",
+                "amount": 1,
+                "unit": "taza",
+                "notes": "sin azúcar"
+            },
+            {
+                "id": "albahaca",
+                "amount": 1,
+                "unit": "puño",
+                "notes": "hojas"
+            },
+            {
+                "id": "ajo",
+                "amount": 3,
+                "unit": "dientes",
+                "notes": "picados"
+            }
         ],
         "steps": [
             "Sazona la pechuga de pollo con sal y séllala en un sartén con un poco de aceite, 4-5 min por lado, hasta que dore; retira y reserva.",
@@ -669,7 +924,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Agrega el yogurt con el fuego apagado para que no se corte."
     },
     {
         "id": "pancakes_clasicos_nime",
@@ -690,6 +946,24 @@ export const RECIPES = [
         "ingredientsOptional": [
             "vainilla",
             "canela_molida"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "avena",
+                "amount": 1,
+                "unit": "taza"
+            },
+            {
+                "id": "platano_dulce",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "maduro"
+            },
+            {
+                "id": "huevo",
+                "amount": 2,
+                "unit": "piezas"
+            }
         ],
         "steps": [
             "Machaca el plátano dulce en un tazón hasta hacerlo puré.",
@@ -717,7 +991,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Deja reposar la mezcla 5 minutos: la avena se hidrata y los hotcakes no se rompen al voltearlos."
     },
     {
         "id": "shakshuka_milpa_nime",
@@ -740,6 +1015,36 @@ export const RECIPES = [
         "ingredientsOptional": [
             "chile_serrano",
             "queso_fresco"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "huevo",
+                "amount": 4,
+                "unit": "piezas"
+            },
+            {
+                "id": "jitomate",
+                "amount": 4,
+                "unit": "piezas",
+                "notes": "picados"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/2",
+                "unit": "pieza",
+                "notes": "picada"
+            },
+            {
+                "id": "calabacita",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "en cubos"
+            },
+            {
+                "id": "epazote",
+                "amount": 2,
+                "unit": "ramas"
+            }
         ],
         "steps": [
             "Pica la cebolla y la calabacita en cubos pequeños.",
@@ -767,7 +1072,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Haz huecos en la salsa con una cuchara y tapa la sartén: la clara se cuaja y la yema queda tierna."
     },
     {
         "id": "pizza_margherita_tortilla",
@@ -789,6 +1095,31 @@ export const RECIPES = [
         "ingredientsOptional": [
             "ajo",
             "aceite_oliva"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tortilla_harina",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "grandes"
+            },
+            {
+                "id": "jitomate",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "en rodajas finas"
+            },
+            {
+                "id": "queso_oaxaca",
+                "amount": 120,
+                "unit": "g",
+                "notes": "deshebrado"
+            },
+            {
+                "id": "albahaca",
+                "amount": 8,
+                "unit": "hojas"
+            }
         ],
         "steps": [
             "Calienta un sartén o comal a fuego medio.",
@@ -816,7 +1147,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Tuesta la tortilla sola 1 minuto antes de poner los ingredientes para que quede crujiente."
     },
     {
         "id": "classic_burger_nime",
@@ -839,6 +1171,36 @@ export const RECIPES = [
         "ingredientsOptional": [
             "queso_manchego",
             "chile_jalapeño"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "res_molida",
+                "amount": 500,
+                "unit": "g"
+            },
+            {
+                "id": "pan_integral",
+                "amount": 4,
+                "unit": "piezas",
+                "notes": "para hamburguesa"
+            },
+            {
+                "id": "lechuga",
+                "amount": 4,
+                "unit": "hojas"
+            },
+            {
+                "id": "jitomate",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "en rodajas"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/2",
+                "unit": "pieza",
+                "notes": "en rodajas"
+            }
         ],
         "steps": [
             "Mezcla la res molida magra con sal y forma 4 hamburguesas de grosor uniforme.",
@@ -866,7 +1228,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Hunde el centro de cada carne con el pulgar: así no se infla al cocinarse."
     },
     {
         "id": "ramen_express_nime",
@@ -888,6 +1251,30 @@ export const RECIPES = [
         "ingredientsOptional": [
             "huevo",
             "cebollin"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "ramen",
+                "amount": 2,
+                "unit": "paquetes",
+                "notes": "sin el sazonador"
+            },
+            {
+                "id": "caldo_pollo",
+                "amount": 4,
+                "unit": "tazas"
+            },
+            {
+                "id": "pollo_deshebrado",
+                "amount": 200,
+                "unit": "g"
+            },
+            {
+                "id": "nopal",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "en tiras"
+            }
         ],
         "steps": [
             "Calienta el caldo de pollo en una olla a fuego medio hasta que hierva.",
@@ -916,7 +1303,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Usa caldo de verdad en vez del sobre de sazonador: menos sodio y más sabor."
     },
     {
         "id": "spaghetti_bolognese_nime",
@@ -939,6 +1327,35 @@ export const RECIPES = [
         "ingredientsOptional": [
             "zanahoria",
             "parmesano"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pasta_integral",
+                "amount": 400,
+                "unit": "g"
+            },
+            {
+                "id": "res_molida",
+                "amount": 400,
+                "unit": "g"
+            },
+            {
+                "id": "jitomate",
+                "amount": 5,
+                "unit": "piezas",
+                "notes": "o 1 lata de puré"
+            },
+            {
+                "id": "cebolla",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "picada"
+            },
+            {
+                "id": "ajo",
+                "amount": 3,
+                "unit": "dientes"
+            }
         ],
         "steps": [
             "Pon a hervir agua con sal para la pasta integral.",
@@ -971,7 +1388,8 @@ export const RECIPES = [
             "derivatives": [
                 "lasagna_nime"
             ]
-        }
+        },
+        "pro_tip": "Dora bien la carne antes de agregar el jitomate; el sabor tostado es la base de la salsa."
     },
     {
         "id": "lasagna_nime",
@@ -994,6 +1412,37 @@ export const RECIPES = [
         "ingredientsOptional": [
             "espinaca",
             "champiñon"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pasta_seca",
+                "amount": 12,
+                "unit": "láminas",
+                "notes": "para lasaña"
+            },
+            {
+                "id": "res_molida",
+                "amount": 500,
+                "unit": "g"
+            },
+            {
+                "id": "queso_oaxaca",
+                "amount": 250,
+                "unit": "g",
+                "notes": "deshebrado"
+            },
+            {
+                "id": "calabacita",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "en láminas"
+            },
+            {
+                "id": "jitomate",
+                "amount": 6,
+                "unit": "piezas",
+                "notes": "o 2 tazas de puré"
+            }
         ],
         "steps": [
             "Precalienta el horno a 190°C.",
@@ -1023,7 +1472,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Deja reposar 15 minutos fuera del horno antes de cortar; así las capas no se desarman."
     },
     {
         "id": "pad_thai_home_nime",
@@ -1047,6 +1497,37 @@ export const RECIPES = [
             "huevo",
             "cilantro",
             "chile_seco_molido"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pasta_seca",
+                "amount": 300,
+                "unit": "g",
+                "notes": "fideo de arroz o tallarín"
+            },
+            {
+                "id": "pollo",
+                "amount": 400,
+                "unit": "g",
+                "notes": "en tiras"
+            },
+            {
+                "id": "cacahuate",
+                "amount": "1/2",
+                "unit": "taza",
+                "notes": "tostado y picado"
+            },
+            {
+                "id": "limon",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "cebolla",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "en plumas"
+            }
         ],
         "steps": [
             "Cuece la pasta seca en agua con sal hasta que esté al dente; escurre y reserva.",
@@ -1075,7 +1556,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Ten todo cortado antes de prender el fuego: se cocina en minutos y no hay tiempo de picar."
     },
     {
         "id": "pho_home_nime",
@@ -1099,6 +1581,35 @@ export const RECIPES = [
             "jengibre",
             "cebolla",
             "cilantro"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "caldo_res",
+                "amount": 8,
+                "unit": "tazas"
+            },
+            {
+                "id": "res_magra",
+                "amount": 300,
+                "unit": "g",
+                "notes": "en láminas muy delgadas"
+            },
+            {
+                "id": "pasta_seca",
+                "amount": 250,
+                "unit": "g",
+                "notes": "fideo de arroz"
+            },
+            {
+                "id": "hierba_buena",
+                "amount": 1,
+                "unit": "manojo"
+            },
+            {
+                "id": "limon",
+                "amount": 2,
+                "unit": "piezas"
+            }
         ],
         "steps": [
             "Calienta el caldo de res en una olla grande con, si tienes, jengibre y cebolla en trozos, y deja hervir 15-20 min para que tome sabor.",
@@ -1127,7 +1638,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Congela la carne 20 minutos antes de rebanarla: se corta finísima y se cuece con el caldo caliente."
     },
     {
         "id": "ensalada_caesar_pollo_nime",
@@ -1150,6 +1662,34 @@ export const RECIPES = [
         "ingredientsOptional": [
             "parmesano",
             "pan_caja"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "lechuga",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "romana"
+            },
+            {
+                "id": "pollo",
+                "amount": 300,
+                "unit": "g"
+            },
+            {
+                "id": "yogurt_natural",
+                "amount": "1/2",
+                "unit": "taza"
+            },
+            {
+                "id": "ajo",
+                "amount": 1,
+                "unit": "diente"
+            },
+            {
+                "id": "anchoa",
+                "amount": 3,
+                "unit": "filetes"
+            }
         ],
         "steps": [
             "Sazona la pechuga de pollo con sal y ásala en un sartén o parrilla 5-6 min por lado, hasta que esté bien cocida y con marcas doradas.",
@@ -1177,7 +1717,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Machaca la anchoa con el ajo hasta hacer pasta antes de mezclar con el yogurt."
     },
     {
         "id": "beef_stew_goulash_nime",
@@ -1200,6 +1741,38 @@ export const RECIPES = [
         "ingredientsOptional": [
             "jitomate",
             "ajo"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "res_magra",
+                "amount": 900,
+                "unit": "g",
+                "notes": "en cubos"
+            },
+            {
+                "id": "papa",
+                "amount": 4,
+                "unit": "piezas",
+                "notes": "en cubos"
+            },
+            {
+                "id": "zanahoria",
+                "amount": 3,
+                "unit": "piezas",
+                "notes": "en rodajas"
+            },
+            {
+                "id": "cebolla",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "picadas"
+            },
+            {
+                "id": "pimenton",
+                "amount": 2,
+                "unit": "cucharadas",
+                "notes": "dulce"
+            }
         ],
         "steps": [
             "Corta la res magra en cubos y sazona con sal.",
@@ -1229,7 +1802,8 @@ export const RECIPES = [
                 "stew_base"
             ],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Agrega el pimentón fuera del fuego: si se quema se pone amargo."
     },
     {
         "id": "frijoles_jengibre_ajo_asado",
@@ -1249,6 +1823,26 @@ export const RECIPES = [
         ],
         "ingredientsOptional": [
             "cebolla"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "frijol",
+                "amount": 600,
+                "unit": "g",
+                "notes": "cocido"
+            },
+            {
+                "id": "jengibre",
+                "amount": 1,
+                "unit": "cucharada",
+                "notes": "rallado"
+            },
+            {
+                "id": "ajo",
+                "amount": 1,
+                "unit": "cabeza",
+                "notes": "asada"
+            }
         ],
         "steps": [
             "Asa los dientes de ajo con cáscara en un comal seco a fuego medio 8-10 min, volteando, hasta que se ablanden y doren; deja enfriar y pélalos.",
@@ -1276,7 +1870,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Asa la cabeza de ajo entera en el comal hasta que esté suave; pierde lo picante y se vuelve dulce."
     },
     {
         "id": "chiles_poblanos_queso_nopales",
@@ -1297,6 +1892,25 @@ export const RECIPES = [
         "ingredientsOptional": [
             "ajo",
             "cebolla"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "chile_poblano",
+                "amount": 4,
+                "unit": "piezas",
+                "notes": "asados y pelados"
+            },
+            {
+                "id": "queso_fresco",
+                "amount": 200,
+                "unit": "g"
+            },
+            {
+                "id": "nopal",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "en cubos"
+            }
         ],
         "steps": [
             "Asa los chiles poblanos directamente sobre la flama o en un comal, volteando, hasta que la piel se ampolle y ennegrezca por completo, 8-10 min.",
@@ -1327,7 +1941,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Mete los chiles asados en una bolsa cerrada 10 minutos: la piel se desprende sola."
     },
     {
         "id": "papadzules_nime",
@@ -1347,6 +1962,25 @@ export const RECIPES = [
         ],
         "ingredientsOptional": [
             "queso_fresco"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tortilla_maiz",
+                "amount": 12,
+                "unit": "piezas"
+            },
+            {
+                "id": "huevo",
+                "amount": 6,
+                "unit": "piezas",
+                "notes": "cocidos y picados"
+            },
+            {
+                "id": "pepita_calabaza",
+                "amount": 1,
+                "unit": "taza",
+                "notes": "sin cáscara, tostada"
+            }
         ],
         "steps": [
             "Cuece los huevos en agua hirviendo 10 min hasta que estén duros; enfríalos, pélalos y pícalos.",
@@ -1374,7 +2008,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Tuesta la pepita a fuego bajo moviendo siempre; en cuanto truena está lista."
     },
     {
         "id": "atun_parrilla_jengibre_tomate",
@@ -1395,6 +2030,25 @@ export const RECIPES = [
         "ingredientsOptional": [
             "ajo",
             "cilantro"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "atun_fresco",
+                "amount": 300,
+                "unit": "g",
+                "notes": "2 filetes"
+            },
+            {
+                "id": "jitomate",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "jengibre",
+                "amount": 1,
+                "unit": "cucharadita",
+                "notes": "rallado"
+            }
         ],
         "steps": [
             "Sazona los filetes de atún fresco con sal.",
@@ -1421,37 +2075,64 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Saca el atún del refri 15 minutos antes para que se cocine parejo."
     },
     {
         "id": "sushi_roll_masa_maiz",
-        "name": "Sushi roll sin arroz (con pasta de maíz)",
+        "name": "Tacos de atún sellado con nopales",
         "family": "pescados",
-        "format": "bowl",
-        "description": "Adaptación creativa con base de masa, atún cocido, nopales y aguacate.",
+        "format": "taco",
+        "description": "Atún fresco sellado por fuera y rosado por dentro, con nopales asados, aguacate y salsa de limón en tortillas de maíz.",
         "servings": 2,
-        "timeMin": 30,
+        "timeMin": 25,
         "effort": "medio",
         "mealType": "comida",
         "lowFriction": false,
         "ingredientsRequired": [
-            "masa_maiz",
+            "tortilla_maiz",
             "atun_fresco",
-            "nopal"
+            "nopal",
+            "limon"
         ],
         "ingredientsOptional": [
             "aguacate",
-            "jengibre"
+            "cebolla_morada",
+            "chile_serrano",
+            "cilantro"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tortilla_maiz",
+                "amount": 6,
+                "unit": "piezas"
+            },
+            {
+                "id": "atun_fresco",
+                "amount": 250,
+                "unit": "g",
+                "notes": "en un trozo de 2-3 cm de grosor"
+            },
+            {
+                "id": "nopal",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "limpios"
+            },
+            {
+                "id": "limon",
+                "amount": 2,
+                "unit": "piezas"
+            }
         ],
         "steps": [
-            "Cuece la masa de maíz con un poco de agua y sal en una olla a fuego bajo, moviendo constantemente, 8-10 min, hasta obtener una pasta espesa y moldeable; deja enfriar un poco.",
-            "Sella el atún fresco en un sartén con un poco de aceite 1-2 min por lado, dejando el centro rosado, y córtalo en tiras.",
-            "Cuece el nopal en tiras en agua con sal 5 min hasta que esté suave; escurre y deja enfriar.",
-            "Si tienes, corta el aguacate en tiras.",
-            "Extiende la masa de maíz sobre un plástico o papel encerado formando un rectángulo delgado.",
-            "Coloca las tiras de atún, nopal y, si tienes, aguacate y jengibre encima, y enrolla apretando bien con ayuda del plástico.",
-            "Corta el rollo en piezas con un cuchillo húmedo.",
-            "Sirve frío o a temperatura ambiente."
+            "Seca el atún con papel, sazónalo con sal y pimienta y déjalo a temperatura ambiente 10 min.",
+            "Asa los nopales enteros en un comal caliente 4-5 min por lado, hasta que cambien a verde olivo y suelten su baba; córtalos en tiras.",
+            "Si tienes, pica la cebolla morada y el chile serrano y déjalos en el jugo de un limón con una pizca de sal.",
+            "Calienta un sartén con unas gotas de aceite a fuego alto y sella el atún 1-1.5 min por lado; debe quedar dorado por fuera y rosado al centro.",
+            "Deja reposar el atún 2 min y rebánalo en tiras delgadas contra la fibra.",
+            "Calienta las tortillas en el comal.",
+            "Arma los tacos con nopal, atún y, si tienes, aguacate, la cebolla curtida y cilantro; termina con limón."
         ],
         "cravings": [
             "ligero",
@@ -1463,7 +2144,7 @@ export const RECIPES = [
             "protein": "alta",
             "satFat": "baja",
             "glyLoad": "media",
-            "vegetableVolume": "alto",
+            "vegetableVolume": "medio",
             "energyDensity": "baja"
         },
         "mealPrep": {
@@ -1472,7 +2153,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Pide en la pescadería atún apto para comer poco cocido; si no lo es, séllalo 2-3 min por lado hasta cocerlo completo."
     },
     {
         "id": "pollo_jengibre_chino_mexicano",
@@ -1493,6 +2175,20 @@ export const RECIPES = [
             "ajo",
             "cebolla",
             "cilantro"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pollo",
+                "amount": 600,
+                "unit": "g",
+                "notes": "en tiras"
+            },
+            {
+                "id": "jengibre",
+                "amount": 2,
+                "unit": "cucharadas",
+                "notes": "rallado"
+            }
         ],
         "steps": [
             "Corta la pechuga de pollo en tiras delgadas y sazona con sal.",
@@ -1519,7 +2215,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Cocina el pollo en tandas para que se dore en vez de hervirse en su jugo."
     },
     {
         "id": "enchiladas_rajas_queso",
@@ -1540,6 +2237,30 @@ export const RECIPES = [
         ],
         "ingredientsOptional": [
             "epazote"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tortilla_maiz",
+                "amount": 6,
+                "unit": "piezas"
+            },
+            {
+                "id": "queso_fresco",
+                "amount": 120,
+                "unit": "g"
+            },
+            {
+                "id": "chile_poblano",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "asados, en rajas"
+            },
+            {
+                "id": "frijol",
+                "amount": 1,
+                "unit": "taza",
+                "notes": "cocido"
+            }
         ],
         "steps": [
             "Asa los chiles poblanos sobre la flama o en un comal hasta que la piel se ampolle, unos 5 min; mételos en una bolsa de plástico 10 min y pélalos.",
@@ -1569,7 +2290,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Pasa cada tortilla un segundo por la salsa caliente, no la remojes: así no se rompe."
     },
     {
         "id": "tostones_platano_verde_frijoles",
@@ -1589,6 +2311,19 @@ export const RECIPES = [
         "ingredientsOptional": [
             "queso_fresco",
             "salsa_verde"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "platano_verde",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "frijol",
+                "amount": 1,
+                "unit": "taza",
+                "notes": "refrito"
+            }
         ],
         "steps": [
             "Pela los plátanos verdes y córtalos en rodajas de 2 cm de grosor.",
@@ -1617,7 +2352,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Fríe, aplasta con un vaso y vuelve a freír: esa doble cocción hace el tostón crujiente."
     },
     {
         "id": "tlacoyos_garbanzo_hongos",
@@ -1641,6 +2377,34 @@ export const RECIPES = [
             "epazote",
             "salsa_verde",
             "queso_fresco"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "masa_maiz",
+                "amount": 500,
+                "unit": "g"
+            },
+            {
+                "id": "garbanzo",
+                "amount": 1.5,
+                "unit": "tazas",
+                "notes": "cocido y machacado"
+            },
+            {
+                "id": "hongo",
+                "amount": 200,
+                "unit": "g"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/2",
+                "unit": "pieza"
+            },
+            {
+                "id": "ajo",
+                "amount": 2,
+                "unit": "dientes"
+            }
         ],
         "steps": [
             "Escurre el garbanzo cocido y machácalo hasta formar una pasta; si partes de garbanzo seco, remójalo la noche anterior y cuécelo en agua con sal hasta que esté suave.",
@@ -1667,7 +2431,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "El relleno debe estar seco y frío; si está húmedo, rompe la masa."
     },
     {
         "id": "pozole_pollo_nime",
@@ -1692,6 +2457,35 @@ export const RECIPES = [
             "rábano",
             "limon",
             "oregano"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "maiz_pozolero",
+                "amount": 800,
+                "unit": "g",
+                "notes": "precocido"
+            },
+            {
+                "id": "pollo_deshebrado",
+                "amount": 500,
+                "unit": "g"
+            },
+            {
+                "id": "chile_ancho",
+                "amount": 3,
+                "unit": "piezas",
+                "notes": "desvenados"
+            },
+            {
+                "id": "cebolla",
+                "amount": 1,
+                "unit": "pieza"
+            },
+            {
+                "id": "ajo",
+                "amount": 4,
+                "unit": "dientes"
+            }
         ],
         "steps": [
             "Remoja los chiles anchos en agua caliente 10 min hasta que suavicen; lícualos con un poco de agua, la cebolla y el ajo hasta obtener una salsa tersa.",
@@ -1721,7 +2515,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Enjuaga bien el maíz precocido para quitar el sabor a cal."
     },
     {
         "id": "cod_roasted_pepper_beans",
@@ -1744,6 +2539,36 @@ export const RECIPES = [
         "ingredientsOptional": [
             "pimenton",
             "limon"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pescado_blanco",
+                "amount": 300,
+                "unit": "g",
+                "notes": "2 filetes"
+            },
+            {
+                "id": "alubia",
+                "amount": 1,
+                "unit": "taza",
+                "notes": "cocida"
+            },
+            {
+                "id": "pimiento_rojo",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "asado"
+            },
+            {
+                "id": "aceituna_verde",
+                "amount": 10,
+                "unit": "piezas"
+            },
+            {
+                "id": "ajo",
+                "amount": 2,
+                "unit": "dientes"
+            }
         ],
         "steps": [
             "Corta el pimiento rojo en tiras y pica el ajo finamente.",
@@ -1769,7 +2594,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Seca el pescado con papel antes de cocinarlo para que se dore y no se pegue."
     },
     {
         "id": "lentejas_huevo_poached",
@@ -1792,6 +2618,34 @@ export const RECIPES = [
         "ingredientsOptional": [
             "perejil",
             "aceite_oliva"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "lenteja",
+                "amount": 1,
+                "unit": "taza",
+                "notes": "cocida"
+            },
+            {
+                "id": "huevo",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "espinaca",
+                "amount": 2,
+                "unit": "tazas"
+            },
+            {
+                "id": "limon",
+                "amount": 1,
+                "unit": "pieza"
+            },
+            {
+                "id": "ajo",
+                "amount": 2,
+                "unit": "dientes"
+            }
         ],
         "steps": [
             "Calienta la lenteja cocida en una olla pequeña con un chorrito de agua o caldo, junto con el ajo picado, hasta que esté caliente, unos 5 min.",
@@ -1820,7 +2674,8 @@ export const RECIPES = [
                 "lentejas_cocidas"
             ],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Para el huevo pochado, agua apenas burbujeando y un chorrito de vinagre: la clara no se dispersa."
     },
     {
         "id": "pollo_stuffed_espinaca_ricotta",
@@ -1841,6 +2696,23 @@ export const RECIPES = [
         "ingredientsOptional": [
             "ajo",
             "limon"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pollo",
+                "amount": 2,
+                "unit": "pechugas"
+            },
+            {
+                "id": "espinaca",
+                "amount": 2,
+                "unit": "tazas"
+            },
+            {
+                "id": "ricotta",
+                "amount": 120,
+                "unit": "g"
+            }
         ],
         "steps": [
             "Precalienta el horno a 200°C.",
@@ -1867,7 +2739,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Exprime bien la espinaca cocida; el agua extra hace que el relleno se salga."
     },
     {
         "id": "thattu_chicken_airfryer",
@@ -1889,6 +2762,30 @@ export const RECIPES = [
         "ingredientsOptional": [
             "chile_ancho",
             "cúrcuma"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pollo",
+                "amount": 500,
+                "unit": "g",
+                "notes": "muslo sin piel"
+            },
+            {
+                "id": "yogurt_natural",
+                "amount": "1/2",
+                "unit": "taza"
+            },
+            {
+                "id": "jengibre",
+                "amount": 1,
+                "unit": "cucharada",
+                "notes": "rallado"
+            },
+            {
+                "id": "ajo",
+                "amount": 3,
+                "unit": "dientes"
+            }
         ],
         "steps": [
             "Corta el pollo en trozos medianos.",
@@ -1918,15 +2815,16 @@ export const RECIPES = [
                 "pollo_deshebrado"
             ],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Marina al menos 30 minutos: el yogurt suaviza la carne."
     },
     {
         "id": "hazelnut_nime_ocasional",
-        "name": "Slice de Avellana y Chocolate NiME",
+        "name": "Pastel de avellana y chocolate sin harina NiME",
         "family": "postres",
         "format": "plato",
-        "description": "Postre para ocasiones especiales. Versión NiME con sustitución de azúcar por monkfruit y harina de avellana.",
-        "servings": 6,
+        "description": "Pastel denso de avellana molida, huevo y chocolate amargo, sin harina de trigo. Endulzado con monkfruit; postre de ocasión.",
+        "servings": 8,
         "timeMin": 60,
         "effort": "alto",
         "mealType": "postre",
@@ -1934,22 +2832,42 @@ export const RECIPES = [
         "ingredientsRequired": [
             "avellana",
             "huevo",
-            "leche"
+            "chocolate_amargo"
         ],
         "ingredientsOptional": [
-            "chocolate_amargo",
             "monkfruit",
-            "limon"
+            "mantequilla",
+            "vainilla"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "avellana",
+                "amount": 200,
+                "unit": "g",
+                "notes": "tostada y sin piel"
+            },
+            {
+                "id": "huevo",
+                "amount": 4,
+                "unit": "piezas",
+                "notes": "claras y yemas separadas"
+            },
+            {
+                "id": "chocolate_amargo",
+                "amount": 100,
+                "unit": "g",
+                "notes": "70% cacao o más"
+            }
         ],
         "steps": [
-            "Precalienta el horno a 180°C y engrasa un molde rectangular.",
-            "Muele las avellanas en un procesador hasta obtener una harina gruesa.",
-            "Bate los huevos con el monkfruit (o azúcar al gusto, si no tienes) hasta que blanqueen y dupliquen su volumen, unos 5 min.",
-            "Incorpora la leche poco a poco, alternando con la harina de avellana, hasta obtener una mezcla homogénea; si tienes, agrega ralladura de limón.",
-            "Vierte la mezcla en el molde y hornea 30-35 min, hasta que al insertar un palillo salga limpio.",
-            "Deja enfriar por completo antes de desmoldar.",
-            "Si tienes, derrite el chocolate amargo y báñalo sobre el pastel antes de rebanar.",
-            "Corta en rebanadas y sirve."
+            "Precalienta el horno a 175°C y forra con papel un molde redondo de 20-22 cm.",
+            "Muele las avellanas en un procesador hasta tener una harina fina, sin llegar a pasta.",
+            "Derrite el chocolate a baño maría (si tienes, con 2 cucharadas de mantequilla) y deja que se entibie.",
+            "Bate las yemas con el monkfruit (o azúcar al gusto, si no tienes) y la vainilla hasta que aclaren, unos 3 min; incorpora el chocolate tibio y luego la avellana molida.",
+            "Bate las claras con una pizca de sal a punto de nieve firme.",
+            "Integra las claras a la mezcla de chocolate en tres partes, con movimientos envolventes para no perder el aire.",
+            "Vierte en el molde y hornea 25-30 min, hasta que el centro esté firme y un palillo salga con migas húmedas.",
+            "Deja enfriar por completo en el molde antes de desmoldar y rebanar; se corta mejor al día siguiente."
         ],
         "cravings": [
             "dulce",
@@ -1967,7 +2885,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Tuesta las avellanas 10 min a 175°C y frótalas en un trapo para quitarles la piel amarga."
     },
     {
         "id": "chileatole_nime",
@@ -2048,7 +2967,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Disuelve la masa en caldo frío antes de agregarla a la olla: así no se hacen grumos."
     },
     {
         "id": "joroches_yucatecos_nime",
@@ -2072,6 +2992,34 @@ export const RECIPES = [
             "epazote",
             "queso_fresco",
             "crema"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "masa_maiz",
+                "amount": 500,
+                "unit": "g"
+            },
+            {
+                "id": "frijol",
+                "amount": 3,
+                "unit": "tazas",
+                "notes": "negro, cocido con caldo"
+            },
+            {
+                "id": "jitomate",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/2",
+                "unit": "pieza"
+            },
+            {
+                "id": "ajo",
+                "amount": 2,
+                "unit": "dientes"
+            }
         ],
         "steps": [
             "Licúa el frijol negro cocido con un poco de su caldo hasta obtener un puré espeso.",
@@ -2100,7 +3048,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Haz bolitas del mismo tamaño para que todas se cuezan al mismo tiempo en el caldo."
     },
     {
         "id": "enchiladas_mineras_nime",
@@ -2124,6 +3073,36 @@ export const RECIPES = [
             "lechuga",
             "queso_fresco",
             "crema"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tortilla_maiz",
+                "amount": 12,
+                "unit": "piezas"
+            },
+            {
+                "id": "pollo_deshebrado",
+                "amount": 400,
+                "unit": "g"
+            },
+            {
+                "id": "papa",
+                "amount": 3,
+                "unit": "piezas",
+                "notes": "en cubos"
+            },
+            {
+                "id": "zanahoria",
+                "amount": 3,
+                "unit": "piezas",
+                "notes": "en cubos"
+            },
+            {
+                "id": "chile_guajillo",
+                "amount": 5,
+                "unit": "piezas",
+                "notes": "desvenados"
+            }
         ],
         "steps": [
             "Pela y corta la papa y la zanahoria en cubos pequeños; cuécelas en agua con sal 10-12 min hasta que estén suaves. Escurre.",
@@ -2154,7 +3133,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Cuece papa y zanahoria juntas hasta que estén apenas suaves; terminan de dorarse en la sartén."
     },
     {
         "id": "tostadas_vietnamitas_nime",
@@ -2178,6 +3158,39 @@ export const RECIPES = [
         "ingredientsOptional": [
             "limon",
             "chile_serrano"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tostada",
+                "amount": 6,
+                "unit": "piezas"
+            },
+            {
+                "id": "frijol",
+                "amount": 1,
+                "unit": "taza",
+                "notes": "refrito"
+            },
+            {
+                "id": "pollo_deshebrado",
+                "amount": 200,
+                "unit": "g"
+            },
+            {
+                "id": "albahaca",
+                "amount": 10,
+                "unit": "hojas"
+            },
+            {
+                "id": "menta",
+                "amount": 10,
+                "unit": "hojas"
+            },
+            {
+                "id": "cilantro",
+                "amount": "1/2",
+                "unit": "manojo"
+            }
         ],
         "steps": [
             "Calienta el frijol negro cocido en un sartén con un poco de su caldo, machacándolo ligeramente para que quede como puré untable, 3 min.",
@@ -2207,7 +3220,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Arma las tostadas justo al servir para que no se aguaden."
     },
     {
         "id": "tamales_vasterbotten_nime",
@@ -2231,6 +3245,37 @@ export const RECIPES = [
             "aceite_oliva",
             "yogurt_natural",
             "cebolla"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "masa_maiz",
+                "amount": 1,
+                "unit": "kg",
+                "notes": "para tamal"
+            },
+            {
+                "id": "hoja_maiz",
+                "amount": 24,
+                "unit": "piezas",
+                "notes": "remojadas"
+            },
+            {
+                "id": "queso_oaxaca",
+                "amount": 300,
+                "unit": "g"
+            },
+            {
+                "id": "elote",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "desgranados"
+            },
+            {
+                "id": "chile_poblano",
+                "amount": 3,
+                "unit": "piezas",
+                "notes": "en rajas"
+            }
         ],
         "steps": [
             "Remoja las hojas de maíz secas en agua caliente al menos 30 min, hasta que estén flexibles.",
@@ -2261,7 +3306,8 @@ export const RECIPES = [
                 "tamales_congelados"
             ],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Pon una bolita de masa en agua: si flota, la masa ya está lista."
     },
     {
         "id": "chilaquiles_bisonte_nime",
@@ -2284,6 +3330,29 @@ export const RECIPES = [
             "aguacate",
             "cilantro",
             "crema"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "masa_maiz",
+                "amount": 400,
+                "unit": "g",
+                "notes": "o 12 tortillas"
+            },
+            {
+                "id": "res_magra",
+                "amount": 400,
+                "unit": "g"
+            },
+            {
+                "id": "tomate_verde",
+                "amount": 8,
+                "unit": "piezas"
+            },
+            {
+                "id": "chile_serrano",
+                "amount": 2,
+                "unit": "piezas"
+            }
         ],
         "steps": [
             "Extiende porciones de masa de maíz y forma tortillas delgadas; cuécelas en un comal 1 min por lado.",
@@ -2313,7 +3382,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Hornea los totopos en vez de freírlos: 15 minutos a 200 °C, volteando a la mitad."
     },
     {
         "id": "caldo_res_enchipotlado_nime",
@@ -2336,6 +3406,30 @@ export const RECIPES = [
             "calabacita",
             "zanahoria",
             "cilantro"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "res_magra",
+                "amount": 700,
+                "unit": "g"
+            },
+            {
+                "id": "yuca",
+                "amount": 300,
+                "unit": "g",
+                "notes": "en trozos"
+            },
+            {
+                "id": "chile_chipotle",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "secos o de lata"
+            },
+            {
+                "id": "jitomate",
+                "amount": 3,
+                "unit": "piezas"
+            }
         ],
         "steps": [
             "Corta la res magra en cubos medianos y séllala en una olla con un poco de aceite a fuego alto, 5 min, hasta que dore por todos lados.",
@@ -2360,7 +3454,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "La yuca se cuece rápido una vez suave; agrégala cuando la carne ya esté tierna."
     },
     {
         "id": "sopa_azteca_masamadre_nime",
@@ -2382,6 +3477,25 @@ export const RECIPES = [
             "chile_pasilla",
             "aguacate",
             "queso_fresco"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tortilla_maiz",
+                "amount": 4,
+                "unit": "piezas",
+                "notes": "en tiras"
+            },
+            {
+                "id": "jitomate",
+                "amount": 3,
+                "unit": "piezas"
+            },
+            {
+                "id": "masa_madre",
+                "amount": 2,
+                "unit": "rebanadas",
+                "notes": "pan de masa madre, para crutones"
+            }
         ],
         "steps": [
             "Corta las tortillas de maíz en tiras delgadas y fríelas en un poco de aceite hasta que doren y queden crujientes; escúrrelas.",
@@ -2409,7 +3523,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Fríe el puré de jitomate en poco aceite hasta que cambie de color antes de agregar el caldo."
     },
     {
         "id": "rollitos_chile_nogada_nime",
@@ -2496,7 +3611,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Pela la nuez de Castilla un día antes y déjala en leche: la nogada queda blanca y sin amargor."
     },
     {
         "id": "tortas_ahogadas_nime",
@@ -2519,6 +3635,31 @@ export const RECIPES = [
             "frijol",
             "cebolla_morada",
             "limon"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pan_bolillo",
+                "amount": 4,
+                "unit": "piezas",
+                "notes": "birote o bolillo"
+            },
+            {
+                "id": "cerdo_magro",
+                "amount": 600,
+                "unit": "g",
+                "notes": "cocido y deshebrado"
+            },
+            {
+                "id": "jitomate",
+                "amount": 5,
+                "unit": "piezas"
+            },
+            {
+                "id": "chile_seco_molido",
+                "amount": 2,
+                "unit": "cucharadas",
+                "notes": "de árbol"
+            }
         ],
         "steps": [
             "Cuece el lomo de cerdo en agua con sal hasta que esté suave, unos 35-40 min; deja enfriar y deshébralo o córtalo en trozos.",
@@ -2547,7 +3688,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Usa pan del día anterior: aguanta la salsa sin deshacerse."
     },
     {
         "id": "sausage_sliders_cranberry_apple_nime",
@@ -2571,6 +3713,42 @@ export const RECIPES = [
         "ingredientsOptional": [
             "nuez",
             "queso_fresco"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "cerdo_magro",
+                "amount": 500,
+                "unit": "g",
+                "notes": "molido"
+            },
+            {
+                "id": "repollo",
+                "amount": 2,
+                "unit": "tazas",
+                "notes": "rallado"
+            },
+            {
+                "id": "manzana",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "rallada"
+            },
+            {
+                "id": "arandanos_secos",
+                "amount": "1/4",
+                "unit": "taza"
+            },
+            {
+                "id": "mostaza",
+                "amount": 1,
+                "unit": "cucharada"
+            },
+            {
+                "id": "pan_integral",
+                "amount": 8,
+                "unit": "piezas",
+                "notes": "mini"
+            }
         ],
         "steps": [
             "Muele o pica finamente el lomo de cerdo hasta obtener una textura de carne molida; sazona con sal y forma mini hamburguesas (sliders).",
@@ -2598,7 +3776,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Exprime la manzana rallada antes de mezclarla con la carne para que las tortitas no se desarmen."
     },
     {
         "id": "white_beans_sage_garlic_nime",
@@ -2620,6 +3799,30 @@ export const RECIPES = [
         "ingredientsOptional": [
             "albahaca",
             "limon"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "alubia",
+                "amount": 2,
+                "unit": "tazas",
+                "notes": "cocida"
+            },
+            {
+                "id": "salvia",
+                "amount": 8,
+                "unit": "hojas"
+            },
+            {
+                "id": "ajo",
+                "amount": 3,
+                "unit": "dientes",
+                "notes": "laminados"
+            },
+            {
+                "id": "aceite_oliva",
+                "amount": 3,
+                "unit": "cucharadas"
+            }
         ],
         "steps": [
             "Pica el ajo finamente y deshoja unas ramitas de salvia fresca.",
@@ -2646,7 +3849,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Fríe la salvia en el aceite hasta que cruja; luego usa ese aceite aromatizado para las alubias."
     },
     {
         "id": "green_eggs_pesto_nime",
@@ -2668,6 +3872,28 @@ export const RECIPES = [
         "ingredientsOptional": [
             "parmesano",
             "pimienta"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "huevo",
+                "amount": 4,
+                "unit": "piezas"
+            },
+            {
+                "id": "pesto",
+                "amount": 3,
+                "unit": "cucharadas"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/2",
+                "unit": "pieza"
+            },
+            {
+                "id": "aceite_oliva",
+                "amount": 1,
+                "unit": "cucharada"
+            }
         ],
         "steps": [
             "Pica finamente la cebolla.",
@@ -2694,7 +3920,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Agrega el pesto al final; con calor alto la albahaca se oscurece."
     },
     {
         "id": "stuffed_peppers_cauliflower_nime",
@@ -2717,6 +3944,35 @@ export const RECIPES = [
         "ingredientsOptional": [
             "cebolla",
             "pimienta"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pimiento_morron",
+                "amount": 4,
+                "unit": "piezas"
+            },
+            {
+                "id": "coliflor",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "pequeña, rallada"
+            },
+            {
+                "id": "ajo",
+                "amount": 2,
+                "unit": "dientes"
+            },
+            {
+                "id": "parmesano",
+                "amount": 50,
+                "unit": "g",
+                "notes": "rallado"
+            },
+            {
+                "id": "pimenton",
+                "amount": 1,
+                "unit": "cucharadita"
+            }
         ],
         "steps": [
             "Precalienta el horno a 190°C.",
@@ -2745,7 +4001,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Hornea los pimientos vacíos 10 minutos antes de rellenarlos para que queden suaves."
     },
     {
         "id": "zucchini_butter_noodles_nime",
@@ -2767,6 +4024,24 @@ export const RECIPES = [
             "mantequilla",
             "parmesano",
             "pimienta"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "calabacita",
+                "amount": 3,
+                "unit": "piezas",
+                "notes": "en espiral o tiras"
+            },
+            {
+                "id": "ajo",
+                "amount": 2,
+                "unit": "dientes"
+            },
+            {
+                "id": "aceite_oliva",
+                "amount": 2,
+                "unit": "cucharadas"
+            }
         ],
         "steps": [
             "Corta la calabacita en tiras largas tipo espagueti, usando un espiralizador, un pelador o un cuchillo.",
@@ -2793,7 +4068,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Sala las tiras de calabacita y déjalas 10 minutos en un colador: sueltan agua y no quedan aguadas."
     },
     {
         "id": "black_beans_rice_panic_nime",
@@ -2816,6 +4092,35 @@ export const RECIPES = [
         "ingredientsOptional": [
             "cilantro",
             "limon"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "arroz_blanco",
+                "amount": 1,
+                "unit": "taza",
+                "notes": "crudo"
+            },
+            {
+                "id": "frijol",
+                "amount": 2,
+                "unit": "tazas",
+                "notes": "negro, cocido"
+            },
+            {
+                "id": "cebolla",
+                "amount": 1,
+                "unit": "pieza"
+            },
+            {
+                "id": "comino",
+                "amount": 1,
+                "unit": "cucharadita"
+            },
+            {
+                "id": "chile_jalapeño",
+                "amount": 1,
+                "unit": "pieza"
+            }
         ],
         "steps": [
             "Pica la cebolla y el chile jalapeño finamente.",
@@ -2846,7 +4151,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Enjuaga el arroz hasta que el agua salga clara: los granos quedan sueltos."
     },
     {
         "id": "smeared_chicken_hummus_nime",
@@ -2867,6 +4173,19 @@ export const RECIPES = [
             "mostaza",
             "pimienta",
             "limon"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pechuga_pollo",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "grande"
+            },
+            {
+                "id": "hummus",
+                "amount": "3/4",
+                "unit": "taza"
+            }
         ],
         "steps": [
             "Precalienta el horno a 200°C y forra una charola con papel para hornear.",
@@ -2894,7 +4213,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Unta el hummus tibio en el plato y pon el pollo encima recién hecho; así se mezclan los jugos."
     },
     {
         "id": "tostadas_sardina_aguacate",
@@ -2916,6 +4236,25 @@ export const RECIPES = [
             "limon",
             "cebolla_morada",
             "cilantro"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "sardina",
+                "amount": 1,
+                "unit": "lata",
+                "notes": "en aceite o tomate"
+            },
+            {
+                "id": "aguacate",
+                "amount": 1,
+                "unit": "pieza"
+            },
+            {
+                "id": "tostada",
+                "amount": 4,
+                "unit": "piezas",
+                "notes": "horneadas"
+            }
         ],
         "steps": [
             "Escurre las sardinas de lata y desmenúzalas con un tenedor.",
@@ -2942,7 +4281,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Un chorrito de limón sobre la sardina corta su sabor fuerte."
     },
     {
         "id": "bowl_lentejas_madre",
@@ -2964,6 +4304,25 @@ export const RECIPES = [
             "jitomate",
             "ajo",
             "limon"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "lenteja",
+                "amount": 1,
+                "unit": "taza",
+                "notes": "cocida"
+            },
+            {
+                "id": "masa_madre",
+                "amount": 2,
+                "unit": "rebanadas",
+                "notes": "pan de masa madre"
+            },
+            {
+                "id": "espinaca",
+                "amount": 2,
+                "unit": "tazas"
+            }
         ],
         "steps": [
             "Calienta la lenteja cocida en una olla con un poco de agua o caldo; si tienes, agrega ajo picado y cocina 8 min, hasta que esté bien caliente y ligeramente espesa.",
@@ -2990,7 +4349,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Cuece las lentejas al dente si las vas a usar frías en bowl; las muy cocidas se hacen puré."
     },
     {
         "id": "tofu_asado_nopal",
@@ -3011,6 +4371,18 @@ export const RECIPES = [
             "salsa_roja",
             "cebolla",
             "cilantro"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tofu_firme",
+                "amount": 300,
+                "unit": "g"
+            },
+            {
+                "id": "nopal",
+                "amount": 2,
+                "unit": "piezas"
+            }
         ],
         "steps": [
             "Corta el tofu firme en rebanadas gruesas y sécalas con papel absorbente para retirar el exceso de agua.",
@@ -3039,7 +4411,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Presiona el tofu entre dos platos con peso 15 minutos: suelta agua y se dora mejor."
     },
     {
         "id": "ceviche_lentejas",
@@ -3061,6 +4434,25 @@ export const RECIPES = [
             "jitomate",
             "cebolla_morada",
             "cilantro"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "lenteja",
+                "amount": 1.5,
+                "unit": "tazas",
+                "notes": "cocida y fría"
+            },
+            {
+                "id": "limon",
+                "amount": 3,
+                "unit": "piezas"
+            },
+            {
+                "id": "pepino",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "en cubos"
+            }
         ],
         "steps": [
             "Escurre y enjuaga la lenteja cocida.",
@@ -3088,7 +4480,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Deja la lenteja escurrir bien antes de mezclarla; el exceso de agua diluye el limón."
     },
     {
         "id": "pasta_garbanzo_jitomate",
@@ -3109,6 +4502,23 @@ export const RECIPES = [
         "ingredientsOptional": [
             "albahaca",
             "aceite_oliva"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pasta_garbanzo",
+                "amount": 200,
+                "unit": "g"
+            },
+            {
+                "id": "jitomate",
+                "amount": 3,
+                "unit": "piezas"
+            },
+            {
+                "id": "ajo",
+                "amount": 2,
+                "unit": "dientes"
+            }
         ],
         "steps": [
             "Pon a hervir agua con sal en una olla grande y cuece la pasta de garbanzo según el paquete, unos 8-10 min, hasta que esté al dente.",
@@ -3135,7 +4545,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "La pasta de garbanzo se pasa rápido: pruébala 2 minutos antes de lo que dice el paquete."
     },
     {
         "id": "hamburguesas_lenteja_maiz",
@@ -3157,6 +4568,26 @@ export const RECIPES = [
             "ajo",
             "cilantro",
             "pan_integral"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "lenteja",
+                "amount": 2,
+                "unit": "tazas",
+                "notes": "cocida y escurrida"
+            },
+            {
+                "id": "elote",
+                "amount": 1,
+                "unit": "taza",
+                "notes": "desgranado"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/2",
+                "unit": "pieza",
+                "notes": "picada"
+            }
         ],
         "steps": [
             "Cuece las lentejas en agua con sal hasta que estén suaves pero no deshechas, unos 20 min (si ya las tienes cocidas, omite este paso).",
@@ -3185,7 +4616,8 @@ export const RECIPES = [
                 "tortitas_lenteja"
             ],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Refrigera las tortitas 20 minutos antes de cocinarlas para que no se desmoronen."
     },
     {
         "id": "sopa_habas_nopal",
@@ -3206,6 +4638,20 @@ export const RECIPES = [
             "jitomate",
             "cebolla",
             "cilantro"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "haba",
+                "amount": 2,
+                "unit": "tazas",
+                "notes": "seca, pelada"
+            },
+            {
+                "id": "nopal",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "en cubos"
+            }
         ],
         "steps": [
             "Remoja las habas peladas en agua un par de horas si son secas, o usa habas ya cocidas para ahorrar tiempo.",
@@ -3232,7 +4678,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Remoja las habas secas desde la noche anterior: se cuecen en la mitad del tiempo."
     },
     {
         "id": "quesadillas_huitlacoche_tofu",
@@ -3254,6 +4701,24 @@ export const RECIPES = [
             "epazote",
             "cebolla",
             "salsa_verde"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tortilla_maiz",
+                "amount": 6,
+                "unit": "piezas"
+            },
+            {
+                "id": "huitlacoche",
+                "amount": 200,
+                "unit": "g"
+            },
+            {
+                "id": "tofu_firme",
+                "amount": 150,
+                "unit": "g",
+                "notes": "desmoronado"
+            }
         ],
         "steps": [
             "Desmorona el tofu firme con un tenedor hasta obtener una textura similar a queso desmenuzado.",
@@ -3281,7 +4746,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "El huitlacoche suelta líquido; cocínalo destapado hasta que se seque."
     },
     {
         "id": "tacos_jamaica_asada",
@@ -3302,6 +4768,19 @@ export const RECIPES = [
             "cebolla",
             "cilantro",
             "aguacate"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tortilla_maiz",
+                "amount": 12,
+                "unit": "piezas"
+            },
+            {
+                "id": "jamaica",
+                "amount": 2,
+                "unit": "tazas",
+                "notes": "flor ya hervida, escurrida"
+            }
         ],
         "steps": [
             "Enjuaga la flor de jamaica y remójala en agua caliente 15 min hasta que se hidrate y suavice; escurre muy bien exprimiendo el exceso de agua.",
@@ -3329,7 +4808,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Aprovecha la flor que queda al hacer agua de jamaica; escúrrela muy bien antes de guisarla."
     },
     {
         "id": "ensalada_garbanzo_atun",
@@ -3351,6 +4831,26 @@ export const RECIPES = [
             "limon",
             "chives",
             "pepino"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "garbanzo",
+                "amount": 1.5,
+                "unit": "tazas",
+                "notes": "cocido"
+            },
+            {
+                "id": "atun",
+                "amount": 1,
+                "unit": "lata",
+                "notes": "en agua, escurrido"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/4",
+                "unit": "pieza",
+                "notes": "morada, picada"
+            }
         ],
         "steps": [
             "Escurre el garbanzo y el atún de lata.",
@@ -3377,7 +4877,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Remoja la cebolla picada en agua con limón 5 minutos para suavizar lo picante."
     },
     {
         "id": "chilaquiles_tofu_verde",
@@ -3399,6 +4900,24 @@ export const RECIPES = [
             "cebolla",
             "cilantro",
             "aguacate"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "totopos",
+                "amount": 3,
+                "unit": "tazas"
+            },
+            {
+                "id": "salsa_verde",
+                "amount": 1.5,
+                "unit": "tazas"
+            },
+            {
+                "id": "tofu_firme",
+                "amount": 200,
+                "unit": "g",
+                "notes": "desmoronado"
+            }
         ],
         "steps": [
             "Calienta la salsa verde en un sartén amplio a fuego medio hasta que suelte el hervor.",
@@ -3426,7 +4945,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Pon los totopos en la salsa justo al servir si te gustan crujientes."
     },
     {
         "id": "tinga_zanahoria_tostadas",
@@ -3448,6 +4968,25 @@ export const RECIPES = [
             "cebolla",
             "crema",
             "frijol"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tostada",
+                "amount": 8,
+                "unit": "piezas"
+            },
+            {
+                "id": "zanahoria",
+                "amount": 5,
+                "unit": "piezas",
+                "notes": "ralladas"
+            },
+            {
+                "id": "chile_chipotle_lata",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "con un poco de adobo"
+            }
         ],
         "steps": [
             "Ralla la zanahoria en tiras gruesas con un rallador.",
@@ -3478,7 +5017,8 @@ export const RECIPES = [
                 "tinga_vegetal"
             ],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Ralla la zanahoria gruesa para que tenga textura parecida a la de la tinga de pollo."
     },
     {
         "id": "aguaguile_hongos_pepino",
@@ -3500,6 +5040,24 @@ export const RECIPES = [
             "cebolla_morada",
             "cilantro",
             "chile_serrano"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "hongo",
+                "amount": 250,
+                "unit": "g",
+                "notes": "en láminas"
+            },
+            {
+                "id": "limon",
+                "amount": 4,
+                "unit": "piezas"
+            },
+            {
+                "id": "pepino",
+                "amount": 1,
+                "unit": "pieza"
+            }
         ],
         "steps": [
             "Limpia los hongos con un trapo húmedo y córtalos en láminas delgadas.",
@@ -3526,7 +5084,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Usa hongos muy frescos y firmes; los viejos se ponen babosos con el limón."
     },
     {
         "id": "ceviche_coliflor_mango",
@@ -3548,6 +5107,25 @@ export const RECIPES = [
             "cebolla_morada",
             "cilantro",
             "jitomate"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "coliflor",
+                "amount": 2,
+                "unit": "tazas",
+                "notes": "rallada"
+            },
+            {
+                "id": "mango",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "en cubos"
+            },
+            {
+                "id": "limon",
+                "amount": 3,
+                "unit": "piezas"
+            }
         ],
         "steps": [
             "Pica la coliflor cruda muy finamente, casi como si fuera arroz, o rállala con un rallador grueso.",
@@ -3574,7 +5152,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Escalda la coliflor 1 minuto y enfríala en agua con hielo: queda más tierna sin perder lo crujiente."
     },
     {
         "id": "fajitas_setas_pimiento",
@@ -3597,6 +5176,26 @@ export const RECIPES = [
             "ajo",
             "cilantro",
             "comino"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "hongo",
+                "amount": 300,
+                "unit": "g",
+                "notes": "setas en tiras"
+            },
+            {
+                "id": "pimiento_rojo",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "en tiras"
+            },
+            {
+                "id": "cebolla",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "en plumas"
+            }
         ],
         "steps": [
             "Limpia los hongos y córtalos en tiras gruesas; corta el pimiento rojo y la cebolla en tiras delgadas.",
@@ -3624,7 +5223,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Sartén muy caliente y sin amontonar: las setas se doran en vez de soltar agua."
     },
     {
         "id": "tacos_papa_epazote",
@@ -3646,6 +5246,25 @@ export const RECIPES = [
             "cebolla",
             "salsa_roja",
             "ajo"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tortilla_maiz",
+                "amount": 12,
+                "unit": "piezas"
+            },
+            {
+                "id": "papa",
+                "amount": 4,
+                "unit": "piezas",
+                "notes": "cocidas"
+            },
+            {
+                "id": "epazote",
+                "amount": 3,
+                "unit": "ramas",
+                "notes": "picado"
+            }
         ],
         "steps": [
             "Pela las papas y córtalas en cubos pequeños; cuécelas en agua con sal 12-15 min hasta que estén suaves al picarlas con un tenedor. Escurre.",
@@ -3672,7 +5291,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Cuece las papas con cáscara: absorben menos agua y el relleno queda firme."
     },
     {
         "id": "caldo_habas_secas",
@@ -3694,6 +5314,24 @@ export const RECIPES = [
             "ajo",
             "cilantro",
             "limon"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "haba",
+                "amount": 2,
+                "unit": "tazas",
+                "notes": "seca, pelada"
+            },
+            {
+                "id": "jitomate",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/2",
+                "unit": "pieza"
+            }
         ],
         "steps": [
             "Enjuaga las habas secas y colócalas en una olla con abundante agua; deja hervir a fuego medio 35-40 min hasta que estén completamente suaves y se empiecen a deshacer.",
@@ -3720,7 +5358,8 @@ export const RECIPES = [
                 "caldo_habas"
             ],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Sala el caldo hasta el final: la sal desde el inicio endurece las habas."
     },
     {
         "id": "arroz_lentejas_cebolla",
@@ -3742,6 +5381,25 @@ export const RECIPES = [
             "comino",
             "aceite_oliva",
             "yogurt_natural"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "arroz_blanco",
+                "amount": 1,
+                "unit": "taza"
+            },
+            {
+                "id": "lenteja",
+                "amount": 1,
+                "unit": "taza",
+                "notes": "cruda"
+            },
+            {
+                "id": "cebolla",
+                "amount": 3,
+                "unit": "piezas",
+                "notes": "en plumas"
+            }
         ],
         "steps": [
             "Enjuaga las lentejas y cuécelas en agua con sal 18-20 min hasta que estén suaves pero no deshechas; escurre.",
@@ -3768,7 +5426,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "La cebolla debe dorarse lento, 20 minutos a fuego medio-bajo: ahí está todo el sabor."
     },
     {
         "id": "pancita_setas_huauzontle",
@@ -3790,6 +5449,26 @@ export const RECIPES = [
             "ajo",
             "epazote",
             "cebolla"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "hongo",
+                "amount": 400,
+                "unit": "g",
+                "notes": "setas"
+            },
+            {
+                "id": "quelites",
+                "amount": 2,
+                "unit": "tazas",
+                "notes": "huauzontle o el quelite que tengas"
+            },
+            {
+                "id": "chile_guajillo",
+                "amount": 4,
+                "unit": "piezas",
+                "notes": "desvenados"
+            }
         ],
         "steps": [
             "Retira las semillas y venas de los chiles guajillo y tuéstalos ligeramente en un comal 30 seg por lado, sin que se quemen.",
@@ -3816,7 +5495,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Remoja los guajillos en agua caliente 10 minutos antes de licuarlos."
     },
     {
         "id": "hamburguesa_casera_simple",
@@ -3839,6 +5519,19 @@ export const RECIPES = [
             "lechuga",
             "cebolla",
             "mayonesa"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "res_molida",
+                "amount": 250,
+                "unit": "g"
+            },
+            {
+                "id": "pan_blanco",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "para hamburguesa"
+            }
         ],
         "steps": [
             "Forma la res molida en 2 tortitas gruesas y sazona ambos lados con sal.",
@@ -3867,7 +5560,8 @@ export const RECIPES = [
                 "carne_molida_cocida"
             ],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Sala la carne justo antes de cocinarla, no antes de formarla."
     },
     {
         "id": "quesadillas_queso_jamon",
@@ -3889,6 +5583,23 @@ export const RECIPES = [
             "salsa_roja",
             "nata",
             "cebolla"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tortilla_maiz",
+                "amount": 4,
+                "unit": "piezas"
+            },
+            {
+                "id": "queso_amarillo",
+                "amount": 4,
+                "unit": "rebanadas"
+            },
+            {
+                "id": "jamon",
+                "amount": 4,
+                "unit": "rebanadas"
+            }
         ],
         "steps": [
             "Coloca una tortilla de maíz sobre una superficie y rellena la mitad con queso amarillo y una rebanada de jamón; si tienes, agrega cebolla picada.",
@@ -3915,7 +5626,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Comal a fuego medio: el queso se funde antes de que la tortilla se queme."
     },
     {
         "id": "tacos_carne_asada_queso",
@@ -3938,6 +5650,24 @@ export const RECIPES = [
             "cilantro",
             "limon",
             "salsa_roja"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "carne_asada",
+                "amount": 500,
+                "unit": "g"
+            },
+            {
+                "id": "tortilla_maiz",
+                "amount": 12,
+                "unit": "piezas"
+            },
+            {
+                "id": "queso_amarillo",
+                "amount": 150,
+                "unit": "g",
+                "notes": "rallado o en rebanadas"
+            }
         ],
         "steps": [
             "Calienta un sartén o comal a fuego alto y cocina la carne asada 2-3 min por lado hasta que esté bien dorada y jugosa por dentro.",
@@ -3967,7 +5697,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Deja reposar la carne 5 minutos antes de picarla para que no pierda su jugo."
     },
     {
         "id": "burritos_queso_frijol",
@@ -3989,6 +5720,26 @@ export const RECIPES = [
             "nata",
             "cebolla",
             "salsa_roja"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tortilla_grande",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "de harina"
+            },
+            {
+                "id": "frijol",
+                "amount": 1,
+                "unit": "taza",
+                "notes": "refrito"
+            },
+            {
+                "id": "queso_amarillo",
+                "amount": 80,
+                "unit": "g",
+                "notes": "rallado"
+            }
         ],
         "steps": [
             "Si no tienes frijoles refritos ya preparados, machaca el frijol cocido en un sartén con un poco de aceite hasta obtener una pasta espesa, cocinando 5 min a fuego medio.",
@@ -4018,7 +5769,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Calienta la tortilla antes de enrollar; fría se quiebra."
     },
     {
         "id": "enchiladas_verdes_queso_nata",
@@ -4040,6 +5792,23 @@ export const RECIPES = [
             "nata",
             "cebolla",
             "cilantro"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tortilla_maiz",
+                "amount": 12,
+                "unit": "piezas"
+            },
+            {
+                "id": "salsa_verde",
+                "amount": 2,
+                "unit": "tazas"
+            },
+            {
+                "id": "queso_amarillo",
+                "amount": 200,
+                "unit": "g"
+            }
         ],
         "steps": [
             "Calienta la salsa verde en un sartén amplio a fuego medio hasta que suelte el hervor; baja el fuego para mantenerla caliente.",
@@ -4068,7 +5837,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Calienta la salsa antes de bañar las enchiladas para que no se enfríen en el plato."
     },
     {
         "id": "pizza_casera_basica",
@@ -4090,6 +5860,25 @@ export const RECIPES = [
             "jamon",
             "pepperoni",
             "cebolla"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pan_blanco",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "bolillo o pan árabe, abiertos"
+            },
+            {
+                "id": "jitomate",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "queso_amarillo",
+                "amount": 100,
+                "unit": "g",
+                "notes": "rallado"
+            }
         ],
         "steps": [
             "Precalienta el horno a 200°C, o si no tienes horno, prepara un sartén con tapa a fuego bajo.",
@@ -4116,7 +5905,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Unta una capa delgada de jitomate; si pones mucho, el pan se aguada."
     },
     {
         "id": "chilaquiles_fritos_queso",
@@ -4139,6 +5929,24 @@ export const RECIPES = [
             "huevo",
             "cebolla",
             "cilantro"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tortilla_maiz",
+                "amount": 8,
+                "unit": "piezas",
+                "notes": "en triángulos"
+            },
+            {
+                "id": "salsa_roja",
+                "amount": 1.5,
+                "unit": "tazas"
+            },
+            {
+                "id": "queso_amarillo",
+                "amount": 80,
+                "unit": "g"
+            }
         ],
         "steps": [
             "Corta las tortillas de maíz en triángulos y déjalas orear un poco si están muy frescas.",
@@ -4167,7 +5975,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Corta las tortillas y déjalas orear una noche: se doran mejor y absorben menos aceite."
     },
     {
         "id": "torta_mexicana_completa",
@@ -4191,6 +6000,23 @@ export const RECIPES = [
             "lechuga",
             "jitomate",
             "cebolla"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pan_telera",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "jamon",
+                "amount": 4,
+                "unit": "rebanadas"
+            },
+            {
+                "id": "queso_amarillo",
+                "amount": 2,
+                "unit": "rebanadas"
+            }
         ],
         "steps": [
             "Corta el pan telera por la mitad a lo largo, sin separar completamente.",
@@ -4219,7 +6045,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Dora el pan abierto en el comal antes de armar la torta."
     },
     {
         "id": "taquitos_dorados_papa",
@@ -4241,6 +6068,19 @@ export const RECIPES = [
             "salsa_roja",
             "guacamole",
             "nata"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tortilla_maiz",
+                "amount": 16,
+                "unit": "piezas"
+            },
+            {
+                "id": "papa",
+                "amount": 4,
+                "unit": "piezas",
+                "notes": "cocidas y machacadas"
+            }
         ],
         "steps": [
             "Pela las papas, córtalas en cubos y cuécelas en agua con sal 12-15 min hasta que estén suaves; escurre y machácalas.",
@@ -4268,7 +6108,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Cierra cada taquito con un palillo o ponlo con la orilla hacia abajo en el aceite."
     },
     {
         "id": "flautas_carne_queso",
@@ -4291,6 +6132,25 @@ export const RECIPES = [
             "nata",
             "lechuga",
             "jitomate"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tortilla_maiz",
+                "amount": 16,
+                "unit": "piezas"
+            },
+            {
+                "id": "res_molida",
+                "amount": 400,
+                "unit": "g",
+                "notes": "guisada"
+            },
+            {
+                "id": "queso_amarillo",
+                "amount": 150,
+                "unit": "g",
+                "notes": "rallado"
+            }
         ],
         "steps": [
             "Si no tienes carne molida ya cocida, dórala en un sartén a fuego medio-alto 8-10 min, desmenuzándola con la pala hasta que pierda el color rosado; sazona con sal.",
@@ -4320,7 +6180,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "El relleno debe estar frío para enrollar sin que se rompa la tortilla."
     },
     {
         "id": "sopa_tortilla_crema",
@@ -4343,6 +6204,26 @@ export const RECIPES = [
             "aguacate",
             "cebolla",
             "cilantro"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pollo",
+                "amount": 300,
+                "unit": "g",
+                "notes": "deshebrado"
+            },
+            {
+                "id": "tortilla_maiz",
+                "amount": 6,
+                "unit": "piezas",
+                "notes": "en tiras"
+            },
+            {
+                "id": "queso_amarillo",
+                "amount": 100,
+                "unit": "g",
+                "notes": "en cubos"
+            }
         ],
         "steps": [
             "Si no tienes pollo deshebrado ya listo, cuece la pechuga de pollo en agua con sal 15-18 min hasta que esté bien cocida, luego deshébrala.",
@@ -4371,7 +6252,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Sirve las tiras de tortilla aparte y agrégalas al plato para que se mantengan crujientes."
     },
     {
         "id": "quesadillas_huitlacoche",
@@ -4393,6 +6275,23 @@ export const RECIPES = [
             "cebolla",
             "cilantro",
             "salsa_roja"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tortilla_maiz",
+                "amount": 6,
+                "unit": "piezas"
+            },
+            {
+                "id": "huitlacoche",
+                "amount": 200,
+                "unit": "g"
+            },
+            {
+                "id": "queso_amarillo",
+                "amount": 120,
+                "unit": "g"
+            }
         ],
         "steps": [
             "Si tienes, pica la cebolla y sofríela en un poco de aceite 3 min hasta que acitrone.",
@@ -4419,7 +6318,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Guisa el huitlacoche con cebolla y epazote hasta que se seque antes de rellenar."
     },
     {
         "id": "tamales_queso_rajas",
@@ -4441,6 +6341,31 @@ export const RECIPES = [
         "ingredientsOptional": [
             "manteca",
             "cilantro"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tamal_masa",
+                "amount": 1,
+                "unit": "kg",
+                "notes": "preparada"
+            },
+            {
+                "id": "hoja_maiz",
+                "amount": 24,
+                "unit": "piezas",
+                "notes": "remojadas"
+            },
+            {
+                "id": "queso_amarillo",
+                "amount": 300,
+                "unit": "g",
+                "notes": "en tiras"
+            },
+            {
+                "id": "rajas_poblano",
+                "amount": 2,
+                "unit": "tazas"
+            }
         ],
         "steps": [
             "Bate la masa para tamales con un poco de manteca si tienes, hasta que esponje y una pequeña porción flote en un vaso con agua.",
@@ -4468,7 +6393,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Los tamales están listos cuando la hoja se despega sola de la masa."
     },
     {
         "id": "chimichangas_carne",
@@ -4490,6 +6416,25 @@ export const RECIPES = [
             "salsa_roja",
             "nata",
             "cebolla"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tortilla_grande",
+                "amount": 4,
+                "unit": "piezas",
+                "notes": "de harina"
+            },
+            {
+                "id": "res_molida",
+                "amount": 400,
+                "unit": "g",
+                "notes": "guisada"
+            },
+            {
+                "id": "queso_amarillo",
+                "amount": 120,
+                "unit": "g"
+            }
         ],
         "steps": [
             "Si no tienes carne molida ya cocida, dórala en un sartén a fuego medio-alto 8-10 min hasta que pierda el color rosado, desmenuzándola con la pala; sazona con sal.",
@@ -4520,7 +6465,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Dobla los lados hacia dentro antes de enrollar para que no se salga el relleno al freír."
     },
     {
         "id": "elote_mayo_queso",
@@ -4541,6 +6487,24 @@ export const RECIPES = [
         "ingredientsOptional": [
             "queso_cotija",
             "limon"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "elote",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "mayonesa",
+                "amount": 2,
+                "unit": "cucharadas"
+            },
+            {
+                "id": "queso_fresco",
+                "amount": 50,
+                "unit": "g",
+                "notes": "rallado"
+            }
         ],
         "steps": [
             "Cuece el elote en agua con sal 10-12 min hasta que los granos estén suaves, o ásalo directo sobre la flama volteándolo hasta que se manche de negro en varios puntos.",
@@ -4567,7 +6531,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Unta la mayonesa con el elote recién salido del agua para que se adhiera bien."
     },
     {
         "id": "churros_chocolate",
@@ -4588,6 +6553,19 @@ export const RECIPES = [
             "azucar",
             "canela",
             "chocolate"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "harina",
+                "amount": 1,
+                "unit": "taza"
+            },
+            {
+                "id": "aceite_maiz",
+                "amount": 2,
+                "unit": "tazas",
+                "notes": "para freír"
+            }
         ],
         "steps": [
             "Mezcla la harina con agua caliente, una pizca de sal y, si tienes, canela, hasta formar una masa tersa y sin grumos.",
@@ -4614,7 +6592,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Aceite a 180 °C: más frío los churros salen grasosos, más caliente se queman por fuera y quedan crudos."
     },
     {
         "id": "arroz_leche_nime",
@@ -4636,6 +6615,29 @@ export const RECIPES = [
         "ingredientsOptional": [
             "vainilla",
             "limon"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "arroz_integral",
+                "amount": "3/4",
+                "unit": "taza"
+            },
+            {
+                "id": "leche_almendra",
+                "amount": 4,
+                "unit": "tazas"
+            },
+            {
+                "id": "canela_rama",
+                "amount": 1,
+                "unit": "pieza"
+            },
+            {
+                "id": "datil",
+                "amount": 6,
+                "unit": "piezas",
+                "notes": "picados"
+            }
         ],
         "steps": [
             "Enjuaga el arroz integral bajo agua fría hasta que salga clara.",
@@ -4662,7 +6664,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Mueve con frecuencia al final: el arroz con leche se pega cuando espesa."
     },
     {
         "id": "manzanas_asadas_canela",
@@ -4682,6 +6685,18 @@ export const RECIPES = [
         "ingredientsOptional": [
             "nuez",
             "yogurt_griego"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "manzana",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "canela_molida",
+                "amount": 1,
+                "unit": "cucharadita"
+            }
         ],
         "steps": [
             "Precalienta el horno a 180°C.",
@@ -4708,7 +6723,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Haz un corte superficial alrededor de la manzana para que no reviente en el horno."
     },
     {
         "id": "fresas_crema_coco",
@@ -4729,6 +6745,19 @@ export const RECIPES = [
             "nuez",
             "menta",
             "vainilla"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "fresa",
+                "amount": 2,
+                "unit": "tazas"
+            },
+            {
+                "id": "leche_coco",
+                "amount": "1/2",
+                "unit": "lata",
+                "notes": "refrigerada"
+            }
         ],
         "steps": [
             "Lava y rebana las fresas en mitades o cuartos, según su tamaño.",
@@ -4755,7 +6784,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Refrigera la lata de coco toda la noche y usa solo la parte sólida: se bate como crema."
     },
     {
         "id": "molletes_manchego_nime",
@@ -4778,6 +6808,26 @@ export const RECIPES = [
             "cebolla",
             "chile_serrano",
             "aguacate"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pan_integral",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "bolillo integral"
+            },
+            {
+                "id": "frijol",
+                "amount": 1,
+                "unit": "taza",
+                "notes": "refrito"
+            },
+            {
+                "id": "queso_manchego",
+                "amount": 80,
+                "unit": "g",
+                "notes": "rallado"
+            }
         ],
         "steps": [
             "Corta el pan integral a la mitad a lo largo y colócalo con el lado abierto hacia arriba en una charola.",
@@ -4807,7 +6857,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Saca un poco de migajón al pan para que quepa más frijol y quede crujiente."
     },
     {
         "id": "tacos_costra_manchego",
@@ -4828,6 +6879,24 @@ export const RECIPES = [
         "ingredientsOptional": [
             "salsa_roja",
             "cebolla_asada"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "queso_manchego",
+                "amount": 150,
+                "unit": "g",
+                "notes": "rallado"
+            },
+            {
+                "id": "tortilla_maiz",
+                "amount": 6,
+                "unit": "piezas"
+            },
+            {
+                "id": "champiñon",
+                "amount": 150,
+                "unit": "g"
+            }
         ],
         "steps": [
             "Limpia y rebana los champiñones.",
@@ -4855,7 +6924,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Deja que el queso se dore en el comal sin moverlo; cuando se despega solo, ya es costra."
     },
     {
         "id": "pimientos_rellenos_manchego",
@@ -4877,6 +6947,24 @@ export const RECIPES = [
             "ajo",
             "cebolla",
             "elote"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pimiento_morron",
+                "amount": 4,
+                "unit": "piezas"
+            },
+            {
+                "id": "res_molida",
+                "amount": 400,
+                "unit": "g"
+            },
+            {
+                "id": "queso_manchego",
+                "amount": 120,
+                "unit": "g",
+                "notes": "rallado"
+            }
         ],
         "steps": [
             "Precalienta el horno a 190°C.",
@@ -4905,7 +6993,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Corta los pimientos a lo largo para que se rellenen más fácil y se cuezan más rápido."
     },
     {
         "id": "enchiladas_suizas_manchego",
@@ -4928,6 +7017,34 @@ export const RECIPES = [
         "ingredientsOptional": [
             "cilantro",
             "cebolla"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tortilla_maiz",
+                "amount": 12,
+                "unit": "piezas"
+            },
+            {
+                "id": "pollo_deshebrado",
+                "amount": 400,
+                "unit": "g"
+            },
+            {
+                "id": "salsa_verde",
+                "amount": 2,
+                "unit": "tazas"
+            },
+            {
+                "id": "yogurt_natural",
+                "amount": "1/2",
+                "unit": "taza"
+            },
+            {
+                "id": "queso_manchego",
+                "amount": 150,
+                "unit": "g",
+                "notes": "rallado"
+            }
         ],
         "steps": [
             "Precalienta el horno a 180°C.",
@@ -4958,7 +7075,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Mezcla el yogurt con la salsa ya tibia, no hirviendo, para que no se corte."
     },
     {
         "id": "champis_ajillo_gratinados",
@@ -4980,6 +7098,31 @@ export const RECIPES = [
         "ingredientsOptional": [
             "epazote",
             "limon"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "champiñon",
+                "amount": 300,
+                "unit": "g"
+            },
+            {
+                "id": "ajo",
+                "amount": 4,
+                "unit": "dientes",
+                "notes": "laminados"
+            },
+            {
+                "id": "chile_guajillo",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "en aros"
+            },
+            {
+                "id": "queso_manchego",
+                "amount": 80,
+                "unit": "g",
+                "notes": "rallado"
+            }
         ],
         "steps": [
             "Desvena el chile guajillo, ábrelo y tuéstalo ligeramente en un comal 30 seg por lado; remójalo en agua caliente 10 min hasta que suavice.",
@@ -5008,7 +7151,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Dora el ajo a fuego bajo; si se quema amarga todo el platillo."
     },
     {
         "id": "huevos_a_la_mexicana",
@@ -5030,6 +7174,31 @@ export const RECIPES = [
         "ingredientsOptional": [
             "cilantro",
             "tortilla_maiz"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "huevo",
+                "amount": 4,
+                "unit": "piezas"
+            },
+            {
+                "id": "jitomate",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "picado"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/4",
+                "unit": "pieza",
+                "notes": "picada"
+            },
+            {
+                "id": "chile_serrano",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "picado"
+            }
         ],
         "steps": [
             "Pica el jitomate, la cebolla y el chile serrano en cubos pequeños.",
@@ -5059,7 +7228,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Cocina primero la verdura y luego el huevo; si los mezclas crudos, el jitomate suelta agua."
     },
     {
         "id": "huevos_rancheros_nime",
@@ -5081,6 +7251,24 @@ export const RECIPES = [
             "frijol",
             "aguacate",
             "queso_fresco"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "huevo",
+                "amount": 4,
+                "unit": "piezas"
+            },
+            {
+                "id": "tortilla_maiz",
+                "amount": 4,
+                "unit": "piezas"
+            },
+            {
+                "id": "salsa_roja",
+                "amount": 1,
+                "unit": "taza",
+                "notes": "caliente"
+            }
         ],
         "steps": [
             "Calienta la salsa roja en un sartén pequeño a fuego bajo.",
@@ -5113,7 +7301,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Pasa la tortilla rápido por el comal o aceite para que aguante la salsa."
     },
     {
         "id": "sopa_fideo_jitomate",
@@ -5136,6 +7325,34 @@ export const RECIPES = [
         "ingredientsOptional": [
             "aguacate",
             "limon"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pasta_seca",
+                "amount": 200,
+                "unit": "g",
+                "notes": "fideo"
+            },
+            {
+                "id": "jitomate",
+                "amount": 3,
+                "unit": "piezas"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/4",
+                "unit": "pieza"
+            },
+            {
+                "id": "ajo",
+                "amount": 1,
+                "unit": "diente"
+            },
+            {
+                "id": "caldo_pollo",
+                "amount": 6,
+                "unit": "tazas"
+            }
         ],
         "steps": [
             "Licúa el jitomate con un trozo de cebolla y un diente de ajo hasta obtener un puré terso.",
@@ -5165,7 +7382,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Dora el fideo moviendo siempre hasta que esté color dorado claro; quemado amarga."
     },
     {
         "id": "arroz_rojo_mexicano",
@@ -5188,6 +7406,28 @@ export const RECIPES = [
             "zanahoria",
             "chícharo",
             "caldo_pollo"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "arroz_blanco",
+                "amount": 1,
+                "unit": "taza"
+            },
+            {
+                "id": "jitomate",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/4",
+                "unit": "pieza"
+            },
+            {
+                "id": "ajo",
+                "amount": 1,
+                "unit": "diente"
+            }
         ],
         "steps": [
             "Enjuaga el arroz blanco bajo agua hasta que salga clara y escurre bien.",
@@ -5220,7 +7460,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "No destapes ni muevas el arroz mientras se cuece; cuando baje el líquido, apaga y deja reposar tapado 10 minutos."
     },
     {
         "id": "tinga_pollo_clasica",
@@ -5243,6 +7484,30 @@ export const RECIPES = [
             "tostada",
             "aguacate",
             "crema"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pollo_deshebrado",
+                "amount": 500,
+                "unit": "g"
+            },
+            {
+                "id": "jitomate",
+                "amount": 4,
+                "unit": "piezas"
+            },
+            {
+                "id": "cebolla",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "en plumas"
+            },
+            {
+                "id": "chile_chipotle_lata",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "con adobo"
+            }
         ],
         "steps": [
             "Rebana la cebolla en tiras finas y corta el jitomate en cubos.",
@@ -5274,7 +7539,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "La cebolla en plumas se cocina hasta transparentar, no hasta dorar."
     },
     {
         "id": "picadillo_res_papa",
@@ -5297,6 +7563,29 @@ export const RECIPES = [
             "zanahoria",
             "chícharo",
             "chile_serrano"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "res_molida",
+                "amount": 500,
+                "unit": "g"
+            },
+            {
+                "id": "papa",
+                "amount": 3,
+                "unit": "piezas",
+                "notes": "en cubos chicos"
+            },
+            {
+                "id": "jitomate",
+                "amount": 3,
+                "unit": "piezas"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/2",
+                "unit": "pieza"
+            }
         ],
         "steps": [
             "Pela y corta la papa en cubos pequeños.",
@@ -5329,7 +7618,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Corta la papa en cubos chicos y parejos para que se cueza al mismo tiempo que la carne."
     },
     {
         "id": "nopales_con_huevo",
@@ -5351,6 +7641,24 @@ export const RECIPES = [
             "chile_serrano",
             "jitomate",
             "queso_fresco"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "nopal",
+                "amount": 3,
+                "unit": "piezas",
+                "notes": "en cubos"
+            },
+            {
+                "id": "huevo",
+                "amount": 4,
+                "unit": "piezas"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/4",
+                "unit": "pieza"
+            }
         ],
         "steps": [
             "Si el nopal es fresco, límpialo de espinas, córtalo en cuadros y cuécelo en agua con sal 10 min hasta que suelte la baba y esté suave, luego escurre (si ya tienes nopales cocidos preparados, úsalos directamente y sáltate este paso).",
@@ -5382,7 +7690,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Cocina los nopales destapados hasta que se seque su baba antes de agregar el huevo."
     },
     {
         "id": "calabacitas_a_la_mexicana",
@@ -5405,6 +7714,30 @@ export const RECIPES = [
             "chile_serrano",
             "queso_fresco",
             "epazote"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "calabacita",
+                "amount": 4,
+                "unit": "piezas",
+                "notes": "en cubos"
+            },
+            {
+                "id": "elote",
+                "amount": 1,
+                "unit": "taza",
+                "notes": "desgranado"
+            },
+            {
+                "id": "jitomate",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/2",
+                "unit": "pieza"
+            }
         ],
         "steps": [
             "Corta la calabacita en cubos medianos y desgrana el elote.",
@@ -5437,7 +7770,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Las calabacitas van al final; 5 minutos bastan para que queden tiernas sin deshacerse."
     },
     {
         "id": "caldo_pollo_verduras",
@@ -5461,6 +7795,28 @@ export const RECIPES = [
             "cilantro",
             "limon",
             "arroz_blanco"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pollo_muslo",
+                "amount": 4,
+                "unit": "piezas"
+            },
+            {
+                "id": "zanahoria",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "calabacita",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "papa",
+                "amount": 2,
+                "unit": "piezas"
+            }
         ],
         "steps": [
             "Coloca el pollo (muslo/pierna) en una olla grande con agua suficiente para cubrirlo y una pizca de sal, y lleva a hervor a fuego alto.",
@@ -5495,7 +7851,8 @@ export const RECIPES = [
                 "pollo_deshebrado"
             ],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Agrega las verduras por orden de dureza: zanahoria y papa primero, calabacita al final."
     },
     {
         "id": "tacos_chorizo_papa",
@@ -5517,6 +7874,24 @@ export const RECIPES = [
             "cebolla",
             "cilantro",
             "salsa_verde"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "chorizo",
+                "amount": 200,
+                "unit": "g"
+            },
+            {
+                "id": "papa",
+                "amount": 3,
+                "unit": "piezas",
+                "notes": "en cubos"
+            },
+            {
+                "id": "tortilla_maiz",
+                "amount": 12,
+                "unit": "piezas"
+            }
         ],
         "steps": [
             "Pela la papa y córtala en cubos pequeños.",
@@ -5546,7 +7921,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Cocina el chorizo primero: suelta grasa y ahí mismo se doran las papas sin agregar aceite."
     },
     {
         "id": "pollo_entomatado",
@@ -5568,6 +7944,29 @@ export const RECIPES = [
         "ingredientsOptional": [
             "chile_serrano",
             "arroz_blanco"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pollo_muslo",
+                "amount": 6,
+                "unit": "piezas",
+                "notes": "sin piel"
+            },
+            {
+                "id": "jitomate",
+                "amount": 5,
+                "unit": "piezas"
+            },
+            {
+                "id": "cebolla",
+                "amount": 1,
+                "unit": "pieza"
+            },
+            {
+                "id": "ajo",
+                "amount": 2,
+                "unit": "dientes"
+            }
         ],
         "steps": [
             "Sazona las piezas de pollo (muslo/pierna) con sal.",
@@ -5599,7 +7998,8 @@ export const RECIPES = [
                 "pollo_deshebrado"
             ],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Dora el pollo antes de agregar la salsa; el color dorado le da profundidad al guiso."
     },
     {
         "id": "quesadillas_champinon",
@@ -5621,6 +8021,24 @@ export const RECIPES = [
             "epazote",
             "cebolla",
             "salsa_verde"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tortilla_maiz",
+                "amount": 6,
+                "unit": "piezas"
+            },
+            {
+                "id": "champiñon",
+                "amount": 200,
+                "unit": "g",
+                "notes": "fileteado"
+            },
+            {
+                "id": "queso_oaxaca",
+                "amount": 150,
+                "unit": "g"
+            }
         ],
         "steps": [
             "Rebana los champiñones y, si tienes, pica la cebolla finamente.",
@@ -5648,7 +8066,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "No laves los champiñones en el chorro; límpialos con un trapo húmedo para que no absorban agua."
     },
     {
         "id": "ensalada_nopales_clasica",
@@ -5672,6 +8091,28 @@ export const RECIPES = [
             "aguacate",
             "oregano",
             "limon"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "nopales_cocidos",
+                "amount": 3,
+                "unit": "tazas"
+            },
+            {
+                "id": "jitomate",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/2",
+                "unit": "pieza"
+            },
+            {
+                "id": "cilantro",
+                "amount": "1/2",
+                "unit": "manojo"
+            }
         ],
         "steps": [
             "Escurre bien los nopales cocidos y córtalos en tiras o cuadros si no vienen ya cortados.",
@@ -5704,7 +8145,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Enjuaga los nopales cocidos con agua fría para quitar la baba que quede."
     },
     {
         "id": "pescado_veracruzana",
@@ -5727,6 +8169,29 @@ export const RECIPES = [
             "chile_serrano",
             "laurel",
             "limon"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pescado_blanco",
+                "amount": 2,
+                "unit": "filetes",
+                "notes": "de 150 g"
+            },
+            {
+                "id": "jitomate",
+                "amount": 3,
+                "unit": "piezas"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/2",
+                "unit": "pieza"
+            },
+            {
+                "id": "ajo",
+                "amount": 2,
+                "unit": "dientes"
+            }
         ],
         "steps": [
             "Sazona los filetes de pescado blanco con sal y, si tienes, limón; deja reposar 5 min.",
@@ -5756,7 +8221,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Cocina el pescado dentro de la salsa a fuego bajo y tapado; en 8 minutos está listo."
     },
     {
         "id": "rajas_con_crema",
@@ -5778,6 +8244,30 @@ export const RECIPES = [
         "ingredientsOptional": [
             "queso_oaxaca",
             "tortilla_maiz"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "rajas_poblano",
+                "amount": 3,
+                "unit": "tazas"
+            },
+            {
+                "id": "cebolla",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "en plumas"
+            },
+            {
+                "id": "crema",
+                "amount": "1/2",
+                "unit": "taza"
+            },
+            {
+                "id": "elote",
+                "amount": 1,
+                "unit": "taza",
+                "notes": "desgranado"
+            }
         ],
         "steps": [
             "Rebana la cebolla en tiras finas.",
@@ -5808,7 +8298,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Agrega la crema al final y a fuego bajo para que no se corte."
     },
     {
         "id": "chiles_rellenos_queso",
@@ -5831,6 +8322,31 @@ export const RECIPES = [
             "cebolla",
             "harina_trigo",
             "arroz_blanco"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "chile_poblano",
+                "amount": 4,
+                "unit": "piezas",
+                "notes": "asados y pelados"
+            },
+            {
+                "id": "queso_oaxaca",
+                "amount": 250,
+                "unit": "g"
+            },
+            {
+                "id": "jitomate",
+                "amount": 4,
+                "unit": "piezas",
+                "notes": "para el caldillo"
+            },
+            {
+                "id": "huevo",
+                "amount": 3,
+                "unit": "piezas",
+                "notes": "separados"
+            }
         ],
         "steps": [
             "Asa los chiles poblanos directamente sobre la flama o comal hasta que la piel se ampolle y ennegrezca por completo; mételos en una bolsa de plástico 10 min para que suden.",
@@ -5863,7 +8379,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Enharina los chiles antes de pasarlos por el huevo: el capeado se pega y no se desprende."
     },
     {
         "id": "albondigas_chipotle",
@@ -5887,6 +8404,34 @@ export const RECIPES = [
             "cebolla",
             "zanahoria",
             "hierba_buena"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "res_molida",
+                "amount": 500,
+                "unit": "g"
+            },
+            {
+                "id": "arroz_blanco",
+                "amount": 2,
+                "unit": "cucharadas",
+                "notes": "crudo"
+            },
+            {
+                "id": "huevo",
+                "amount": 1,
+                "unit": "pieza"
+            },
+            {
+                "id": "jitomate",
+                "amount": 4,
+                "unit": "piezas"
+            },
+            {
+                "id": "chile_chipotle_lata",
+                "amount": 2,
+                "unit": "piezas"
+            }
         ],
         "steps": [
             "En un tazón, mezcla la res molida con el arroz blanco crudo, el huevo, sal y, si tienes, hierbabuena picada; forma bolitas medianas (albóndigas).",
@@ -5918,7 +8463,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "El caldo debe estar hirviendo al meter las albóndigas para que se sellen y no se deshagan."
     },
     {
         "id": "platanos_machos_fritos",
@@ -5939,6 +8485,19 @@ export const RECIPES = [
             "queso_fresco",
             "azucar",
             "canela_molida"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "platano_macho",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "muy maduros, cáscara negra"
+            },
+            {
+                "id": "crema",
+                "amount": "1/4",
+                "unit": "taza"
+            }
         ],
         "steps": [
             "Pela el plátano macho, que debe estar bien maduro con cáscara oscura, y córtalo en rebanadas diagonales de 1 cm.",
@@ -5966,7 +8525,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Mientras más negra la cáscara, más dulce y suave queda el plátano."
     },
     {
         "id": "sopa_de_milpa_guias",
@@ -5989,6 +8549,24 @@ export const RECIPES = [
             "jitomate",
             "epazote",
             "chile_poblano"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "calabacita",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "elote",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "desgranados"
+            },
+            {
+                "id": "flor_calabaza",
+                "amount": 1,
+                "unit": "manojo"
+            }
         ],
         "steps": [
             "Limpia la flor de calabaza retirando el tallo y el pistilo; corta la calabacita en cubos y desgrana el elote.",
@@ -6020,7 +8598,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "La flor de calabaza se agrega al último minuto; si hierve mucho se deshace."
     },
     {
         "id": "chayotes_rellenos_atun",
@@ -6043,6 +8622,24 @@ export const RECIPES = [
             "elote",
             "queso_fresco",
             "chile_serrano"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "chayote",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "atun",
+                "amount": 1,
+                "unit": "lata",
+                "notes": "escurrido"
+            },
+            {
+                "id": "jitomate",
+                "amount": 1,
+                "unit": "pieza"
+            }
         ],
         "steps": [
             "Corta los chayotes a la mitad a lo largo y cuécelos en agua con sal 15-20 min hasta que estén suaves pero firmes; escúrrelos y deja entibiar.",
@@ -6071,7 +8668,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Cuece los chayotes enteros y con cáscara; así no se aguadan al vaciarlos."
     },
     {
         "id": "trucha_horno_calabacita",
@@ -6157,7 +8755,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Hornea el pescado sobre las calabacitas: el jugo del pescado las sazona."
     },
     {
         "id": "enfrijoladas_huevo_espinaca",
@@ -6244,7 +8843,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Retira el huevo del fuego cuando aún se vea húmedo; termina de cocerse con su propio calor."
     },
     {
         "id": "panela_asado_salsa_verde",
@@ -6330,7 +8930,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Seca la panela con papel y no la muevas en el comal hasta que forme costra dorada."
     },
     {
         "id": "cerdo_salsa_verde_verdolagas",
@@ -6416,7 +9017,8 @@ export const RECIPES = [
             ],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Agrega las verdolagas en los últimos 5 minutos para que no se pongan babosas."
     },
     {
         "id": "avena_salada_huevo_aguacate",
@@ -6495,7 +9097,8 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Cocina la avena con caldo en vez de agua: cambia por completo el sabor."
     },
     {
         "id": "pudin_chia_mango_yogurt",
@@ -6573,6 +9176,3575 @@ export const RECIPES = [
             "usesBases": [],
             "leavesBases": [],
             "derivatives": []
-        }
+        },
+        "pro_tip": "Mueve la chía a los 10 minutos de mezclarla para que no se formen grumos."
+    },
+    {
+        "id": "huevos_divorciados",
+        "name": "Huevos divorciados",
+        "family": "huevo",
+        "format": "plato",
+        "description": "Dos huevos estrellados sobre tortilla, uno con salsa verde y otro con salsa roja.",
+        "servings": 2,
+        "timeMin": 15,
+        "effort": "bajo",
+        "mealType": "desayuno",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "huevo",
+            "tortilla_maiz",
+            "salsa_verde",
+            "salsa_roja"
+        ],
+        "ingredientsOptional": [
+            "frijol",
+            "queso_fresco",
+            "cebolla"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "huevo",
+                "amount": 4,
+                "unit": "piezas"
+            },
+            {
+                "id": "tortilla_maiz",
+                "amount": 4,
+                "unit": "piezas"
+            },
+            {
+                "id": "salsa_verde",
+                "amount": "1/2",
+                "unit": "taza"
+            },
+            {
+                "id": "salsa_roja",
+                "amount": "1/2",
+                "unit": "taza"
+            }
+        ],
+        "steps": [
+            "Calienta las dos salsas por separado en ollitas pequeñas, 3 min, hasta que hiervan suavemente.",
+            "Calienta las tortillas en un comal y acomoda dos en cada plato, una junto a la otra.",
+            "Estrella los huevos en un sartén con un poco de aceite a fuego medio, 3 min, hasta que la clara cuaje y la yema siga suave.",
+            "Coloca un huevo sobre cada tortilla.",
+            "Baña uno con salsa verde y el otro con salsa roja.",
+            "Si tienes, sirve frijoles en medio para 'separarlos' y espolvorea queso fresco y cebolla picada."
+        ],
+        "cravings": [
+            "mexicano",
+            "picante",
+            "reconfortante"
+        ],
+        "profile": {
+            "fiber": "media",
+            "protein": "alta",
+            "satFat": "media",
+            "glyLoad": "media",
+            "vegetableVolume": "bajo",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Tapa el sartén el último minuto: la yema se cubre de un velo blanco sin que la clara se queme."
+    },
+    {
+        "id": "huevos_con_chorizo",
+        "name": "Huevos con chorizo",
+        "family": "huevo",
+        "format": "plato",
+        "description": "Huevo revuelto con chorizo dorado. Desayuno clásico de fin de semana.",
+        "servings": 2,
+        "timeMin": 12,
+        "effort": "bajo",
+        "mealType": "desayuno",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "huevo",
+            "chorizo"
+        ],
+        "ingredientsOptional": [
+            "tortilla_maiz",
+            "frijol",
+            "cebolla"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "huevo",
+                "amount": 4,
+                "unit": "piezas"
+            },
+            {
+                "id": "chorizo",
+                "amount": 100,
+                "unit": "g",
+                "notes": "sin tripa"
+            }
+        ],
+        "steps": [
+            "Desmorona el chorizo en un sartén frío y ponlo a fuego medio; cocina 5 min moviendo hasta que suelte su grasa y se dore.",
+            "Retira el exceso de grasa si es mucha, dejando solo una cucharada.",
+            "Si tienes, agrega cebolla picada y cocina 2 min.",
+            "Bate los huevos con una pizca de sal y viértelos sobre el chorizo.",
+            "Revuelve a fuego medio-bajo 2-3 min hasta que cuajen pero sigan húmedos.",
+            "Sirve con tortillas calientes y frijoles si tienes."
+        ],
+        "cravings": [
+            "mexicano",
+            "llenador",
+            "reconfortante"
+        ],
+        "profile": {
+            "fiber": "baja",
+            "protein": "alta",
+            "satFat": "alta",
+            "glyLoad": "baja",
+            "vegetableVolume": "bajo",
+            "energyDensity": "alta"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "No agregues aceite: la grasa del chorizo basta para cocinar el huevo."
+    },
+    {
+        "id": "omelette_espinaca_queso",
+        "name": "Omelette de espinaca y queso",
+        "family": "huevo",
+        "format": "plato",
+        "description": "Tortilla de huevo rellena de espinaca y queso Oaxaca derretido.",
+        "servings": 1,
+        "timeMin": 10,
+        "effort": "bajo",
+        "mealType": "desayuno",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "huevo",
+            "espinaca",
+            "queso_oaxaca"
+        ],
+        "ingredientsOptional": [
+            "jitomate",
+            "cebolla",
+            "pan_integral"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "huevo",
+                "amount": 3,
+                "unit": "piezas"
+            },
+            {
+                "id": "espinaca",
+                "amount": 1,
+                "unit": "taza"
+            },
+            {
+                "id": "queso_oaxaca",
+                "amount": 40,
+                "unit": "g",
+                "notes": "deshebrado"
+            }
+        ],
+        "steps": [
+            "Saltea la espinaca en un sartén antiadherente con unas gotas de aceite 1 min, hasta que se marchite; retírala.",
+            "Bate los huevos con una pizca de sal.",
+            "Vierte el huevo en el mismo sartén a fuego medio-bajo e inclínalo para cubrir el fondo.",
+            "Cuando los bordes cuajen (2 min), pon la espinaca y el queso en una mitad.",
+            "Dobla la otra mitad encima y cocina 1 min más para que el queso se funda.",
+            "Sirve de inmediato; si tienes, acompaña con jitomate en rodajas o pan tostado."
+        ],
+        "cravings": [
+            "saludable",
+            "rapido",
+            "ligero"
+        ],
+        "profile": {
+            "fiber": "baja",
+            "protein": "alta",
+            "satFat": "media",
+            "glyLoad": "muy baja",
+            "vegetableVolume": "medio",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Fuego medio-bajo: si el sartén está muy caliente, el omelette se dora antes de cuajar por dentro."
+    },
+    {
+        "id": "avena_cocida_canela",
+        "name": "Avena cocida con canela",
+        "family": "cereales",
+        "format": "bowl",
+        "description": "Avena caliente cocida en leche con canela en rama. Sencilla y reconfortante.",
+        "servings": 2,
+        "timeMin": 12,
+        "effort": "bajo",
+        "mealType": "desayuno",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "avena",
+            "leche",
+            "canela_rama"
+        ],
+        "ingredientsOptional": [
+            "platano_dulce",
+            "nuez",
+            "miel",
+            "manzana"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "avena",
+                "amount": 1,
+                "unit": "taza",
+                "notes": "en hojuelas"
+            },
+            {
+                "id": "leche",
+                "amount": 2,
+                "unit": "tazas"
+            },
+            {
+                "id": "canela_rama",
+                "amount": 1,
+                "unit": "pieza"
+            }
+        ],
+        "steps": [
+            "Pon la leche con la canela en rama en una olla a fuego medio hasta que empiece a hervir, 4 min.",
+            "Agrega la avena y baja el fuego.",
+            "Cocina 5 min moviendo con frecuencia, hasta que espese.",
+            "Retira la rama de canela.",
+            "Sirve y, si tienes, agrega plátano en rodajas, nuez picada o un hilo de miel."
+        ],
+        "cravings": [
+            "reconfortante",
+            "dulce",
+            "saludable"
+        ],
+        "profile": {
+            "fiber": "alta",
+            "protein": "media",
+            "satFat": "baja",
+            "glyLoad": "media",
+            "vegetableVolume": "bajo",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Apaga el fuego cuando aún se vea un poco líquida: la avena sigue espesando en el plato."
+    },
+    {
+        "id": "licuado_platano_avena",
+        "name": "Licuado de plátano con avena",
+        "family": "cereales",
+        "format": "bowl",
+        "description": "Licuado de leche, plátano y avena. Desayuno para llevar en 5 minutos.",
+        "servings": 1,
+        "timeMin": 5,
+        "effort": "bajo",
+        "mealType": "desayuno",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "platano_dulce",
+            "leche",
+            "avena"
+        ],
+        "ingredientsOptional": [
+            "canela_molida",
+            "crema_cacahuate",
+            "semilla_chia"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "platano_dulce",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "maduro"
+            },
+            {
+                "id": "leche",
+                "amount": 1,
+                "unit": "taza"
+            },
+            {
+                "id": "avena",
+                "amount": 3,
+                "unit": "cucharadas"
+            }
+        ],
+        "steps": [
+            "Pela el plátano y pártelo en trozos.",
+            "Pon en la licuadora la leche, el plátano y la avena.",
+            "Si tienes, agrega una pizca de canela o una cucharada de crema de cacahuate.",
+            "Licúa 1 min hasta que quede terso.",
+            "Sirve de inmediato."
+        ],
+        "cravings": [
+            "rapido",
+            "dulce",
+            "saludable"
+        ],
+        "profile": {
+            "fiber": "media",
+            "protein": "media",
+            "satFat": "baja",
+            "glyLoad": "media",
+            "vegetableVolume": "bajo",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Congela plátanos maduros en trozos: el licuado queda frío y espeso sin hielo."
+    },
+    {
+        "id": "ejotes_con_huevo",
+        "name": "Ejotes con huevo",
+        "family": "huevo",
+        "format": "plato",
+        "description": "Ejotes cocidos y revueltos con huevo, jitomate y cebolla. Guiso casero de diario.",
+        "servings": 2,
+        "timeMin": 20,
+        "effort": "bajo",
+        "mealType": "desayuno",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "ejote",
+            "huevo",
+            "jitomate",
+            "cebolla"
+        ],
+        "ingredientsOptional": [
+            "chile_serrano",
+            "tortilla_maiz"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "ejote",
+                "amount": 250,
+                "unit": "g",
+                "notes": "en trozos de 2 cm"
+            },
+            {
+                "id": "huevo",
+                "amount": 4,
+                "unit": "piezas"
+            },
+            {
+                "id": "jitomate",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "picado"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/4",
+                "unit": "pieza",
+                "notes": "picada"
+            }
+        ],
+        "steps": [
+            "Cuece los ejotes en agua con sal 6 min, hasta que estén tiernos pero firmes; escúrrelos.",
+            "Sofríe la cebolla en un sartén con poco aceite 2 min; si tienes, agrega chile serrano picado.",
+            "Agrega el jitomate y cocina 3 min hasta que suelte su jugo.",
+            "Incorpora los ejotes y cocina 2 min más.",
+            "Agrega los huevos batidos con sal y revuelve 2-3 min hasta que cuajen.",
+            "Sirve con tortillas calientes."
+        ],
+        "cravings": [
+            "mexicano",
+            "casero",
+            "saludable"
+        ],
+        "profile": {
+            "fiber": "media",
+            "protein": "alta",
+            "satFat": "media",
+            "glyLoad": "baja",
+            "vegetableVolume": "alto",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Escoge ejotes que truenen al doblarlos: los que se doblan sin romperse ya están viejos."
+    },
+    {
+        "id": "entomatadas",
+        "name": "Entomatadas",
+        "family": "maiz",
+        "format": "tortilla",
+        "description": "Tortillas dobladas bañadas en salsa de jitomate, con queso fresco y cebolla.",
+        "servings": 4,
+        "timeMin": 25,
+        "effort": "bajo",
+        "mealType": "cena",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "tortilla_maiz",
+            "jitomate",
+            "queso_fresco",
+            "cebolla"
+        ],
+        "ingredientsOptional": [
+            "ajo",
+            "crema",
+            "pollo_deshebrado",
+            "chile_serrano"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tortilla_maiz",
+                "amount": 12,
+                "unit": "piezas"
+            },
+            {
+                "id": "jitomate",
+                "amount": 5,
+                "unit": "piezas"
+            },
+            {
+                "id": "queso_fresco",
+                "amount": 150,
+                "unit": "g",
+                "notes": "desmoronado"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/2",
+                "unit": "pieza"
+            }
+        ],
+        "steps": [
+            "Cuece los jitomates en agua 8 min; lícualos con un trozo de cebolla, ajo si tienes y sal.",
+            "Fríe la salsa en una olla con una cucharada de aceite y deja hervir 8 min, hasta que espese un poco.",
+            "Calienta las tortillas en el comal.",
+            "Pasa cada tortilla por la salsa caliente, dóblala en cuatro (o rellénala con pollo si tienes) y acomódala en el plato.",
+            "Baña con más salsa y cubre con queso fresco y cebolla en rodajas finas.",
+            "Si tienes, agrega crema."
+        ],
+        "cravings": [
+            "mexicano",
+            "casero",
+            "reconfortante"
+        ],
+        "profile": {
+            "fiber": "media",
+            "protein": "media",
+            "satFat": "media",
+            "glyLoad": "media",
+            "vegetableVolume": "medio",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Fríe la salsa hasta que cambie a un rojo más oscuro: pierde el sabor a jitomate crudo."
+    },
+    {
+        "id": "sincronizadas",
+        "name": "Sincronizadas",
+        "family": "queso",
+        "format": "tortilla",
+        "description": "Dos tortillas de harina con jamón y queso derretido, doradas en el comal.",
+        "servings": 2,
+        "timeMin": 10,
+        "effort": "bajo",
+        "mealType": "cena",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "tortilla_harina",
+            "jamon",
+            "queso_oaxaca"
+        ],
+        "ingredientsOptional": [
+            "aguacate",
+            "salsa_verde",
+            "guacamole"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tortilla_harina",
+                "amount": 4,
+                "unit": "piezas"
+            },
+            {
+                "id": "jamon",
+                "amount": 4,
+                "unit": "rebanadas"
+            },
+            {
+                "id": "queso_oaxaca",
+                "amount": 120,
+                "unit": "g",
+                "notes": "deshebrado"
+            }
+        ],
+        "steps": [
+            "Calienta un comal a fuego medio.",
+            "Pon una tortilla de harina, cúbrela con la mitad del queso y dos rebanadas de jamón.",
+            "Tapa con otra tortilla.",
+            "Cocina 2 min por lado, hasta que la tortilla dore y el queso se funda.",
+            "Repite con las otras dos tortillas.",
+            "Corta en cuartos y sirve con aguacate o salsa si tienes."
+        ],
+        "cravings": [
+            "rapido",
+            "antojo",
+            "reconfortante"
+        ],
+        "profile": {
+            "fiber": "baja",
+            "protein": "alta",
+            "satFat": "alta",
+            "glyLoad": "media",
+            "vegetableVolume": "bajo",
+            "energyDensity": "alta"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Presiona con una espátula al voltear: el queso derretido pega las dos tortillas."
+    },
+    {
+        "id": "tortitas_atun",
+        "name": "Tortitas de atún",
+        "family": "pescados",
+        "format": "plato",
+        "description": "Tortitas de atún con huevo y pan molido, doradas en sartén. Clásico de Cuaresma.",
+        "servings": 4,
+        "timeMin": 25,
+        "effort": "bajo",
+        "mealType": "cena",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "atun",
+            "huevo",
+            "pan_molido",
+            "cebolla"
+        ],
+        "ingredientsOptional": [
+            "perejil",
+            "salsa_roja",
+            "papa",
+            "lechuga"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "atun",
+                "amount": 2,
+                "unit": "latas",
+                "notes": "en agua, escurrido"
+            },
+            {
+                "id": "huevo",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "pan_molido",
+                "amount": "1/2",
+                "unit": "taza"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/4",
+                "unit": "pieza",
+                "notes": "picada fina"
+            }
+        ],
+        "steps": [
+            "Escurre muy bien el atún y desmenúzalo en un tazón.",
+            "Agrega los huevos, el pan molido, la cebolla picada, sal y, si tienes, perejil picado; mezcla hasta formar una pasta que se pueda moldear.",
+            "Forma 8 tortitas planas de unos 7 cm.",
+            "Calienta aceite en un sartén a fuego medio y dora las tortitas 3 min por lado.",
+            "Escúrrelas sobre papel absorbente.",
+            "Sirve con salsa roja caliente o con ensalada de lechuga."
+        ],
+        "cravings": [
+            "casero",
+            "mexicano",
+            "llenador"
+        ],
+        "profile": {
+            "fiber": "baja",
+            "protein": "alta",
+            "satFat": "media",
+            "glyLoad": "media",
+            "vegetableVolume": "bajo",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Si la mezcla está aguada, agrega pan molido de cucharada en cucharada hasta que se sostenga."
+    },
+    {
+        "id": "crema_brocoli",
+        "name": "Crema de brócoli",
+        "family": "verduras",
+        "format": "sopa",
+        "description": "Sopa cremosa de brócoli espesada con papa, sin necesidad de crema.",
+        "servings": 4,
+        "timeMin": 25,
+        "effort": "bajo",
+        "mealType": "cena",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "brocoli",
+            "papa",
+            "cebolla",
+            "caldo_pollo"
+        ],
+        "ingredientsOptional": [
+            "ajo",
+            "leche",
+            "queso_fresco"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "brocoli",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "grande, en floretes"
+            },
+            {
+                "id": "papa",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "en cubos"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/2",
+                "unit": "pieza"
+            },
+            {
+                "id": "caldo_pollo",
+                "amount": 4,
+                "unit": "tazas",
+                "notes": "o caldo de verduras"
+            }
+        ],
+        "steps": [
+            "Sofríe la cebolla picada (y ajo si tienes) en una olla con un poco de aceite, 3 min.",
+            "Agrega la papa, el brócoli y el caldo; deja hervir 12 min, hasta que la papa esté suave.",
+            "Licúa todo con cuidado (en tandas, con la tapa entreabierta para que salga el vapor).",
+            "Regresa a la olla, rectifica la sal y, si quieres más cremosa, agrega un chorrito de leche.",
+            "Sirve caliente con queso fresco en cubos si tienes."
+        ],
+        "cravings": [
+            "saludable",
+            "reconfortante",
+            "ligero"
+        ],
+        "profile": {
+            "fiber": "alta",
+            "protein": "media",
+            "satFat": "baja",
+            "glyLoad": "baja",
+            "vegetableVolume": "muy alto",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Pela y usa también el tallo del brócoli: tiene el mismo sabor y da más cuerpo a la crema."
+    },
+    {
+        "id": "sopa_verduras_casera",
+        "name": "Sopa de verduras",
+        "family": "verduras",
+        "format": "sopa",
+        "description": "Caldo de jitomate con zanahoria, calabacita, ejote y papa. La de todos los días.",
+        "servings": 4,
+        "timeMin": 30,
+        "effort": "bajo",
+        "mealType": "cena",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "zanahoria",
+            "calabacita",
+            "ejote",
+            "papa",
+            "jitomate"
+        ],
+        "ingredientsOptional": [
+            "cebolla",
+            "ajo",
+            "elote",
+            "cilantro"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "zanahoria",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "en cubos"
+            },
+            {
+                "id": "calabacita",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "en cubos"
+            },
+            {
+                "id": "ejote",
+                "amount": 100,
+                "unit": "g",
+                "notes": "en trozos"
+            },
+            {
+                "id": "papa",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "en cubos"
+            },
+            {
+                "id": "jitomate",
+                "amount": 2,
+                "unit": "piezas"
+            }
+        ],
+        "steps": [
+            "Licúa el jitomate con cebolla y ajo si tienes; fríe la salsa en una olla con poco aceite 4 min.",
+            "Agrega 6 tazas de agua o caldo y sal; deja que hierva.",
+            "Agrega la zanahoria y la papa; cocina 8 min.",
+            "Agrega el ejote y cocina 4 min más.",
+            "Agrega la calabacita (y elote si tienes) y cocina 5 min, hasta que todo esté tierno.",
+            "Sirve con cilantro picado si tienes."
+        ],
+        "cravings": [
+            "casero",
+            "saludable",
+            "caldoso"
+        ],
+        "profile": {
+            "fiber": "alta",
+            "protein": "baja",
+            "satFat": "baja",
+            "glyLoad": "baja",
+            "vegetableVolume": "muy alto",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Corta todas las verduras del mismo tamaño para que se cocinen parejo."
+    },
+    {
+        "id": "tofu_brocoli_soya",
+        "name": "Tofu salteado con brócoli y soya",
+        "family": "verduras",
+        "format": "bowl",
+        "description": "Tofu dorado con brócoli, ajo y jengibre en salsa de soya. Cena rápida y ligera.",
+        "servings": 2,
+        "timeMin": 20,
+        "effort": "bajo",
+        "mealType": "cena",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "tofu_firme",
+            "brocoli",
+            "salsa_soja",
+            "ajo",
+            "jengibre"
+        ],
+        "ingredientsOptional": [
+            "arroz_blanco",
+            "ajonjoli",
+            "aceite_ajonjoli"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tofu_firme",
+                "amount": 300,
+                "unit": "g",
+                "notes": "en cubos"
+            },
+            {
+                "id": "brocoli",
+                "amount": 2,
+                "unit": "tazas",
+                "notes": "en floretes"
+            },
+            {
+                "id": "salsa_soja",
+                "amount": 3,
+                "unit": "cucharadas"
+            },
+            {
+                "id": "ajo",
+                "amount": 2,
+                "unit": "dientes",
+                "notes": "picados"
+            },
+            {
+                "id": "jengibre",
+                "amount": 1,
+                "unit": "cucharadita",
+                "notes": "rallado"
+            }
+        ],
+        "steps": [
+            "Seca el tofu con papel y córtalo en cubos.",
+            "Dóralo en un sartén con aceite a fuego medio-alto, 6-8 min, volteando para que se dore por varios lados; retíralo.",
+            "En el mismo sartén saltea el brócoli 3 min con 2 cucharadas de agua, tapado, para que se cueza al vapor.",
+            "Agrega el ajo y el jengibre y cocina 1 min.",
+            "Regresa el tofu, agrega la salsa de soya y mezcla 1 min.",
+            "Sirve solo o con arroz; si tienes, espolvorea ajonjolí."
+        ],
+        "cravings": [
+            "saludable",
+            "ligero",
+            "internacional"
+        ],
+        "profile": {
+            "fiber": "media",
+            "protein": "alta",
+            "satFat": "baja",
+            "glyLoad": "baja",
+            "vegetableVolume": "alto",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "No muevas el tofu los primeros 3 minutos: así forma costra y no se rompe."
+    },
+    {
+        "id": "pechuga_plancha_ensalada",
+        "name": "Pechuga a la plancha con ensalada",
+        "family": "pollo",
+        "format": "plato",
+        "description": "Pechuga de pollo asada con limón y ensalada fresca de lechuga, jitomate y pepino.",
+        "servings": 2,
+        "timeMin": 20,
+        "effort": "bajo",
+        "mealType": "cena",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "pollo",
+            "lechuga",
+            "jitomate",
+            "pepino",
+            "limon"
+        ],
+        "ingredientsOptional": [
+            "aguacate",
+            "aceite_oliva",
+            "oregano"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pollo",
+                "amount": 2,
+                "unit": "filetes",
+                "notes": "de pechuga, 150 g c/u"
+            },
+            {
+                "id": "lechuga",
+                "amount": "1/2",
+                "unit": "pieza"
+            },
+            {
+                "id": "jitomate",
+                "amount": 1,
+                "unit": "pieza"
+            },
+            {
+                "id": "pepino",
+                "amount": 1,
+                "unit": "pieza"
+            },
+            {
+                "id": "limon",
+                "amount": 2,
+                "unit": "piezas"
+            }
+        ],
+        "steps": [
+            "Sazona los filetes con sal, pimienta, el jugo de un limón y orégano si tienes; deja reposar 5 min.",
+            "Calienta un sartén o plancha a fuego medio-alto con unas gotas de aceite.",
+            "Cocina la pechuga 4-5 min por lado, hasta que esté dorada y ya no se vea rosada por dentro.",
+            "Mientras, corta la lechuga, el jitomate y el pepino; aliña con limón, sal y un poco de aceite de oliva si tienes.",
+            "Deja reposar el pollo 3 min y rebánalo.",
+            "Sirve con la ensalada y aguacate si tienes."
+        ],
+        "cravings": [
+            "saludable",
+            "ligero",
+            "rapido"
+        ],
+        "profile": {
+            "fiber": "media",
+            "protein": "alta",
+            "satFat": "baja",
+            "glyLoad": "muy baja",
+            "vegetableVolume": "alto",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Aplana la pechuga a un grosor parejo de 1.5 cm: se cocina sin quedar seca por fuera y cruda por dentro."
+    },
+    {
+        "id": "tostadas_atun",
+        "name": "Tostadas de atún",
+        "family": "pescados",
+        "format": "tostada",
+        "description": "Atún con jitomate, cebolla y chile sobre tostadas. Cena sin estufa en 10 minutos.",
+        "servings": 2,
+        "timeMin": 10,
+        "effort": "bajo",
+        "mealType": "cena",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "atun",
+            "tostada",
+            "jitomate",
+            "cebolla",
+            "limon"
+        ],
+        "ingredientsOptional": [
+            "chile_jalapeño",
+            "aguacate",
+            "mayonesa",
+            "cilantro",
+            "lechuga"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "atun",
+                "amount": 1,
+                "unit": "lata",
+                "notes": "escurrido"
+            },
+            {
+                "id": "tostada",
+                "amount": 4,
+                "unit": "piezas"
+            },
+            {
+                "id": "jitomate",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "picado"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/4",
+                "unit": "pieza",
+                "notes": "picada"
+            },
+            {
+                "id": "limon",
+                "amount": 1,
+                "unit": "pieza"
+            }
+        ],
+        "steps": [
+            "Escurre el atún y desmenúzalo en un tazón.",
+            "Agrega jitomate, cebolla y, si tienes, chile jalapeño y cilantro picados.",
+            "Sazona con el jugo de limón y sal; si te gusta más cremoso, agrega una cucharada de mayonesa.",
+            "Reparte sobre las tostadas.",
+            "Corona con aguacate en rebanadas si tienes y sirve de inmediato."
+        ],
+        "cravings": [
+            "fresco",
+            "rapido",
+            "ligero"
+        ],
+        "profile": {
+            "fiber": "media",
+            "protein": "alta",
+            "satFat": "baja",
+            "glyLoad": "media",
+            "vegetableVolume": "medio",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Arma las tostadas al momento de comer para que no se aguaden."
+    },
+    {
+        "id": "crema_elote",
+        "name": "Crema de elote",
+        "family": "maiz",
+        "format": "sopa",
+        "description": "Sopa cremosa de elote licuado con leche y cebolla. Suave y dulce.",
+        "servings": 4,
+        "timeMin": 25,
+        "effort": "bajo",
+        "mealType": "cena",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "elote",
+            "leche",
+            "cebolla",
+            "mantequilla"
+        ],
+        "ingredientsOptional": [
+            "chile_poblano",
+            "queso_fresco",
+            "caldo_pollo"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "elote",
+                "amount": 4,
+                "unit": "piezas",
+                "notes": "desgranados, o 3 tazas de grano"
+            },
+            {
+                "id": "leche",
+                "amount": 2,
+                "unit": "tazas"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/2",
+                "unit": "pieza"
+            },
+            {
+                "id": "mantequilla",
+                "amount": 1,
+                "unit": "cucharada"
+            }
+        ],
+        "steps": [
+            "Derrite la mantequilla en una olla y sofríe la cebolla picada 3 min.",
+            "Agrega los granos de elote (reserva un puño) y cocina 3 min.",
+            "Agrega 2 tazas de agua o caldo y deja hervir 10 min.",
+            "Licúa con la leche hasta que quede terso; cuela si quieres textura más fina.",
+            "Regresa a la olla con los granos reservados, sazona con sal y calienta 3 min sin que hierva fuerte.",
+            "Sirve con rajas de poblano o queso fresco si tienes."
+        ],
+        "cravings": [
+            "reconfortante",
+            "cremoso",
+            "casero"
+        ],
+        "profile": {
+            "fiber": "media",
+            "protein": "media",
+            "satFat": "media",
+            "glyLoad": "media",
+            "vegetableVolume": "medio",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Después de licuar, no la dejes hervir a borbotones: la leche puede cortarse."
+    },
+    {
+        "id": "sopa_lentejas_casera",
+        "name": "Sopa de lentejas",
+        "family": "leguminosas",
+        "format": "sopa",
+        "description": "Lentejas guisadas en caldo de jitomate con zanahoria. Barata, rendidora y nutritiva.",
+        "servings": 4,
+        "timeMin": 40,
+        "effort": "bajo",
+        "mealType": "comida",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "lenteja",
+            "jitomate",
+            "zanahoria",
+            "cebolla",
+            "ajo"
+        ],
+        "ingredientsOptional": [
+            "platano_macho",
+            "papa",
+            "chorizo",
+            "cilantro"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "lenteja",
+                "amount": 1.5,
+                "unit": "tazas",
+                "notes": "cruda"
+            },
+            {
+                "id": "jitomate",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "zanahoria",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "en cubos"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/2",
+                "unit": "pieza"
+            },
+            {
+                "id": "ajo",
+                "amount": 2,
+                "unit": "dientes"
+            }
+        ],
+        "steps": [
+            "Enjuaga las lentejas y retira las piedritas.",
+            "Licúa el jitomate con la cebolla y el ajo; fríe la salsa en una olla con poco aceite 5 min.",
+            "Agrega las lentejas y 7 tazas de agua; deja hervir a fuego medio 20 min.",
+            "Agrega la zanahoria (y papa si tienes) y cocina 10 min más, hasta que las lentejas estén suaves.",
+            "Sazona con sal al final.",
+            "Si tienes, sirve con plátano macho frito en rodajas, como se acostumbra en muchas casas."
+        ],
+        "cravings": [
+            "casero",
+            "reconfortante",
+            "llenador",
+            "caldoso"
+        ],
+        "profile": {
+            "fiber": "muy alta",
+            "protein": "alta",
+            "satFat": "baja",
+            "glyLoad": "media",
+            "vegetableVolume": "medio",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "La sal va al final: si la agregas desde el principio, las lentejas tardan más en suavizarse."
+    },
+    {
+        "id": "tacos_pescado",
+        "name": "Tacos de pescado capeado",
+        "family": "pescados",
+        "format": "taco",
+        "description": "Pescado blanco capeado en tortilla de maíz con repollo y salsa. Estilo Baja casero.",
+        "servings": 4,
+        "timeMin": 30,
+        "effort": "medio",
+        "mealType": "comida",
+        "lowFriction": false,
+        "ingredientsRequired": [
+            "pescado_blanco",
+            "harina",
+            "tortilla_maiz",
+            "repollo",
+            "limon"
+        ],
+        "ingredientsOptional": [
+            "mayonesa",
+            "crema",
+            "chile_serrano",
+            "salsa_roja"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pescado_blanco",
+                "amount": 500,
+                "unit": "g",
+                "notes": "en tiras"
+            },
+            {
+                "id": "harina",
+                "amount": 1,
+                "unit": "taza"
+            },
+            {
+                "id": "tortilla_maiz",
+                "amount": 12,
+                "unit": "piezas"
+            },
+            {
+                "id": "repollo",
+                "amount": 2,
+                "unit": "tazas",
+                "notes": "rallado fino"
+            },
+            {
+                "id": "limon",
+                "amount": 2,
+                "unit": "piezas"
+            }
+        ],
+        "steps": [
+            "Mezcla la harina con 3/4 de taza de agua muy fría y una pizca de sal hasta tener una pasta como para hotcakes.",
+            "Seca el pescado, sazónalo con sal y limón y pásalo por la pasta.",
+            "Fríe en aceite caliente (unos 2 cm de profundidad) 3-4 min, volteando, hasta que esté dorado.",
+            "Escurre sobre papel absorbente.",
+            "Si tienes, mezcla mayonesa o crema con un chorrito de limón para la salsa blanca.",
+            "Arma los tacos con tortilla caliente, pescado, repollo, salsa blanca y salsa picante."
+        ],
+        "cravings": [
+            "antojo",
+            "crujiente",
+            "mexicano"
+        ],
+        "profile": {
+            "fiber": "baja",
+            "protein": "alta",
+            "satFat": "media",
+            "glyLoad": "media",
+            "vegetableVolume": "medio",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "El agua de la pasta debe estar helada: el contraste con el aceite caliente hace el capeado crujiente."
+    },
+    {
+        "id": "camarones_mojo_ajo",
+        "name": "Camarones al mojo de ajo",
+        "family": "pescados",
+        "format": "plato",
+        "description": "Camarones salteados en mantequilla con mucho ajo y limón.",
+        "servings": 2,
+        "timeMin": 15,
+        "effort": "bajo",
+        "mealType": "comida",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "camaron",
+            "ajo",
+            "mantequilla",
+            "limon"
+        ],
+        "ingredientsOptional": [
+            "arroz_blanco",
+            "perejil",
+            "chile_guajillo"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "camaron",
+                "amount": 400,
+                "unit": "g",
+                "notes": "limpios"
+            },
+            {
+                "id": "ajo",
+                "amount": 6,
+                "unit": "dientes",
+                "notes": "picados"
+            },
+            {
+                "id": "mantequilla",
+                "amount": 2,
+                "unit": "cucharadas"
+            },
+            {
+                "id": "limon",
+                "amount": 1,
+                "unit": "pieza"
+            }
+        ],
+        "steps": [
+            "Seca los camarones con papel y sazónalos con sal.",
+            "Derrite la mantequilla con un chorrito de aceite en un sartén a fuego medio-bajo.",
+            "Agrega el ajo y cocina 2 min moviendo, solo hasta que esté dorado claro.",
+            "Sube el fuego a medio-alto, agrega los camarones y cocina 2 min por lado, hasta que estén rosados.",
+            "Exprime el limón encima y, si tienes, espolvorea perejil picado.",
+            "Sirve de inmediato con arroz si tienes."
+        ],
+        "cravings": [
+            "elegante",
+            "rapido",
+            "mexicano"
+        ],
+        "profile": {
+            "fiber": "baja",
+            "protein": "alta",
+            "satFat": "media",
+            "glyLoad": "muy baja",
+            "vegetableVolume": "bajo",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "El camarón está listo cuando forma una 'C'; si se cierra en 'O', ya se pasó y queda chicloso."
+    },
+    {
+        "id": "caldo_tlalpeno",
+        "name": "Caldo tlalpeño",
+        "family": "pollo",
+        "format": "caldo",
+        "description": "Caldo de pollo con garbanzo, zanahoria y chipotle, servido con aguacate.",
+        "servings": 4,
+        "timeMin": 45,
+        "effort": "medio",
+        "mealType": "comida",
+        "lowFriction": false,
+        "ingredientsRequired": [
+            "pollo",
+            "garbanzo",
+            "zanahoria",
+            "chile_chipotle_lata",
+            "jitomate"
+        ],
+        "ingredientsOptional": [
+            "aguacate",
+            "epazote",
+            "cebolla",
+            "limon",
+            "queso_fresco"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pollo",
+                "amount": 500,
+                "unit": "g",
+                "notes": "o muslo"
+            },
+            {
+                "id": "garbanzo",
+                "amount": 1.5,
+                "unit": "tazas",
+                "notes": "cocido"
+            },
+            {
+                "id": "zanahoria",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "en cubos"
+            },
+            {
+                "id": "chile_chipotle_lata",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "jitomate",
+                "amount": 2,
+                "unit": "piezas"
+            }
+        ],
+        "steps": [
+            "Cuece el pollo en 8 tazas de agua con un trozo de cebolla y sal, 25 min; retíralo, deshébralo y reserva el caldo.",
+            "Licúa el jitomate con los chipotles y un poco de caldo.",
+            "Fríe la salsa en una olla con poco aceite 4 min.",
+            "Agrega el caldo, la zanahoria y el garbanzo; cocina 10 min, hasta que la zanahoria esté suave.",
+            "Regresa el pollo deshebrado y, si tienes, una rama de epazote; cocina 2 min.",
+            "Sirve con aguacate en cubos, queso fresco y limón."
+        ],
+        "cravings": [
+            "caldoso",
+            "picante",
+            "reconfortante",
+            "mexicano"
+        ],
+        "profile": {
+            "fiber": "alta",
+            "protein": "alta",
+            "satFat": "baja",
+            "glyLoad": "baja",
+            "vegetableVolume": "medio",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Empieza con un chipotle y prueba: el picor varía mucho entre latas."
+    },
+    {
+        "id": "tortitas_papa_queso",
+        "name": "Tortitas de papa con queso",
+        "family": "verduras",
+        "format": "plato",
+        "description": "Puré de papa con queso, formado en tortitas y dorado en sartén.",
+        "servings": 4,
+        "timeMin": 35,
+        "effort": "bajo",
+        "mealType": "comida",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "papa",
+            "queso_fresco",
+            "huevo",
+            "pan_molido"
+        ],
+        "ingredientsOptional": [
+            "salsa_roja",
+            "lechuga",
+            "crema"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "papa",
+                "amount": 4,
+                "unit": "piezas",
+                "notes": "medianas"
+            },
+            {
+                "id": "queso_fresco",
+                "amount": 150,
+                "unit": "g",
+                "notes": "desmoronado"
+            },
+            {
+                "id": "huevo",
+                "amount": 1,
+                "unit": "pieza"
+            },
+            {
+                "id": "pan_molido",
+                "amount": "1/2",
+                "unit": "taza"
+            }
+        ],
+        "steps": [
+            "Cuece las papas con cáscara en agua con sal 20 min, hasta que estén suaves; pélalas y machácalas.",
+            "Deja que el puré se entibie y mezcla con el queso, el huevo y sal.",
+            "Forma 8 tortitas y pásalas por pan molido.",
+            "Dóralas en un sartén con aceite a fuego medio 3 min por lado.",
+            "Sirve en caldillo de jitomate o salsa roja caliente, con ensalada de lechuga si tienes."
+        ],
+        "cravings": [
+            "casero",
+            "reconfortante",
+            "llenador"
+        ],
+        "profile": {
+            "fiber": "media",
+            "protein": "media",
+            "satFat": "media",
+            "glyLoad": "alta",
+            "vegetableVolume": "bajo",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "El puré debe estar tibio, no caliente, al agregar el huevo; si no, el huevo se cuece antes de tiempo."
+    },
+    {
+        "id": "quinoa_verduras",
+        "name": "Quinoa con verduras",
+        "family": "cereales",
+        "format": "bowl",
+        "description": "Quinoa cocida y salteada con calabacita, zanahoria y elote. Buena guarnición o plato principal.",
+        "servings": 4,
+        "timeMin": 25,
+        "effort": "bajo",
+        "mealType": "comida",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "quinoa",
+            "calabacita",
+            "zanahoria",
+            "elote"
+        ],
+        "ingredientsOptional": [
+            "cebolla",
+            "ajo",
+            "limon",
+            "aguacate"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "quinoa",
+                "amount": 1,
+                "unit": "taza"
+            },
+            {
+                "id": "calabacita",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "en cubos"
+            },
+            {
+                "id": "zanahoria",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "en cubos"
+            },
+            {
+                "id": "elote",
+                "amount": 1,
+                "unit": "taza",
+                "notes": "desgranado"
+            }
+        ],
+        "steps": [
+            "Enjuaga la quinoa en un colador fino bajo el chorro de agua 1 min.",
+            "Cuécela con 2 tazas de agua y sal: cuando hierva, baja el fuego, tapa y cocina 15 min, hasta que absorba el agua.",
+            "Mientras, saltea en un sartén con poco aceite la cebolla y el ajo si tienes, luego la zanahoria 4 min.",
+            "Agrega la calabacita y el elote; cocina 4 min más.",
+            "Mezcla las verduras con la quinoa, rectifica la sal y, si tienes, agrega limón y aguacate."
+        ],
+        "cravings": [
+            "saludable",
+            "ligero",
+            "casero"
+        ],
+        "profile": {
+            "fiber": "alta",
+            "protein": "media",
+            "satFat": "baja",
+            "glyLoad": "media",
+            "vegetableVolume": "alto",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Enjuagar la quinoa quita la saponina, que le da un sabor amargo y jabonoso."
+    },
+    {
+        "id": "aguachile_camaron",
+        "name": "Aguachile verde de camarón",
+        "family": "pescados",
+        "format": "plato",
+        "description": "Camarón curado en limón con chile serrano, pepino y cebolla morada. Típico de Sinaloa.",
+        "servings": 2,
+        "timeMin": 25,
+        "effort": "bajo",
+        "mealType": "comida",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "camaron",
+            "limon",
+            "chile_serrano",
+            "pepino",
+            "cebolla_morada"
+        ],
+        "ingredientsOptional": [
+            "cilantro",
+            "aguacate",
+            "tostada"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "camaron",
+                "amount": 300,
+                "unit": "g",
+                "notes": "crudo, muy fresco, limpio"
+            },
+            {
+                "id": "limon",
+                "amount": 8,
+                "unit": "piezas"
+            },
+            {
+                "id": "chile_serrano",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "pepino",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "en medias lunas"
+            },
+            {
+                "id": "cebolla_morada",
+                "amount": "1/2",
+                "unit": "pieza",
+                "notes": "en plumas"
+            }
+        ],
+        "steps": [
+            "Abre los camarones en mariposa y acomódalos en un plato hondo.",
+            "Licúa el jugo de limón con los chiles serranos, sal y, si tienes, cilantro.",
+            "Vierte la mezcla sobre los camarones hasta cubrirlos y refrigera 15 min, hasta que cambien a color rosado opaco.",
+            "Agrega el pepino y la cebolla morada.",
+            "Sirve de inmediato con aguacate y tostadas si tienes."
+        ],
+        "cravings": [
+            "fresco",
+            "picante",
+            "mexicano"
+        ],
+        "profile": {
+            "fiber": "baja",
+            "protein": "alta",
+            "satFat": "baja",
+            "glyLoad": "muy baja",
+            "vegetableVolume": "medio",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Usa solo camarón muy fresco o congelado de buena calidad: el limón cambia su color pero no lo cuece como el calor."
+    },
+    {
+        "id": "bistec_a_la_mexicana",
+        "name": "Bistec a la mexicana",
+        "family": "res",
+        "format": "plato",
+        "description": "Tiras de bistec guisadas con jitomate, cebolla y chile serrano.",
+        "servings": 4,
+        "timeMin": 25,
+        "effort": "bajo",
+        "mealType": "comida",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "res_magra",
+            "jitomate",
+            "cebolla",
+            "chile_serrano"
+        ],
+        "ingredientsOptional": [
+            "ajo",
+            "frijol",
+            "tortilla_maiz",
+            "arroz_blanco"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "res_magra",
+                "amount": 600,
+                "unit": "g",
+                "notes": "bistec en tiras"
+            },
+            {
+                "id": "jitomate",
+                "amount": 3,
+                "unit": "piezas",
+                "notes": "picados"
+            },
+            {
+                "id": "cebolla",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "picada"
+            },
+            {
+                "id": "chile_serrano",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "picados"
+            }
+        ],
+        "steps": [
+            "Sazona la carne con sal y pimienta.",
+            "Calienta aceite en un sartén amplio a fuego alto y dora la carne en dos tandas, 3 min cada una; retírala.",
+            "En el mismo sartén sofríe la cebolla, el chile (y ajo si tienes) 3 min.",
+            "Agrega el jitomate y cocina 5 min, hasta que se forme una salsa.",
+            "Regresa la carne, agrega medio vaso de agua y cocina tapado 5 min a fuego medio.",
+            "Sirve con frijoles, arroz y tortillas."
+        ],
+        "cravings": [
+            "mexicano",
+            "llenador",
+            "casero"
+        ],
+        "profile": {
+            "fiber": "baja",
+            "protein": "alta",
+            "satFat": "media",
+            "glyLoad": "baja",
+            "vegetableVolume": "medio",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Dora la carne en tandas: si la amontonas, suelta jugo y se hierve en vez de dorarse."
+    },
+    {
+        "id": "cochinita_pibil_olla",
+        "name": "Cochinita pibil en olla",
+        "family": "cerdo",
+        "format": "taco",
+        "description": "Cerdo marinado en achiote y naranja, cocido lento hasta deshebrarse. Versión casera sin horno de tierra.",
+        "servings": 6,
+        "timeMin": 180,
+        "effort": "medio",
+        "mealType": "comida",
+        "lowFriction": false,
+        "ingredientsRequired": [
+            "cerdo_magro",
+            "achiote",
+            "naranja",
+            "vinagre_blanco",
+            "tortilla_maiz"
+        ],
+        "ingredientsOptional": [
+            "hoja_platano",
+            "cebolla_morada",
+            "chile_habanero",
+            "limon",
+            "ajo"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "cerdo_magro",
+                "amount": 1,
+                "unit": "kg",
+                "notes": "pierna o lomo en trozos"
+            },
+            {
+                "id": "achiote",
+                "amount": 100,
+                "unit": "g",
+                "notes": "pasta"
+            },
+            {
+                "id": "naranja",
+                "amount": 4,
+                "unit": "piezas",
+                "notes": "jugo"
+            },
+            {
+                "id": "vinagre_blanco",
+                "amount": 2,
+                "unit": "cucharadas"
+            },
+            {
+                "id": "tortilla_maiz",
+                "amount": 18,
+                "unit": "piezas"
+            }
+        ],
+        "steps": [
+            "Disuelve el achiote en el jugo de naranja y el vinagre con sal (y ajo si tienes), aplastándolo hasta que no queden grumos.",
+            "Cubre la carne con la marinada y refrigera al menos 2 horas (mejor toda la noche).",
+            "Si tienes hojas de plátano, fórralas en la olla; acomoda la carne con toda la marinada encima.",
+            "Tapa y cocina a fuego bajo 2.5 horas (o 50 min en olla de presión), hasta que se deshaga con un tenedor.",
+            "Deshebra la carne en su propio jugo.",
+            "Sirve en tacos con cebolla morada curada en limón y, si te gusta, salsa de habanero."
+        ],
+        "cravings": [
+            "mexicano",
+            "antojo",
+            "reconfortante"
+        ],
+        "profile": {
+            "fiber": "baja",
+            "protein": "alta",
+            "satFat": "media",
+            "glyLoad": "media",
+            "vegetableVolume": "bajo",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Cura la cebolla morada en limón con sal desde que pones la carne: en 2 horas queda rosa y suave."
+    },
+    {
+        "id": "ensalada_betabel_zanahoria",
+        "name": "Ensalada de betabel y zanahoria",
+        "family": "verduras",
+        "format": "lechuga",
+        "description": "Betabel y zanahoria rallados con jugo de naranja y limón. Fresca y dulce.",
+        "servings": 4,
+        "timeMin": 15,
+        "effort": "bajo",
+        "mealType": "comida",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "betabel",
+            "zanahoria",
+            "naranja",
+            "limon"
+        ],
+        "ingredientsOptional": [
+            "cacahuate",
+            "jicama",
+            "lechuga"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "betabel",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "crudos o cocidos"
+            },
+            {
+                "id": "zanahoria",
+                "amount": 3,
+                "unit": "piezas"
+            },
+            {
+                "id": "naranja",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "jugo"
+            },
+            {
+                "id": "limon",
+                "amount": 1,
+                "unit": "pieza"
+            }
+        ],
+        "steps": [
+            "Pela el betabel y la zanahoria (usa guantes o una bolsa para que el betabel no te pinte las manos).",
+            "Rállalos por el lado grueso del rallador.",
+            "Mézclalos en un tazón con el jugo de naranja, el de limón y una pizca de sal.",
+            "Deja reposar 5 min para que se integren los sabores.",
+            "Si tienes, agrega cacahuates tostados al servir."
+        ],
+        "cravings": [
+            "fresco",
+            "saludable",
+            "ligero"
+        ],
+        "profile": {
+            "fiber": "alta",
+            "protein": "baja",
+            "satFat": "baja",
+            "glyLoad": "media",
+            "vegetableVolume": "muy alto",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Mezcla el betabel al final si quieres que la zanahoria conserve su color naranja."
+    },
+    {
+        "id": "jicama_pepino_chile",
+        "name": "Jícama y pepino con chile y limón",
+        "family": "verduras",
+        "format": "plato",
+        "description": "Bastones de jícama y pepino con limón y chile en polvo. La colación de puesto de esquina.",
+        "servings": 2,
+        "timeMin": 10,
+        "effort": "bajo",
+        "mealType": "colacion",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "jicama",
+            "pepino",
+            "limon",
+            "chile_seco_molido"
+        ],
+        "ingredientsOptional": [
+            "mango",
+            "naranja"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "jicama",
+                "amount": "1/2",
+                "unit": "pieza",
+                "notes": "mediana"
+            },
+            {
+                "id": "pepino",
+                "amount": 1,
+                "unit": "pieza"
+            },
+            {
+                "id": "limon",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "chile_seco_molido",
+                "amount": 1,
+                "unit": "cucharadita"
+            }
+        ],
+        "steps": [
+            "Pela la jícama y el pepino.",
+            "Córtalos en bastones del tamaño de un dedo.",
+            "Acomódalos en un vaso o tazón.",
+            "Exprime el limón encima y espolvorea chile en polvo y una pizca de sal."
+        ],
+        "cravings": [
+            "fresco",
+            "ligero",
+            "picante"
+        ],
+        "profile": {
+            "fiber": "alta",
+            "protein": "baja",
+            "satFat": "baja",
+            "glyLoad": "muy baja",
+            "vegetableVolume": "muy alto",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Pon los bastones en agua con hielo 10 minutos antes de servir: quedan más crujientes."
+    },
+    {
+        "id": "pina_chile_limon",
+        "name": "Piña con chile y limón",
+        "family": "postres",
+        "format": "postre",
+        "description": "Trozos de piña fresca con limón, sal y chile en polvo.",
+        "servings": 2,
+        "timeMin": 10,
+        "effort": "bajo",
+        "mealType": "colacion",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "pina",
+            "limon",
+            "chile_seco_molido"
+        ],
+        "ingredientsOptional": [
+            "pepino",
+            "jicama"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pina",
+                "amount": 2,
+                "unit": "tazas",
+                "notes": "en cubos"
+            },
+            {
+                "id": "limon",
+                "amount": 1,
+                "unit": "pieza"
+            },
+            {
+                "id": "chile_seco_molido",
+                "amount": 1,
+                "unit": "cucharadita"
+            }
+        ],
+        "steps": [
+            "Pela la piña, retira el corazón y córtala en cubos.",
+            "Acomoda en un tazón y exprime el limón encima.",
+            "Espolvorea chile en polvo y una pizca de sal al gusto.",
+            "Sirve fría."
+        ],
+        "cravings": [
+            "fresco",
+            "dulce",
+            "picante"
+        ],
+        "profile": {
+            "fiber": "media",
+            "protein": "baja",
+            "satFat": "baja",
+            "glyLoad": "media",
+            "vegetableVolume": "alto",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Una piña está madura cuando huele dulce en la base y una hoja central se desprende con un jalón suave."
+    },
+    {
+        "id": "camote_enmielado",
+        "name": "Camote enmielado",
+        "family": "postres",
+        "format": "postre",
+        "description": "Camote cocido lento en miel de piloncillo con canela. Postre tradicional de temporada.",
+        "servings": 4,
+        "timeMin": 50,
+        "effort": "bajo",
+        "mealType": "postre",
+        "lowFriction": false,
+        "ingredientsRequired": [
+            "camote",
+            "piloncillo",
+            "canela_rama"
+        ],
+        "ingredientsOptional": [
+            "naranja",
+            "leche"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "camote",
+                "amount": 2,
+                "unit": "piezas",
+                "notes": "medianos"
+            },
+            {
+                "id": "piloncillo",
+                "amount": 150,
+                "unit": "g"
+            },
+            {
+                "id": "canela_rama",
+                "amount": 1,
+                "unit": "pieza"
+            }
+        ],
+        "steps": [
+            "Lava el camote y córtalo en rodajas gruesas de unos 3 cm, con cáscara.",
+            "Pon en una olla 1.5 tazas de agua con el piloncillo y la canela (y cáscara de naranja si tienes); calienta hasta que el piloncillo se disuelva.",
+            "Acomoda el camote en la miel, tapa y cocina a fuego bajo 30 min, volteando a la mitad.",
+            "Destapa y cocina 10 min más, hasta que la miel espese y el camote esté suave.",
+            "Sirve tibio con su miel; si tienes, con un chorrito de leche fría."
+        ],
+        "cravings": [
+            "dulce",
+            "reconfortante",
+            "casero"
+        ],
+        "profile": {
+            "fiber": "alta",
+            "protein": "baja",
+            "satFat": "baja",
+            "glyLoad": "alta",
+            "vegetableVolume": "bajo",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Fuego bajo y paciencia: si la miel hierve fuerte se quema y amarga antes de que el camote se cueza."
+    },
+    {
+        "id": "quesadillas_flor_calabaza",
+        "name": "Quesadillas de flor de calabaza",
+        "family": "maiz",
+        "format": "antojito",
+        "description": "Flor de calabaza guisada con cebolla y chile, en tortilla de maíz con queso Oaxaca.",
+        "servings": 2,
+        "timeMin": 20,
+        "effort": "bajo",
+        "mealType": "cena",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "flor_calabaza",
+            "queso_oaxaca",
+            "tortilla_maiz",
+            "cebolla",
+            "chile_serrano"
+        ],
+        "ingredientsOptional": [
+            "epazote",
+            "salsa_verde"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "flor_calabaza",
+                "amount": 150,
+                "unit": "g",
+                "notes": "1 manojo"
+            },
+            {
+                "id": "queso_oaxaca",
+                "amount": 120,
+                "unit": "g",
+                "notes": "deshebrado"
+            },
+            {
+                "id": "tortilla_maiz",
+                "amount": 6,
+                "unit": "piezas"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/4",
+                "unit": "pieza",
+                "notes": "picada"
+            },
+            {
+                "id": "chile_serrano",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "picado"
+            }
+        ],
+        "steps": [
+            "Limpia las flores: quita el tallo, los sépalos verdes de la base y el pistilo; enjuágalas y pícalas grueso.",
+            "Sofríe la cebolla y el chile en un sartén con poco aceite a fuego medio, 2 min.",
+            "Agrega las flores y, si tienes, unas hojas de epazote; cocina 3-4 min hasta que se marchiten. Sala al gusto.",
+            "Calienta las tortillas en el comal, pon queso y un poco de flor en la mitad y dóblalas.",
+            "Deja en el comal 2 min por lado, hasta que el queso se derrita.",
+            "Sirve con salsa verde si tienes."
+        ],
+        "cravings": [
+            "mexicano",
+            "casero",
+            "ligero"
+        ],
+        "profile": {
+            "fiber": "media",
+            "protein": "media",
+            "satFat": "media",
+            "glyLoad": "media",
+            "vegetableVolume": "medio",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Las flores se marchitan en un día: cómpralas cerradas o recién abiertas y guísalas el mismo día."
+    },
+    {
+        "id": "crema_calabacita",
+        "name": "Crema de calabacita",
+        "family": "verduras",
+        "format": "sopa",
+        "description": "Calabacita cocida en caldo y licuada hasta quedar tersa. Cena tibia y ligera.",
+        "servings": 4,
+        "timeMin": 25,
+        "effort": "bajo",
+        "mealType": "cena",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "calabacita",
+            "cebolla",
+            "ajo",
+            "caldo_pollo"
+        ],
+        "ingredientsOptional": [
+            "leche",
+            "queso_fresco",
+            "crema"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "calabacita",
+                "amount": 4,
+                "unit": "piezas",
+                "notes": "unos 500 g"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/2",
+                "unit": "pieza"
+            },
+            {
+                "id": "ajo",
+                "amount": 1,
+                "unit": "diente"
+            },
+            {
+                "id": "caldo_pollo",
+                "amount": 3,
+                "unit": "tazas"
+            }
+        ],
+        "steps": [
+            "Corta la calabacita en rodajas y pica la cebolla y el ajo.",
+            "Sofríe la cebolla y el ajo en una olla con poco aceite, 3 min, sin que se doren.",
+            "Agrega la calabacita y el caldo; hierve a fuego medio 12 min, hasta que la calabacita esté suave.",
+            "Licúa todo con cuidado (el vapor empuja la tapa: llena la licuadora a la mitad) y regresa a la olla.",
+            "Si la quieres más cremosa, agrega 1/2 taza de leche y calienta 2 min sin que hierva. Ajusta la sal.",
+            "Sirve con cubos de queso fresco o una cucharada de crema si tienes."
+        ],
+        "cravings": [
+            "ligero",
+            "cremoso",
+            "saludable",
+            "casero"
+        ],
+        "profile": {
+            "fiber": "media",
+            "protein": "baja",
+            "satFat": "baja",
+            "glyLoad": "baja",
+            "vegetableVolume": "alto",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Deja un par de rodajas de calabacita sin licuar y agrégalas al final: le dan textura."
+    },
+    {
+        "id": "sopa_hongos_epazote",
+        "name": "Sopa de hongos con epazote",
+        "family": "verduras",
+        "format": "sopa",
+        "description": "Hongos en caldo de jitomate con epazote y chile guajillo. Sopa de temporada de lluvias.",
+        "servings": 4,
+        "timeMin": 30,
+        "effort": "bajo",
+        "mealType": "cena",
+        "lowFriction": false,
+        "ingredientsRequired": [
+            "hongo",
+            "jitomate",
+            "cebolla",
+            "ajo",
+            "epazote",
+            "caldo_pollo"
+        ],
+        "ingredientsOptional": [
+            "chile_guajillo",
+            "chile_serrano"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "hongo",
+                "amount": 400,
+                "unit": "g",
+                "notes": "rebanados"
+            },
+            {
+                "id": "jitomate",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/2",
+                "unit": "pieza"
+            },
+            {
+                "id": "ajo",
+                "amount": 2,
+                "unit": "dientes"
+            },
+            {
+                "id": "epazote",
+                "amount": 2,
+                "unit": "ramas"
+            },
+            {
+                "id": "caldo_pollo",
+                "amount": 4,
+                "unit": "tazas"
+            }
+        ],
+        "steps": [
+            "Licúa el jitomate con un cuarto de la cebolla y el ajo; si tienes, agrega un chile guajillo desvenado y remojado 10 min en agua caliente.",
+            "Pica el resto de la cebolla y sofríela en una olla con poco aceite, 3 min.",
+            "Vierte el licuado y fríelo 5 min a fuego medio, moviendo, hasta que cambie a un rojo más oscuro.",
+            "Agrega los hongos y cocina 5 min, hasta que suelten su jugo.",
+            "Añade el caldo y el epazote; hierve a fuego bajo 10 min y ajusta la sal.",
+            "Sirve caliente; si te gusta picante, agrega chile serrano picado."
+        ],
+        "cravings": [
+            "caldoso",
+            "mexicano",
+            "ligero",
+            "casero"
+        ],
+        "profile": {
+            "fiber": "media",
+            "protein": "baja",
+            "satFat": "baja",
+            "glyLoad": "baja",
+            "vegetableVolume": "alto",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Saltea los hongos en tandas si el sartén es chico: amontonados se cuecen en su agua y no toman sabor."
+    },
+    {
+        "id": "tostadas_pollo",
+        "name": "Tostadas de pollo",
+        "family": "pollo",
+        "format": "tostada",
+        "description": "Tostadas con frijoles, pollo deshebrado, lechuga y jitomate. Buen destino para el pollo que sobró.",
+        "servings": 3,
+        "timeMin": 15,
+        "effort": "bajo",
+        "mealType": "cena",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "tostada",
+            "pollo_deshebrado",
+            "frijol",
+            "lechuga",
+            "jitomate"
+        ],
+        "ingredientsOptional": [
+            "crema",
+            "queso_fresco",
+            "salsa_verde",
+            "aguacate"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "tostada",
+                "amount": 6,
+                "unit": "piezas"
+            },
+            {
+                "id": "pollo_deshebrado",
+                "amount": 300,
+                "unit": "g"
+            },
+            {
+                "id": "frijol",
+                "amount": 1,
+                "unit": "taza",
+                "notes": "refritos"
+            },
+            {
+                "id": "lechuga",
+                "amount": "1/4",
+                "unit": "pieza",
+                "notes": "fileteada"
+            },
+            {
+                "id": "jitomate",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "en cubos"
+            }
+        ],
+        "steps": [
+            "Calienta los frijoles refritos en un sartén; si están espesos, agrega un chorrito de agua.",
+            "Calienta el pollo deshebrado con una pizca de sal; si tienes salsa verde, mézclale un poco.",
+            "Unta cada tostada con una capa de frijoles.",
+            "Pon encima el pollo, la lechuga y el jitomate.",
+            "Termina, si tienes, con crema, queso fresco desmoronado y aguacate.",
+            "Sirve de inmediato para que la tostada no se humedezca."
+        ],
+        "cravings": [
+            "mexicano",
+            "crujiente",
+            "casero",
+            "rapido"
+        ],
+        "profile": {
+            "fiber": "alta",
+            "protein": "alta",
+            "satFat": "baja",
+            "glyLoad": "media",
+            "vegetableVolume": "medio",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Arma las tostadas en la mesa: con los frijoles calientes encima, la tostada se ablanda en pocos minutos."
+    },
+    {
+        "id": "calabacitas_rellenas_queso",
+        "name": "Calabacitas rellenas de queso",
+        "family": "verduras",
+        "format": "plato",
+        "description": "Calabacitas partidas a lo largo, rellenas con su pulpa guisada con jitomate y queso panela, al horno.",
+        "servings": 4,
+        "timeMin": 35,
+        "effort": "medio",
+        "mealType": "cena",
+        "lowFriction": false,
+        "ingredientsRequired": [
+            "calabacita",
+            "panela",
+            "jitomate",
+            "cebolla"
+        ],
+        "ingredientsOptional": [
+            "elote",
+            "chile_serrano",
+            "queso_oaxaca"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "calabacita",
+                "amount": 4,
+                "unit": "piezas",
+                "notes": "medianas"
+            },
+            {
+                "id": "panela",
+                "amount": 150,
+                "unit": "g",
+                "notes": "en cubos chicos"
+            },
+            {
+                "id": "jitomate",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "picado"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/4",
+                "unit": "pieza",
+                "notes": "picada"
+            }
+        ],
+        "steps": [
+            "Precalienta el horno a 200°C. Parte las calabacitas a lo largo y saca la pulpa con una cuchara, dejando una pared de medio centímetro.",
+            "Pica la pulpa y sofríela con la cebolla y el jitomate en un sartén, 5 min; si tienes, agrega granos de elote y chile picado. Sala al gusto.",
+            "Retira del fuego y mezcla con el queso panela.",
+            "Acomoda las calabacitas en una charola, rellénalas y, si tienes, cubre con queso Oaxaca.",
+            "Hornea 18-20 min, hasta que la calabacita esté suave al picarla con un tenedor.",
+            "Sirve caliente."
+        ],
+        "cravings": [
+            "ligero",
+            "saludable",
+            "casero"
+        ],
+        "profile": {
+            "fiber": "media",
+            "protein": "media",
+            "satFat": "media",
+            "glyLoad": "baja",
+            "vegetableVolume": "alto",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Sala el interior de las calabacitas vacías y déjalas boca abajo 10 min: sueltan agua y el relleno no se aguada."
+    },
+    {
+        "id": "sopa_de_ajo",
+        "name": "Sopa de ajo",
+        "family": "huevo",
+        "format": "sopa",
+        "description": "Caldo con ajo dorado, pan del día anterior y huevo. Sopa española sencilla que se hace con lo que hay en casa.",
+        "servings": 2,
+        "timeMin": 20,
+        "effort": "bajo",
+        "mealType": "cena",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "ajo",
+            "pan_bolillo",
+            "caldo_pollo",
+            "huevo"
+        ],
+        "ingredientsOptional": [
+            "pimenton",
+            "perejil",
+            "aceite_oliva"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "ajo",
+                "amount": 6,
+                "unit": "dientes",
+                "notes": "rebanados"
+            },
+            {
+                "id": "pan_bolillo",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "del día anterior, en rebanadas"
+            },
+            {
+                "id": "caldo_pollo",
+                "amount": 3,
+                "unit": "tazas"
+            },
+            {
+                "id": "huevo",
+                "amount": 2,
+                "unit": "piezas"
+            }
+        ],
+        "steps": [
+            "Dora el ajo rebanado en una olla con 2 cucharadas de aceite a fuego bajo, 2-3 min, hasta que esté dorado claro; quemado amarga.",
+            "Agrega el pan y muévelo 2 min para que absorba el aceite.",
+            "Si tienes, retira la olla del fuego, espolvorea una cucharadita de pimentón y mezcla rápido.",
+            "Vierte el caldo, regresa al fuego y hierve a fuego bajo 8 min, hasta que el pan se deshaga un poco.",
+            "Rompe los huevos sobre la sopa, tapa y deja 3-4 min, hasta que la clara cuaje.",
+            "Sirve con perejil picado si tienes."
+        ],
+        "cravings": [
+            "caldoso",
+            "reconfortante",
+            "rapido",
+            "casero"
+        ],
+        "profile": {
+            "fiber": "baja",
+            "protein": "media",
+            "satFat": "baja",
+            "glyLoad": "media",
+            "vegetableVolume": "bajo",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "El pimentón se quema en segundos: agrégalo con la olla fuera del fuego."
+    },
+    {
+        "id": "salmon_horno_esparragos",
+        "name": "Salmón al horno con espárragos",
+        "family": "pescados",
+        "format": "plato",
+        "description": "Salmón y espárragos en la misma charola, con limón y ajo. Cena de 20 minutos.",
+        "servings": 2,
+        "timeMin": 20,
+        "effort": "bajo",
+        "mealType": "cena",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "salmon",
+            "esparragos",
+            "limon",
+            "ajo"
+        ],
+        "ingredientsOptional": [
+            "aceite_oliva",
+            "perejil",
+            "papa"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "salmon",
+                "amount": 300,
+                "unit": "g",
+                "notes": "2 filetes"
+            },
+            {
+                "id": "esparragos",
+                "amount": 1,
+                "unit": "manojo",
+                "notes": "unos 250 g"
+            },
+            {
+                "id": "limon",
+                "amount": 1,
+                "unit": "pieza"
+            },
+            {
+                "id": "ajo",
+                "amount": 1,
+                "unit": "diente",
+                "notes": "picado"
+            }
+        ],
+        "steps": [
+            "Precalienta el horno a 200°C.",
+            "Quita la parte dura de los espárragos doblándolos: se rompen solos donde empieza lo tierno.",
+            "Acomoda espárragos y salmón en una charola; báñalos con un poco de aceite, el ajo, sal y pimienta.",
+            "Pon rodajas de limón sobre el salmón.",
+            "Hornea 12-14 min, hasta que el salmón se separe en lajas al presionarlo con un tenedor.",
+            "Sirve con perejil picado y el jugo del limón restante."
+        ],
+        "cravings": [
+            "saludable",
+            "ligero",
+            "elegante"
+        ],
+        "profile": {
+            "fiber": "media",
+            "protein": "alta",
+            "satFat": "media",
+            "glyLoad": "muy baja",
+            "vegetableVolume": "medio",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Si los espárragos son gruesos, mételos 5 min antes que el salmón."
+    },
+    {
+        "id": "pan_aguacate_huevo",
+        "name": "Pan tostado con aguacate y huevo",
+        "family": "huevo",
+        "format": "sandwich",
+        "description": "Pan integral tostado con aguacate machacado y huevo. Cena rápida de despensa.",
+        "servings": 2,
+        "timeMin": 10,
+        "effort": "bajo",
+        "mealType": "cena",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "pan_integral",
+            "aguacate",
+            "huevo",
+            "limon"
+        ],
+        "ingredientsOptional": [
+            "jitomate",
+            "chile_seco_molido",
+            "queso_fresco"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pan_integral",
+                "amount": 2,
+                "unit": "rebanadas"
+            },
+            {
+                "id": "aguacate",
+                "amount": 1,
+                "unit": "pieza"
+            },
+            {
+                "id": "huevo",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "limon",
+                "amount": "1/2",
+                "unit": "pieza"
+            }
+        ],
+        "steps": [
+            "Tuesta el pan en un sartén o tostador.",
+            "Machaca el aguacate con el jugo de limón y una pizca de sal.",
+            "Cocina los huevos como prefieras: estrellados 3 min o cocidos 8-9 min en agua hirviendo.",
+            "Unta el aguacate sobre el pan y pon el huevo encima.",
+            "Termina, si tienes, con rodajas de jitomate, chile en polvo o queso fresco."
+        ],
+        "cravings": [
+            "rapido",
+            "saludable",
+            "llenador"
+        ],
+        "profile": {
+            "fiber": "alta",
+            "protein": "media",
+            "satFat": "media",
+            "glyLoad": "media",
+            "vegetableVolume": "bajo",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "El limón evita que el aguacate se oscurezca si lo preparas unos minutos antes."
+    },
+    {
+        "id": "huevos_ahogados",
+        "name": "Huevos ahogados",
+        "family": "huevo",
+        "format": "plato",
+        "description": "Huevos escalfados en salsa de jitomate con chile. Cena casera de una sola olla.",
+        "servings": 2,
+        "timeMin": 20,
+        "effort": "bajo",
+        "mealType": "cena",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "huevo",
+            "jitomate",
+            "cebolla",
+            "ajo",
+            "chile_serrano"
+        ],
+        "ingredientsOptional": [
+            "cilantro",
+            "tortilla_maiz",
+            "queso_fresco"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "huevo",
+                "amount": 4,
+                "unit": "piezas"
+            },
+            {
+                "id": "jitomate",
+                "amount": 3,
+                "unit": "piezas"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/4",
+                "unit": "pieza"
+            },
+            {
+                "id": "ajo",
+                "amount": 1,
+                "unit": "diente"
+            },
+            {
+                "id": "chile_serrano",
+                "amount": 1,
+                "unit": "pieza"
+            }
+        ],
+        "steps": [
+            "Licúa el jitomate con la cebolla, el ajo, el chile y 1/2 taza de agua.",
+            "Fríe la salsa en un sartén hondo con poco aceite, 5-6 min a fuego medio, hasta que espese un poco. Sala al gusto.",
+            "Haz cuatro huecos en la salsa con una cuchara y rompe un huevo en cada uno.",
+            "Tapa y cocina a fuego bajo 5-6 min, hasta que la clara cuaje y la yema siga suave.",
+            "Sirve con cilantro picado, queso fresco y tortillas calientes si tienes."
+        ],
+        "cravings": [
+            "mexicano",
+            "picante",
+            "reconfortante",
+            "casero"
+        ],
+        "profile": {
+            "fiber": "media",
+            "protein": "alta",
+            "satFat": "media",
+            "glyLoad": "baja",
+            "vegetableVolume": "medio",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "La salsa debe burbujear apenas: si hierve fuerte, la clara se rompe antes de cuajar."
+    },
+    {
+        "id": "tacos_nopal_panela",
+        "name": "Tacos de nopal asado y panela",
+        "family": "verduras",
+        "format": "taco",
+        "description": "Nopales y queso panela asados en el comal, en tortilla con salsa.",
+        "servings": 2,
+        "timeMin": 20,
+        "effort": "bajo",
+        "mealType": "cena",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "nopal",
+            "panela",
+            "tortilla_maiz",
+            "salsa_roja"
+        ],
+        "ingredientsOptional": [
+            "cebolla",
+            "aguacate",
+            "limon"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "nopal",
+                "amount": 4,
+                "unit": "piezas",
+                "notes": "limpios"
+            },
+            {
+                "id": "panela",
+                "amount": 200,
+                "unit": "g",
+                "notes": "en rebanadas"
+            },
+            {
+                "id": "tortilla_maiz",
+                "amount": 6,
+                "unit": "piezas"
+            },
+            {
+                "id": "salsa_roja",
+                "amount": "1/2",
+                "unit": "taza"
+            }
+        ],
+        "steps": [
+            "Calienta el comal a fuego medio-alto.",
+            "Asa los nopales enteros 4-5 min por lado, hasta que cambien a verde olivo y la baba se seque; sálalos y córtalos en tiras.",
+            "Asa las rebanadas de panela 2 min por lado, hasta que se doren.",
+            "Si tienes, asa también rodajas de cebolla.",
+            "Calienta las tortillas y arma los tacos con nopal, panela y salsa.",
+            "Agrega aguacate y limón si tienes."
+        ],
+        "cravings": [
+            "mexicano",
+            "ligero",
+            "saludable"
+        ],
+        "profile": {
+            "fiber": "alta",
+            "protein": "media",
+            "satFat": "media",
+            "glyLoad": "media",
+            "vegetableVolume": "alto",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "No muevas la panela en el comal hasta que se despegue sola: así se dora sin romperse."
+    },
+    {
+        "id": "yogurt_fresas_nuez",
+        "name": "Yogurt griego con fresas y nuez",
+        "family": "postres",
+        "format": "postre",
+        "description": "Yogurt griego natural con fresas y nuez picada. Colación con proteína.",
+        "servings": 1,
+        "timeMin": 5,
+        "effort": "bajo",
+        "mealType": "colacion",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "yogurt_griego",
+            "fresa",
+            "nuez"
+        ],
+        "ingredientsOptional": [
+            "miel",
+            "canela_molida"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "yogurt_griego",
+                "amount": 1,
+                "unit": "taza",
+                "notes": "natural"
+            },
+            {
+                "id": "fresa",
+                "amount": 6,
+                "unit": "piezas"
+            },
+            {
+                "id": "nuez",
+                "amount": 2,
+                "unit": "cucharadas",
+                "notes": "picada"
+            }
+        ],
+        "steps": [
+            "Lava las fresas, quítales el tallo y córtalas en cuartos.",
+            "Sirve el yogurt en un tazón.",
+            "Pon encima las fresas y la nuez.",
+            "Si quieres más dulce, agrega un hilo de miel o canela."
+        ],
+        "cravings": [
+            "dulce",
+            "fresco",
+            "rapido"
+        ],
+        "profile": {
+            "fiber": "media",
+            "protein": "alta",
+            "satFat": "media",
+            "glyLoad": "baja",
+            "vegetableVolume": "bajo",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Tuesta la nuez 3 min en un sartén seco: el sabor cambia mucho."
+    },
+    {
+        "id": "manzana_crema_cacahuate",
+        "name": "Manzana con crema de cacahuate",
+        "family": "postres",
+        "format": "postre",
+        "description": "Rebanadas de manzana para untar en crema de cacahuate.",
+        "servings": 1,
+        "timeMin": 5,
+        "effort": "bajo",
+        "mealType": "colacion",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "manzana",
+            "mantequilla_cacahuate"
+        ],
+        "ingredientsOptional": [
+            "canela_molida",
+            "avena"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "manzana",
+                "amount": 1,
+                "unit": "pieza"
+            },
+            {
+                "id": "mantequilla_cacahuate",
+                "amount": 1,
+                "unit": "cucharada"
+            }
+        ],
+        "steps": [
+            "Lava la manzana y quítale el corazón.",
+            "Córtala en gajos delgados.",
+            "Sirve la crema de cacahuate en un platito para untar.",
+            "Si tienes, espolvorea canela sobre la manzana."
+        ],
+        "cravings": [
+            "dulce",
+            "crujiente",
+            "rapido"
+        ],
+        "profile": {
+            "fiber": "alta",
+            "protein": "media",
+            "satFat": "baja",
+            "glyLoad": "baja",
+            "vegetableVolume": "bajo",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Busca crema de cacahuate cuyo único ingrediente sea cacahuate, sin azúcar ni aceites añadidos."
+    },
+    {
+        "id": "hummus_bastones_verdura",
+        "name": "Hummus con bastones de verdura",
+        "family": "leguminosas",
+        "format": "plato",
+        "description": "Hummus casero de garbanzo y tahini, con zanahoria y pepino para mojar.",
+        "servings": 4,
+        "timeMin": 15,
+        "effort": "bajo",
+        "mealType": "colacion",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "garbanzo",
+            "tahini",
+            "limon",
+            "ajo",
+            "zanahoria",
+            "pepino"
+        ],
+        "ingredientsOptional": [
+            "aceite_oliva",
+            "comino",
+            "pimenton"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "garbanzo",
+                "amount": "1 1/2",
+                "unit": "tazas",
+                "notes": "cocido"
+            },
+            {
+                "id": "tahini",
+                "amount": 2,
+                "unit": "cucharadas"
+            },
+            {
+                "id": "limon",
+                "amount": 1,
+                "unit": "pieza"
+            },
+            {
+                "id": "ajo",
+                "amount": 1,
+                "unit": "diente"
+            },
+            {
+                "id": "zanahoria",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "pepino",
+                "amount": 1,
+                "unit": "pieza"
+            }
+        ],
+        "steps": [
+            "Licúa o procesa el garbanzo con el tahini, el jugo de limón, el ajo, sal y 3-4 cucharadas de agua fría.",
+            "Procesa 2-3 min, raspando las paredes, hasta que quede terso; agrega agua de a cucharada si está espeso.",
+            "Si tienes, agrega una pizca de comino y prueba la sal.",
+            "Corta la zanahoria y el pepino en bastones.",
+            "Sirve el hummus con un hilo de aceite de oliva y pimentón, y los bastones a un lado."
+        ],
+        "cravings": [
+            "saludable",
+            "cremoso",
+            "fresco"
+        ],
+        "profile": {
+            "fiber": "alta",
+            "protein": "media",
+            "satFat": "baja",
+            "glyLoad": "baja",
+            "vegetableVolume": "alto",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "El agua bien fría hace el hummus más claro y cremoso. Dura 4 días en el refrigerador."
+    },
+    {
+        "id": "garbanzos_tostados_chile",
+        "name": "Garbanzos tostados con chile y limón",
+        "family": "leguminosas",
+        "format": "plato",
+        "description": "Garbanzos cocidos horneados hasta quedar crujientes, con chile en polvo y limón.",
+        "servings": 4,
+        "timeMin": 40,
+        "effort": "bajo",
+        "mealType": "colacion",
+        "lowFriction": false,
+        "ingredientsRequired": [
+            "garbanzo",
+            "aceite_oliva",
+            "chile_seco_molido",
+            "limon"
+        ],
+        "ingredientsOptional": [
+            "pimenton",
+            "ajo"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "garbanzo",
+                "amount": 2,
+                "unit": "tazas",
+                "notes": "cocido y escurrido"
+            },
+            {
+                "id": "aceite_oliva",
+                "amount": 1,
+                "unit": "cucharada"
+            },
+            {
+                "id": "chile_seco_molido",
+                "amount": 1,
+                "unit": "cucharadita"
+            },
+            {
+                "id": "limon",
+                "amount": 1,
+                "unit": "pieza"
+            }
+        ],
+        "steps": [
+            "Precalienta el horno a 200°C.",
+            "Seca muy bien los garbanzos con un trapo y quita las pieles que se desprendan.",
+            "Mézclalos con el aceite y una pizca de sal y extiéndelos en una charola, sin encimar.",
+            "Hornea 30-35 min, moviendo la charola a la mitad, hasta que estén dorados y suenen al agitarlos.",
+            "Sácalos y, aún calientes, mézclalos con el chile, ralladura de limón y unas gotas de su jugo.",
+            "Deja enfriar: terminan de endurecerse fuera del horno."
+        ],
+        "cravings": [
+            "crujiente",
+            "picante",
+            "saludable"
+        ],
+        "profile": {
+            "fiber": "alta",
+            "protein": "media",
+            "satFat": "baja",
+            "glyLoad": "media",
+            "vegetableVolume": "bajo",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Guárdalos en un frasco sin tapar del todo: cerrados herméticamente se ablandan en un día."
+    },
+    {
+        "id": "cacahuates_ajo_chile",
+        "name": "Cacahuates con ajo y chile de árbol",
+        "family": "leguminosas",
+        "format": "plato",
+        "description": "Cacahuates tostados en sartén con ajo y chile de árbol. Botana de cantina hecha en casa.",
+        "servings": 6,
+        "timeMin": 15,
+        "effort": "bajo",
+        "mealType": "colacion",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "cacahuate",
+            "ajo",
+            "chile_seco_molido",
+            "limon"
+        ],
+        "ingredientsOptional": [
+            "sal_marina"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "cacahuate",
+                "amount": 2,
+                "unit": "tazas",
+                "notes": "crudo, pelado"
+            },
+            {
+                "id": "ajo",
+                "amount": 6,
+                "unit": "dientes",
+                "notes": "enteros"
+            },
+            {
+                "id": "chile_seco_molido",
+                "amount": 1,
+                "unit": "cucharada",
+                "notes": "de árbol"
+            },
+            {
+                "id": "limon",
+                "amount": 1,
+                "unit": "pieza"
+            }
+        ],
+        "steps": [
+            "Calienta una cucharada de aceite en un sartén amplio a fuego medio-bajo.",
+            "Agrega los cacahuates y los dientes de ajo; mueve seguido 8-10 min, hasta que los cacahuates estén dorados parejo.",
+            "Apaga el fuego, agrega el chile y sal, y mezcla bien.",
+            "Exprime el limón encima y mezcla otra vez.",
+            "Extiéndelos en un plato y deja enfriar antes de guardar."
+        ],
+        "cravings": [
+            "picante",
+            "crujiente",
+            "antojo",
+            "mexicano"
+        ],
+        "profile": {
+            "fiber": "media",
+            "protein": "alta",
+            "satFat": "media",
+            "glyLoad": "muy baja",
+            "vegetableVolume": "bajo",
+            "energyDensity": "alta"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Son densos en energía: sirve un puño (30 g) como porción."
+    },
+    {
+        "id": "pepitas_tostadas_limon",
+        "name": "Pepitas tostadas con limón y chile",
+        "family": "verduras",
+        "format": "plato",
+        "description": "Pepitas de calabaza tostadas en comal con limón y chile en polvo.",
+        "servings": 4,
+        "timeMin": 10,
+        "effort": "bajo",
+        "mealType": "colacion",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "pepita_calabaza",
+            "limon",
+            "chile_seco_molido"
+        ],
+        "ingredientsOptional": [
+            "sal_marina"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "pepita_calabaza",
+                "amount": 1,
+                "unit": "taza",
+                "notes": "pelada"
+            },
+            {
+                "id": "limon",
+                "amount": 1,
+                "unit": "pieza"
+            },
+            {
+                "id": "chile_seco_molido",
+                "amount": 1,
+                "unit": "cucharadita"
+            }
+        ],
+        "steps": [
+            "Calienta un comal o sartén sin aceite a fuego medio.",
+            "Tuesta las pepitas 4-5 min, moviendo sin parar, hasta que se inflen y empiecen a tronar.",
+            "Pásalas a un tazón, agrega el jugo de limón, el chile y sal, y mezcla.",
+            "Deja enfriar para que vuelvan a quedar crujientes."
+        ],
+        "cravings": [
+            "crujiente",
+            "picante",
+            "saludable",
+            "mexicano"
+        ],
+        "profile": {
+            "fiber": "alta",
+            "protein": "alta",
+            "satFat": "media",
+            "glyLoad": "muy baja",
+            "vegetableVolume": "bajo",
+            "energyDensity": "alta"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Cuando la mayoría ya tronó, sácalas del comal: un minuto más y se amargan."
+    },
+    {
+        "id": "edamame_limon_sal",
+        "name": "Edamame con sal y limón",
+        "family": "leguminosas",
+        "format": "plato",
+        "description": "Vainas de edamame cocidas con sal de grano y limón.",
+        "servings": 2,
+        "timeMin": 10,
+        "effort": "bajo",
+        "mealType": "colacion",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "edamame",
+            "limon",
+            "sal_marina"
+        ],
+        "ingredientsOptional": [
+            "chile_seco_molido",
+            "ajo"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "edamame",
+                "amount": 2,
+                "unit": "tazas",
+                "notes": "en vaina, congelado"
+            },
+            {
+                "id": "limon",
+                "amount": 1,
+                "unit": "pieza"
+            },
+            {
+                "id": "sal_marina",
+                "amount": 1,
+                "unit": "cucharadita"
+            }
+        ],
+        "steps": [
+            "Hierve agua con sal en una olla.",
+            "Agrega el edamame congelado y cuece 4-5 min.",
+            "Escurre y pasa a un tazón.",
+            "Espolvorea la sal, exprime el limón y, si quieres, agrega chile en polvo.",
+            "Se come sacando los granos de la vaina con los dientes; la vaina no se come."
+        ],
+        "cravings": [
+            "saludable",
+            "rapido",
+            "fresco"
+        ],
+        "profile": {
+            "fiber": "alta",
+            "protein": "alta",
+            "satFat": "baja",
+            "glyLoad": "muy baja",
+            "vegetableVolume": "bajo",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Se consigue congelado en supermercados; no necesitas descongelarlo antes."
+    },
+    {
+        "id": "esquites",
+        "name": "Esquites",
+        "family": "maiz",
+        "format": "antojito",
+        "description": "Granos de elote guisados con epazote, servidos en vaso con limón y chile.",
+        "servings": 4,
+        "timeMin": 25,
+        "effort": "bajo",
+        "mealType": "colacion",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "elote",
+            "epazote",
+            "cebolla",
+            "chile_serrano",
+            "limon"
+        ],
+        "ingredientsOptional": [
+            "mantequilla",
+            "mayonesa",
+            "queso_cotija",
+            "chile_seco_molido"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "elote",
+                "amount": 4,
+                "unit": "piezas",
+                "notes": "desgranados"
+            },
+            {
+                "id": "epazote",
+                "amount": 2,
+                "unit": "ramas"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/4",
+                "unit": "pieza",
+                "notes": "picada"
+            },
+            {
+                "id": "chile_serrano",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "picado"
+            },
+            {
+                "id": "limon",
+                "amount": 2,
+                "unit": "piezas"
+            }
+        ],
+        "steps": [
+            "Sofríe la cebolla y el chile en una olla con una cucharada de mantequilla o aceite, 2 min.",
+            "Agrega los granos de elote y mueve 3 min.",
+            "Añade 1 1/2 tazas de agua, el epazote y sal; tapa y cocina a fuego medio 15 min, hasta que el grano esté suave.",
+            "Sirve en vasos con un poco del caldo.",
+            "Agrega limón y chile en polvo; la mayonesa y el queso cotija son opcionales."
+        ],
+        "cravings": [
+            "mexicano",
+            "antojo",
+            "picante",
+            "casero"
+        ],
+        "profile": {
+            "fiber": "alta",
+            "protein": "baja",
+            "satFat": "baja",
+            "glyLoad": "media",
+            "vegetableVolume": "medio",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Sin mayonesa ni queso siguen siendo esquites y quedan como colación ligera."
+    },
+    {
+        "id": "huevo_cocido_chile_limon",
+        "name": "Huevo cocido con chile y limón",
+        "family": "huevo",
+        "format": "plato",
+        "description": "Huevo cocido con limón, sal y chile en polvo. Colación de proteína que se prepara en tanda.",
+        "servings": 2,
+        "timeMin": 15,
+        "effort": "bajo",
+        "mealType": "colacion",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "huevo",
+            "limon",
+            "chile_seco_molido"
+        ],
+        "ingredientsOptional": [
+            "pepino",
+            "sal_marina"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "huevo",
+                "amount": 4,
+                "unit": "piezas"
+            },
+            {
+                "id": "limon",
+                "amount": 1,
+                "unit": "pieza"
+            },
+            {
+                "id": "chile_seco_molido",
+                "amount": 1,
+                "unit": "cucharadita"
+            }
+        ],
+        "steps": [
+            "Pon los huevos en una olla, cúbrelos con agua fría y lleva a hervor.",
+            "Cuando hierva, apaga, tapa y deja 10 min.",
+            "Pásalos a agua fría 5 min y pélalos.",
+            "Pártelos a la mitad y ponles limón, sal y chile.",
+            "Si tienes, sírvelos con rodajas de pepino."
+        ],
+        "cravings": [
+            "rapido",
+            "picante",
+            "saludable"
+        ],
+        "profile": {
+            "fiber": "baja",
+            "protein": "alta",
+            "satFat": "media",
+            "glyLoad": "muy baja",
+            "vegetableVolume": "bajo",
+            "energyDensity": "baja"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Sin pelar duran una semana en el refrigerador: cuece varios de una vez."
+    },
+    {
+        "id": "guacamole_totopos_horneados",
+        "name": "Guacamole con totopos horneados",
+        "family": "verduras",
+        "format": "antojito",
+        "description": "Guacamole de molcajete con totopos de tortilla horneados en lugar de fritos.",
+        "servings": 4,
+        "timeMin": 25,
+        "effort": "bajo",
+        "mealType": "colacion",
+        "lowFriction": true,
+        "ingredientsRequired": [
+            "aguacate",
+            "jitomate",
+            "cebolla",
+            "cilantro",
+            "chile_serrano",
+            "limon",
+            "tortilla_maiz"
+        ],
+        "ingredientsOptional": [
+            "aceite_oliva"
+        ],
+        "ingredientsDetailed": [
+            {
+                "id": "aguacate",
+                "amount": 2,
+                "unit": "piezas"
+            },
+            {
+                "id": "jitomate",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "picado"
+            },
+            {
+                "id": "cebolla",
+                "amount": "1/4",
+                "unit": "pieza",
+                "notes": "picada"
+            },
+            {
+                "id": "cilantro",
+                "amount": 2,
+                "unit": "cucharadas",
+                "notes": "picado"
+            },
+            {
+                "id": "chile_serrano",
+                "amount": 1,
+                "unit": "pieza",
+                "notes": "picado"
+            },
+            {
+                "id": "limon",
+                "amount": 1,
+                "unit": "pieza"
+            },
+            {
+                "id": "tortilla_maiz",
+                "amount": 6,
+                "unit": "piezas"
+            }
+        ],
+        "steps": [
+            "Precalienta el horno a 190°C. Corta las tortillas en 6 triángulos cada una.",
+            "Acomódalas en una charola sin encimar, barnízalas apenas con aceite si tienes y sálalas.",
+            "Hornea 10-12 min, volteándolas a la mitad, hasta que estén doradas y duras.",
+            "Machaca el aguacate con el jugo de limón y sal, dejando trozos.",
+            "Mezcla el jitomate, la cebolla, el cilantro y el chile.",
+            "Sirve el guacamole con los totopos."
+        ],
+        "cravings": [
+            "mexicano",
+            "crujiente",
+            "fresco",
+            "antojo"
+        ],
+        "profile": {
+            "fiber": "alta",
+            "protein": "baja",
+            "satFat": "baja",
+            "glyLoad": "media",
+            "vegetableVolume": "medio",
+            "energyDensity": "media"
+        },
+        "mealPrep": {
+            "usesBases": [],
+            "leavesBases": [],
+            "derivatives": []
+        },
+        "pro_tip": "Las tortillas de uno o dos días se hornean más parejo que las recién hechas."
     }
 ];
