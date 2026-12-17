@@ -9,6 +9,12 @@ import {
     getAllFamilies,
     getAllMealTypes
 } from "./modules/recipes-module.js";
+import {
+    buildRecipeShareText,
+    buildRecipePrintHtml,
+    renderRecipeSheetImage,
+    slugify
+} from "./modules/recipe-share.js";
 
 const STORAGE_KEYS = {
     inventory: "milpa_nime_inventory_v1",
@@ -18,7 +24,8 @@ const STORAGE_KEYS = {
     customLists: "milpa_nime_custom_lists_v1",
     wasteLog: "milpa_nime_waste_log_v1",
     recentSuggestedRecipes: "milpa_nime_recent_recipes_v1",
-    cookHistory: "milpa_nime_cook_history_v1"
+    cookHistory: "milpa_nime_cook_history_v1",
+    favorites: "milpa_nime_favorites_v1"
 };
 
 const CRAVINGS = [
@@ -134,6 +141,7 @@ const state = {
     currentMonth: new Date().getMonth() + 1,
     recentSuggestedRecipes: loadRecentSuggestedRecipes(),
     cookHistory: loadCookHistory(),
+    favorites: loadFavorites(),
     customLists: [],
     activeCustomListId: null,
     groceryView: "auto"
@@ -214,13 +222,18 @@ function recipeLabelById(id) {
 }
 const baseLabels = (ids) => (ids || []).map(baseLabel).join(", ");
 const recipeLabels = (ids) => (ids || []).map(recipeLabelById).join(", ");
-/** Búsqueda de catálogo: sin acentos, sobre nombre, descripción y familia */
+/** Búsqueda de catálogo: sin acentos, sobre nombre, descripción, familia e ingredientes */
 function recipeMatchesSearch(recipe, query) {
     const q = normalizeString(query);
     if (!q) return true;
-    return normalizeString(recipe.name).includes(q) ||
+    if (normalizeString(recipe.name).includes(q) ||
         normalizeString(recipe.description || "").includes(q) ||
-        normalizeString(familyLabel(recipe.family)).includes(q);
+        normalizeString(familyLabel(recipe.family)).includes(q)) return true;
+    const ids = [...(recipe.ingredientsRequired || []), ...(recipe.ingredientsOptional || [])];
+    return ids.some(id => {
+        const name = INGREDIENTS.find(i => i.id === id)?.name || id;
+        return normalizeString(name).includes(q);
+    });
 }
 
 function escapeHtml(str) {
@@ -370,11 +383,17 @@ function init() {
     // Initialize FAB immediately (needed for quick navigation)
     initFAB();
     initRouting();
+    renderQuickAccess();
+    if (!document.body.dataset.shareWired) {
+        document.body.dataset.shareWired = "true";
+        setupShareRecipeEvents();
+    }
 
     // Defer non-critical initialization to avoid blocking
     requestIdleCallback(() => {
         handleShortcutParam();
         maybeImportFromUrl();
+        openRecipeFromHash();
         initSearch();
         registerSW();
     }, { timeout: 2000 });
@@ -1262,6 +1281,7 @@ function initModalDismiss() {
         confirmModal: closeConfirmModal,
         dayPickerModal: closeDayPicker,
         cravingMenuModal: closeCravingModal,
+        shareRecipeModal: closeShareRecipe,
         inventoryFilterModal: closeInventoryModal,
         syncModal: () => document.getElementById("syncModal")?.classList.add("hidden"),
     };
@@ -1273,7 +1293,9 @@ function initModalDismiss() {
         if (e.key !== "Escape") return;
         for (const [id, close] of Object.entries(dismissers)) {
             const el = document.getElementById(id);
-            if (el && !el.classList.contains("hidden")) { close(); break; }
+            // stopImmediatePropagation: que Escape cierre solo el diálogo de arriba
+            // y no también el explorador de recetas que queda debajo.
+            if (el && !el.classList.contains("hidden")) { close(); e.stopImmediatePropagation(); break; }
         }
     });
 }
@@ -2398,7 +2420,74 @@ function recordRecipeCooked(recipeId) {
     entry.lastCookedAt = Date.now();
     state.cookHistory[recipeId] = entry;
     persistCookHistory();
+    renderQuickAccess();
 }
+// ─── Favoritas ───
+function loadFavorites() {
+    try { return new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.favorites)) || []); } catch { return new Set(); }
+}
+function persistFavorites() {
+    localStorage.setItem(STORAGE_KEYS.favorites, JSON.stringify([...state.favorites]));
+}
+function isFavorite(recipeId) { return state.favorites.has(String(recipeId)); }
+function toggleFavorite(recipeId) {
+    const id = String(recipeId);
+    const nowFav = !state.favorites.has(id);
+    if (nowFav) state.favorites.add(id); else state.favorites.delete(id);
+    persistFavorites();
+    showToast(nowFav ? "Guardada en tus favoritas ❤️" : "Quitada de favoritas", null, null, 2200);
+    // Sincroniza todos los corazones visibles de esa receta
+    document.querySelectorAll(`[data-fav-id="${CSS.escape(id)}"]`).forEach(btn => setFavButtonState(btn, nowFav));
+    renderQuickAccess();
+    if (document.getElementById("view-recipes")?.classList.contains("active")) renderRecipes();
+    return nowFav;
+}
+function setFavButtonState(btn, fav) {
+    btn.classList.toggle("is-fav", fav);
+    btn.setAttribute("aria-pressed", String(fav));
+    btn.setAttribute("aria-label", fav ? "Quitar de favoritas" : "Guardar en favoritas");
+    const icon = btn.querySelector(".material-symbols-outlined");
+    if (icon) icon.textContent = fav ? "favorite" : "favorite_border";
+}
+function favButtonHtml(recipeId, extraClass = "") {
+    const fav = isFavorite(recipeId);
+    return `<button type="button" class="fav-btn ${extraClass} ${fav ? "is-fav" : ""}" data-fav-id="${escapeHtml(String(recipeId))}"
+        aria-pressed="${fav}" aria-label="${fav ? "Quitar de favoritas" : "Guardar en favoritas"}">
+        <span class="material-symbols-outlined" aria-hidden="true">${fav ? "favorite" : "favorite_border"}</span>
+    </button>`;
+}
+
+/** Fila "Tus favoritas y recientes" en Hoy: acceso de un toque a lo que más cocinas */
+function renderQuickAccess() {
+    const section = document.getElementById("section-quick-access");
+    const row = document.getElementById("quickAccessRow");
+    if (!section || !row) return;
+    const byId = new Map(RECIPES.map(r => [String(r.id), r]));
+    const favs = [...state.favorites].map(id => byId.get(id)).filter(Boolean);
+    const recent = Object.entries(state.cookHistory)
+        .filter(([id, e]) => e?.lastCookedAt && byId.has(String(id)) && !state.favorites.has(String(id)))
+        .sort((a, b) => b[1].lastCookedAt - a[1].lastCookedAt)
+        .slice(0, 6)
+        .map(([id]) => byId.get(String(id)));
+    const items = [
+        ...favs.map(r => ({ r, kind: "fav" })),
+        ...recent.map(r => ({ r, kind: "recent" }))
+    ];
+    section.classList.toggle("hidden", items.length === 0);
+    row.innerHTML = items.map(({ r, kind }) => `
+        <button type="button" class="quick-card" data-recipe-id="${escapeHtml(String(r.id))}">
+            <span class="quick-card-kind ${kind}">
+                <span class="material-symbols-outlined" aria-hidden="true">${kind === "fav" ? "favorite" : "history"}</span>
+                ${kind === "fav" ? "Favorita" : "Reciente"}
+            </span>
+            <span class="quick-card-title">${escapeHtml(r.name)}</span>
+            <span class="quick-card-meta">${r.timeMin} min · ${escapeHtml(familyLabel(r.family))}</span>
+        </button>`).join("");
+    row.querySelectorAll(".quick-card").forEach(btn => {
+        btn.addEventListener("click", () => showRecipeDetailOverlay(btn.dataset.recipeId));
+    });
+}
+
 function formatCookHistory(recipeId) {
     const entry = state.cookHistory[recipeId];
     if (!entry || !entry.count) return "Aún no la has cocinado";
@@ -2842,6 +2931,8 @@ function closeRecipesBrowserModal() {
     if (!modal) return;
     
     modal.classList.add("hidden");
+    setCookMode(false);
+    clearRecipeHash();
     document.getElementById("recipeDetailPanel")?.classList.add("hidden");
     // Devuelve el foco al elemento que abrió el explorador
     _browserState.opener?.focus?.({ preventScroll: true });
@@ -3055,6 +3146,16 @@ function openRecipeDetail(recipeId) {
     const mealTypeLabel = { comida: "Comida", desayuno: "Desayuno", cena: "Cena", colacion: "Colación", comida_indulgente: "Comida no tan sana" };
 
     contentEl.innerHTML = `
+        <div class="rd-quickbar">
+            <button type="button" class="rd-quick-btn" id="rdCookModeBtn" aria-pressed="false">
+                <span class="material-symbols-outlined" aria-hidden="true">skillet</span>
+                Modo cocina
+            </button>
+            <button type="button" class="rd-quick-btn" id="rdShareQuickBtn">
+                <span class="material-symbols-outlined" aria-hidden="true">share</span>
+                Compartir
+            </button>
+        </div>
         <div class="rd-hero">
             <h3 class="rd-title">${escapeHtml(recipe.name)}</h3>
             <div class="rd-badges">
@@ -3089,7 +3190,8 @@ function openRecipeDetail(recipeId) {
         ${recipe.steps?.length ? `
         <div class="rd-section">
             <p class="rd-section-title"><span class="material-symbols-outlined" aria-hidden="true">format_list_numbered</span>Preparación</p>
-            <ol class="rd-steps-list">${recipe.steps.map(step => `<li>${escapeHtml(step)}</li>`).join("")}</ol>
+            <p class="rd-steps-hint">Toca cada paso al terminarlo para no perderte.</p>
+            <ol class="rd-steps-list">${recipe.steps.map((step, idx) => `<li><button type="button" class="rd-step" aria-pressed="false"><span class="rd-step-num" aria-hidden="true">${idx + 1}</span><span class="rd-step-text">${escapeHtml(step)}</span></button></li>`).join("")}</ol>
         </div>` : ""}
 
         ${profileHtml ? `
@@ -3103,6 +3205,17 @@ function openRecipeDetail(recipeId) {
         <div class="rd-section">
             <p class="rd-section-title"><span class="material-symbols-outlined" aria-hidden="true">inventory</span>Meal prep</p>
             <p class="rd-mealprep-text">${mpHtml}</p>
+        </div>
+
+        <div class="rd-share-cta">
+            <div>
+                <p class="rd-share-cta-title">¿Se la recomiendas a alguien?</p>
+                <p class="rd-share-cta-sub">Envía la ficha completa como imagen, texto o PDF.</p>
+            </div>
+            <button type="button" class="action-btn primary-action" id="rdShareBtn">
+                <span class="material-symbols-outlined" aria-hidden="true">ios_share</span>
+                Compartir ficha
+            </button>
         </div>
 
         <div class="rd-actions">
@@ -3125,6 +3238,28 @@ function openRecipeDetail(recipeId) {
     document.getElementById("rdAddToPlanBtn")?.addEventListener("click", () => {
         openDayPicker(recipe.id);
     });
+    document.getElementById("rdShareBtn")?.addEventListener("click", () => openShareRecipe(recipe.id));
+    document.getElementById("rdShareQuickBtn")?.addEventListener("click", () => openShareRecipe(recipe.id));
+    document.getElementById("rdCookModeBtn")?.addEventListener("click", (e) => toggleCookMode(e.currentTarget));
+    contentEl.querySelectorAll(".rd-step").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const done = btn.getAttribute("aria-pressed") !== "true";
+            btn.setAttribute("aria-pressed", String(done));
+            btn.closest("li")?.classList.toggle("done", done);
+        });
+    });
+    // Corazón del encabezado: se reasigna a la receta abierta
+    const headerFav = document.getElementById("recipeDetailFav");
+    if (headerFav) {
+        headerFav.dataset.favId = String(recipe.id);
+        setFavButtonState(headerFav, isFavorite(recipe.id));
+    }
+    // Al abrir otra receta se sale del modo cocina
+    setCookMode(false);
+    // Enlace directo: #receta=<id> permite reabrir o compartir esta misma vista
+    if (!window.location.hash.includes("sync=")) {
+        history.replaceState(history.state, "", `#receta=${encodeURIComponent(recipe.id)}`);
+    }
     document.getElementById("rdCookedBtn")?.addEventListener("click", () => {
         handleCook(recipe.id);
     });
@@ -3146,10 +3281,259 @@ function openRecipeDetail(recipeId) {
 }
 
 function closeRecipeDetail() {
+    setCookMode(false);
+    clearRecipeHash();
     document.getElementById("recipeDetailPanel").classList.add("hidden");
     document.getElementById("recipesBrowserList").classList.remove("hidden");
     const title = document.getElementById("recipesBrowserTitle");
     if (title) { title.setAttribute("tabindex", "-1"); title.focus({ preventScroll: true }); }
+}
+
+// ── Ficha compartible ─────────────────────────────────────────────────────────
+
+const PROFILE_LABELS = {
+    fiber: "Fibra", protein: "Proteína", satFat: "Grasa sat.",
+    glyLoad: "Carga gluc.", vegetableVolume: "Vol. vegetal", energyDensity: "Dens. energética"
+};
+function profileTone(field, value) {
+    const high = ["alta", "alto", "muy alta"], low = ["baja", "bajo"];
+    if (["fiber", "protein", "vegetableVolume"].includes(field)) return high.includes(value) ? "good" : low.includes(value) ? "bad" : "warn";
+    if (["satFat", "glyLoad", "energyDensity"].includes(field)) return low.includes(value) ? "good" : high.includes(value) ? "bad" : "warn";
+    return "";
+}
+
+function recipeShareUrl(recipe) {
+    return `${location.origin}${location.pathname}#receta=${encodeURIComponent(recipe.id)}`;
+}
+
+/** Reúne toda la información de la receta en un objeto listo para compartir */
+function buildRecipeSheet(recipe) {
+    const ingName = (id) => INGREDIENTS.find(i => i.id === id)?.name || capitalize(String(id).replace(/_/g, " "));
+    const detailed = recipe.ingredientsDetailed?.length
+        ? recipe.ingredientsDetailed
+        : (recipe.ingredientsRequired || []).map(id => ({ id }));
+    const detailedIds = new Set(detailed.map(i => (typeof i === "string" ? i : i.id)));
+    const ingredients = detailed.map(item => {
+        const id = typeof item === "string" ? item : item.id;
+        const amount = item.amount ? `${item.amount}${item.unit ? " " + item.unit : ""}` : "";
+        return { name: ingName(id) + (item.notes ? ` (${item.notes})` : ""), amount };
+    });
+    const optional = (recipe.ingredientsOptional || []).filter(id => !detailedIds.has(id)).map(ingName);
+    const meta = [
+        { emoji: "⏱️", text: `${recipe.timeMin} min` },
+        recipe.servings ? { emoji: "👥", text: `${recipe.servings} porciones` } : null,
+        recipe.effort ? { emoji: "💪", text: EFFORT_LABELS[recipe.effort] || recipe.effort } : null,
+        recipe.family ? { emoji: "🌱", text: familyLabel(recipe.family) } : null,
+        recipe.mealType ? { emoji: "🕐", text: mealTypeLabel(recipe.mealType) } : null,
+    ].filter(Boolean);
+    const profile = Object.entries(recipe.profile || {}).map(([k, v]) => ({
+        label: PROFILE_LABELS[k] || k, value: String(v), tone: profileTone(k, v)
+    }));
+    return {
+        id: recipe.id,
+        name: recipe.name,
+        description: recipe.description || "",
+        meta,
+        ingredients,
+        optional,
+        steps: recipe.steps || [],
+        profile,
+        tip: recipe.pro_tip || "",
+        url: recipeShareUrl(recipe),
+    };
+}
+
+let _shareState = { recipe: null, sheet: null, blob: null, previewUrl: null };
+
+async function openShareRecipe(recipeId) {
+    const recipe = RECIPES.find(r => String(r.id) === String(recipeId));
+    if (!recipe) return;
+    const modal = document.getElementById("shareRecipeModal");
+    const preview = document.getElementById("sharePreview");
+    const status = document.getElementById("sharePreviewStatus");
+    if (!modal) return;
+
+    if (_shareState.previewUrl) URL.revokeObjectURL(_shareState.previewUrl);
+    _shareState = { recipe, sheet: buildRecipeSheet(recipe), blob: null, previewUrl: null, opener: document.activeElement };
+    document.getElementById("shareRecipeName").textContent = recipe.name;
+    preview.removeAttribute("src");
+    preview.classList.add("hidden");
+    status.textContent = "Preparando la ficha…";
+    status.classList.remove("hidden");
+    modal.classList.remove("hidden");
+    document.getElementById("shareImageBtn")?.focus();
+
+    try {
+        const blob = await renderRecipeSheetImage(_shareState.sheet);
+        if (_shareState.recipe !== recipe) return; // se abrió otra receta mientras tanto
+        _shareState.blob = blob;
+        _shareState.previewUrl = URL.createObjectURL(blob);
+        preview.src = _shareState.previewUrl;
+        preview.alt = `Ficha de la receta ${recipe.name}`;
+        preview.classList.remove("hidden");
+        status.classList.add("hidden");
+    } catch {
+        status.textContent = "No se pudo generar la imagen; puedes compartir el texto o imprimir.";
+    }
+}
+
+function closeShareRecipe() {
+    document.getElementById("shareRecipeModal")?.classList.add("hidden");
+    _shareState.opener?.focus?.({ preventScroll: true });
+}
+
+async function shareRecipeImage() {
+    const { blob, sheet } = _shareState;
+    if (!sheet) return;
+    if (!blob) { showToast("La imagen aún se está preparando…"); return; }
+    const file = new File([blob], `${slugify(sheet.name)}.png`, { type: "image/png" });
+    if (navigator.canShare?.({ files: [file] })) {
+        try {
+            await navigator.share({ files: [file], title: sheet.name, text: `${sheet.name} — ${sheet.url}` });
+            return;
+        } catch (err) {
+            if (err?.name === "AbortError") return;
+        }
+    }
+    downloadRecipeImage();
+}
+
+function downloadRecipeImage() {
+    const { previewUrl, sheet } = _shareState;
+    if (!previewUrl) { showToast("La imagen aún se está preparando…"); return; }
+    const a = document.createElement("a");
+    a.href = previewUrl;
+    a.download = `${slugify(sheet.name)}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast("Ficha descargada como imagen 📥");
+}
+
+async function shareRecipeText() {
+    const { sheet } = _shareState;
+    if (!sheet) return;
+    const text = buildRecipeShareText(sheet);
+    if (navigator.share) {
+        try { await navigator.share({ title: sheet.name, text }); return; }
+        catch (err) { if (err?.name === "AbortError") return; }
+    }
+    copyText(text, "Receta copiada. Pégala en WhatsApp o donde quieras 📋");
+}
+
+function copyRecipeLink() {
+    const { sheet } = _shareState;
+    if (!sheet) return;
+    copyText(sheet.url, "Enlace copiado: abre la receta directo en la app 🔗");
+}
+
+function copyText(text, okMsg) {
+    if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+    } else {
+        fallbackCopy(text, okMsg);
+    }
+}
+function fallbackCopy(text, okMsg) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch { ok = false; }
+    ta.remove();
+    showToast(ok ? okMsg : "No se pudo copiar automáticamente");
+}
+
+function printRecipeSheet() {
+    const { sheet } = _shareState;
+    if (!sheet) return;
+    const host = document.getElementById("printSheetHost");
+    host.innerHTML = buildRecipePrintHtml(sheet, escapeHtml);
+    document.body.classList.add("printing-recipe");
+    const cleanup = () => {
+        document.body.classList.remove("printing-recipe");
+        host.innerHTML = "";
+        window.removeEventListener("afterprint", cleanup);
+    };
+    window.addEventListener("afterprint", cleanup);
+    window.print();
+}
+
+function setupShareRecipeEvents() {
+    document.getElementById("shareImageBtn")?.addEventListener("click", shareRecipeImage);
+    document.getElementById("shareDownloadBtn")?.addEventListener("click", downloadRecipeImage);
+    document.getElementById("shareTextBtn")?.addEventListener("click", shareRecipeText);
+    document.getElementById("sharePrintBtn")?.addEventListener("click", printRecipeSheet);
+    document.getElementById("shareLinkBtn")?.addEventListener("click", copyRecipeLink);
+    document.getElementById("closeShareRecipe")?.addEventListener("click", closeShareRecipe);
+    // Corazones: un solo listener delegado para toda la app
+    document.addEventListener("click", (e) => {
+        const btn = e.target.closest?.(".fav-btn");
+        if (!btn || !btn.dataset.favId) return;
+        e.preventDefault();
+        e.stopPropagation();
+        toggleFavorite(btn.dataset.favId);
+    }, true);
+}
+
+// ── Modo cocina: pantalla encendida y pasos grandes ───────────────────────────
+
+let _wakeLock = null;
+async function setCookMode(on) {
+    const panel = document.getElementById("recipeDetailPanel");
+    const btn = document.getElementById("rdCookModeBtn");
+    panel?.classList.toggle("cook-mode", on);
+    if (btn) btn.setAttribute("aria-pressed", String(on));
+    if (on) {
+        try {
+            if ("wakeLock" in navigator) {
+                _wakeLock = await navigator.wakeLock.request("screen");
+                _wakeLock.addEventListener?.("release", () => { _wakeLock = null; });
+            }
+        } catch { _wakeLock = null; }
+    } else if (_wakeLock) {
+        _wakeLock.release().catch(() => {});
+        _wakeLock = null;
+    }
+}
+function toggleCookMode(btn) {
+    const on = btn.getAttribute("aria-pressed") !== "true";
+    setCookMode(on);
+    if (on) {
+        showToast("Modo cocina: la pantalla no se apagará y los pasos se ven más grandes 👩‍🍳", null, null, 3200);
+        document.querySelector("#recipeDetailContent .rd-steps-list")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+}
+// El navegador suelta el wake lock al cambiar de pestaña; lo recuperamos al volver.
+document.addEventListener("visibilitychange", () => {
+    const panel = document.getElementById("recipeDetailPanel");
+    if (document.visibilityState === "visible" && panel?.classList.contains("cook-mode") && !_wakeLock) {
+        setCookMode(true);
+    }
+});
+
+// ── Enlace directo a una receta (#receta=<id>) ───────────────────────────────
+
+function recipeIdFromHash() {
+    const m = window.location.hash.match(/^#receta=(.+)$/);
+    return m ? decodeURIComponent(m[1]) : null;
+}
+function openRecipeFromHash() {
+    const id = recipeIdFromHash();
+    if (id && RECIPES.some(r => String(r.id) === id)) {
+        showRecipeDetailOverlay(id);
+        return true;
+    }
+    return false;
+}
+function clearRecipeHash() {
+    if (!recipeIdFromHash()) return;
+    const active = document.querySelector(".page-view.active")?.id?.replace("view-", "") || "today";
+    history.replaceState(history.state, "", active === "today" ? window.location.pathname + window.location.search : `#${active}`);
 }
 
 // ── Global Search Modal ───────────────────────────────────────────────────────
@@ -3401,6 +3785,7 @@ let _recipesFilterState = {
     maxTime: "",
     effort: "",
     search: "",
+    quick: "",
     sortBy: "name",
     sortOrder: "asc"
 };
@@ -3458,6 +3843,19 @@ function renderRecipes() {
         recipes = recipes.filter((r) => recipeMatchesSearch(r, _recipesFilterState.search));
     }
 
+    const quick = _recipesFilterState.quick;
+    if (quick === "fav") recipes = recipes.filter((r) => isFavorite(r.id));
+    if (quick === "fast") recipes = recipes.filter((r) => r.timeMin <= 20);
+    if (quick === "new") recipes = recipes.filter((r) => !state.cookHistory[r.id]?.count);
+
+    const favBadge = document.getElementById("favCountBadge");
+    if (favBadge) favBadge.textContent = state.favorites.size ? String(state.favorites.size) : "";
+    const activeBadge = document.getElementById("activeFiltersBadge");
+    if (activeBadge) {
+        const n = ["family", "mealType", "maxTime", "effort"].filter(k => _recipesFilterState[k]).length;
+        activeBadge.textContent = n ? String(n) : "";
+    }
+
     // Sort recipes
     recipes = sortRecipes(recipes, _recipesFilterState.sortBy, _recipesFilterState.sortOrder);
 
@@ -3473,11 +3871,12 @@ function renderRecipes() {
     if (!container) return;
 
     if (recipes.length === 0) {
+        const favEmpty = quick === "fav" && state.favorites.size === 0;
         container.innerHTML = `
             <div class="empty-state">
-                <span class="empty-icon">🍳</span>
-                <p class="empty-title">Sin resultados</p>
-                <p class="empty-sub">Intenta cambiar los filtros de búsqueda</p>
+                <span class="empty-icon">${favEmpty ? "❤️" : "🍳"}</span>
+                <p class="empty-title">${favEmpty ? "Aún no tienes favoritas" : "Sin resultados"}</p>
+                <p class="empty-sub">${favEmpty ? "Toca el corazón de una receta para tenerla siempre a la mano." : "Intenta cambiar los filtros de búsqueda"}</p>
             </div>
         `;
         return;
@@ -3487,8 +3886,9 @@ function renderRecipes() {
         <article class="recipe-card" data-recipe-id="${recipe.id}">
             <div class="recipe-card-header">
                 <h3 class="recipe-card-title">${escapeHtml(recipe.name)}</h3>
-                <span class="recipe-family-badge">${escapeHtml(familyLabel(recipe.family))}</span>
+                ${favButtonHtml(recipe.id, "fav-btn-card")}
             </div>
+            <span class="recipe-family-badge">${escapeHtml(familyLabel(recipe.family))}</span>
             <p class="recipe-card-description">${escapeHtml(recipe.description || "")}</p>
             <div class="recipe-card-meta">
                 <span class="recipe-meta-item">
@@ -3507,10 +3907,11 @@ function renderRecipes() {
             </div>
             <div class="recipe-card-cravings">
                 ${(recipe.cravings || []).slice(0, 3).map((craving) =>
-                    `<span class="craving-chip">${craving}</span>`
+                    `<span class="craving-chip">${escapeHtml(humanizeCraving(craving))}</span>`
                 ).join("")}
             </div>
-            <button class="recipe-card-view-btn" type="button">Ver detalle</button>
+            ${state.cookHistory[recipe.id]?.count ? `<p class="recipe-card-history"><span class="material-symbols-outlined" aria-hidden="true">history</span>${escapeHtml(formatCookHistory(recipe.id))}</p>` : ""}
+            <button class="recipe-card-view-btn" type="button">Ver receta</button>
         </article>
     `).join("");
 
@@ -3525,6 +3926,11 @@ function renderRecipes() {
 }
 
 function setupRecipesEventListeners() {
+    // Se llama en cada visita a la vista: engancha los listeners una sola vez
+    // (antes se duplicaban y, p. ej., "ordenar" invertía el orden dos veces).
+    const root = document.getElementById("view-recipes");
+    if (!root || root.dataset.wired) return;
+    root.dataset.wired = "true";
     // Filter listeners
     document.getElementById("recipeFilterFamily")?.addEventListener("change", (e) => {
         _recipesFilterState.family = e.target.value;
@@ -3544,6 +3950,19 @@ function setupRecipesEventListeners() {
     document.getElementById("recipeFilterEffort")?.addEventListener("change", (e) => {
         _recipesFilterState.effort = e.target.value;
         renderRecipes();
+    });
+
+    // Filtros rápidos (Todas / Favoritas / ≤20 min / Nunca cocinadas)
+    document.querySelectorAll(".quick-filter-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+            _recipesFilterState.quick = chip.dataset.quick;
+            document.querySelectorAll(".quick-filter-chip").forEach((c) => {
+                const on = c === chip;
+                c.classList.toggle("active", on);
+                c.setAttribute("aria-pressed", String(on));
+            });
+            renderRecipes();
+        });
     });
 
     // Search listener

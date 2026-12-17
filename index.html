@@ -83,6 +83,12 @@
           </button>
         </section>
 
+        <!-- Acceso rápido: favoritas y recientes -->
+        <section class="panel quick-access hidden" id="section-quick-access" aria-labelledby="quickAccessTitle">
+          <h2 id="quickAccessTitle"><span class="material-symbols-outlined" aria-hidden="true">favorite</span> Tus favoritas y recientes</h2>
+          <div id="quickAccessRow" class="quick-access-row"></div>
+        </section>
+
         <!-- Section 1: Inventory (Collapsible) -->
         <section class="panel collapsible-panel" id="section-inventory">
           <header class="panel-header section-toggle" data-target="inventory-body">
@@ -327,10 +333,34 @@
     <div id="view-recipes" class="page-view">
       <section class="panel">
         <h2><span class="material-symbols-outlined" aria-hidden="true">menu_book</span> Todas las Recetas</h2>
-        <p class="hint">Catálogo completo. Los mismos filtros y etiquetas valen al elegir una receta para tu plan.</p>
+        <p class="hint">Guarda tus favoritas con ❤️ y comparte cualquier receta como ficha.</p>
+
+        <div class="search-bar-wrap">
+          <span class="search-bar-icon material-symbols-outlined" aria-hidden="true">search</span>
+          <input id="recipeSearchInput" class="search-bar" type="search" placeholder="Buscar receta o ingrediente…"
+            autocomplete="off" spellcheck="false" aria-label="Buscar receta" />
+        </div>
+
+        <div class="recipes-quick-filters" role="group" aria-label="Filtros rápidos">
+          <button type="button" class="quick-filter-chip active" data-quick="" aria-pressed="true">Todas</button>
+          <button type="button" class="quick-filter-chip" data-quick="fav" aria-pressed="false">
+            <span class="material-symbols-outlined" aria-hidden="true">favorite</span> Favoritas <span id="favCountBadge" class="quick-filter-count"></span>
+          </button>
+          <button type="button" class="quick-filter-chip" data-quick="fast" aria-pressed="false">
+            <span class="material-symbols-outlined" aria-hidden="true">bolt</span> ≤ 20 min
+          </button>
+          <button type="button" class="quick-filter-chip" data-quick="new" aria-pressed="false">
+            <span class="material-symbols-outlined" aria-hidden="true">explore</span> Nunca cocinadas
+          </button>
+        </div>
 
         <!-- Filters Section -->
-        <div class="recipes-filters-section">
+        <details class="recipes-filters-section recipes-filters-more">
+          <summary>
+            <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+            Más filtros
+            <span id="activeFiltersBadge" class="quick-filter-count"></span>
+          </summary>
           <div class="filters-group">
             <div class="form-group">
               <label for="recipeFilterFamily">Familia de receta</label>
@@ -364,13 +394,7 @@
               </select>
             </div>
           </div>
-
-          <div class="search-bar-wrap mt-12">
-            <span class="search-bar-icon material-symbols-outlined" aria-hidden="true">search</span>
-            <input id="recipeSearchInput" class="search-bar" type="search" placeholder="Buscar receta por nombre…"
-              autocomplete="off" spellcheck="false" />
-          </div>
-        </div>
+        </details>
 
         <!-- Sort Options -->
         <div class="sort-controls">
@@ -611,6 +635,9 @@
             <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
           </button>
           <h2 id="recipeDetailTitle">Detalle</h2>
+          <button id="recipeDetailFav" class="fav-btn icon-btn" type="button" data-fav-id="" aria-pressed="false" aria-label="Guardar en favoritas">
+            <span class="material-symbols-outlined" aria-hidden="true">favorite_border</span>
+          </button>
           <button id="closeRecipeDetail" class="modal-close" type="button" aria-label="Cerrar">
             <span class="material-symbols-outlined" aria-hidden="true">close</span>
           </button>
@@ -620,6 +647,50 @@
     </div>
   </div>
 
+
+  <!-- Modal: Compartir ficha de receta -->
+  <div id="shareRecipeModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="shareRecipeTitle">
+    <div class="modal share-modal">
+      <div class="share-modal-head">
+        <div>
+          <h3 id="shareRecipeTitle">Compartir ficha</h3>
+          <p id="shareRecipeName" class="hint"></p>
+        </div>
+        <button id="closeShareRecipe" class="modal-close" type="button" aria-label="Cerrar">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="share-preview-wrap">
+        <p id="sharePreviewStatus" class="share-preview-status" role="status">Preparando la ficha…</p>
+        <img id="sharePreview" class="share-preview hidden" alt="" />
+      </div>
+      <div class="share-options">
+        <button id="shareImageBtn" type="button" class="share-option primary">
+          <span class="material-symbols-outlined" aria-hidden="true">image</span>
+          <span><b>Enviar imagen</b><small>WhatsApp, Instagram, correo…</small></span>
+        </button>
+        <button id="shareTextBtn" type="button" class="share-option">
+          <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+          <span><b>Enviar como texto</b><small>Ingredientes y pasos listos para pegar</small></span>
+        </button>
+        <button id="sharePrintBtn" type="button" class="share-option">
+          <span class="material-symbols-outlined" aria-hidden="true">print</span>
+          <span><b>Imprimir o PDF</b><small>Para el refri o la carpeta de recetas</small></span>
+        </button>
+        <button id="shareDownloadBtn" type="button" class="share-option">
+          <span class="material-symbols-outlined" aria-hidden="true">download</span>
+          <span><b>Descargar imagen</b><small>Guárdala en tu galería</small></span>
+        </button>
+        <button id="shareLinkBtn" type="button" class="share-option">
+          <span class="material-symbols-outlined" aria-hidden="true">link</span>
+          <span><b>Copiar enlace</b><small>Abre la receta directo en la app</small></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor que solo se ve al imprimir una ficha -->
+  <div id="printSheetHost" class="print-sheet-host" aria-hidden="true"></div>
 
   <!-- Modal: Craving Menu (overflow antojos) -->
   <div id="cravingMenuModal" class="craving-modal hidden" role="dialog" aria-modal="true" aria-labelledby="cravingMenuTitle">
